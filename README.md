@@ -4,7 +4,7 @@ Un corso sulla IA a moduli, in italiano, per chi la usa e vuole capire che cosa 
 
 ## Come è fatto
 
-Pagine statiche, senza installazioni: `index.html` carica `nucleo.js` (navigazione, salvataggio, forme comuni), `strumenti-prove.js` e `strumenti-cause.js` (strumenti interattivi) e un file per modulo. Dati, audio e carattere stanno nella cartella.
+Pagine statiche, senza installazioni: `index.html` carica `nucleo.js` (navigazione, salvataggio, forme comuni), `strumenti-prove.js`, `strumenti-cause.js` e `strumenti-locale.js` (strumenti interattivi) e un file per modulo. Dati, audio e carattere stanno nella cartella.
 
 Le prove usano risposte registrate di un modello, con data e numero di ripetizioni indicati nella pagina. Le voci dei podcast sono sintetiche.
 
