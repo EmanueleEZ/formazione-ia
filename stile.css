@@ -245,3 +245,7 @@ button.acceso { background: var(--avviso-tinta); border-color: var(--avviso); }
 .lettera button[aria-pressed=true] { background: var(--avviso-tinta); border-color: var(--avviso); } .lettera button:disabled { opacity: 1; }
 .lettera .presa { background: var(--verde-chiaro) !important; border-color: var(--verde) !important; } .lettera .sfuggita { background: var(--avviso-tinta); border-color: var(--avviso); }
 .tappa .richiesta + p, .tappa .campo + p, .tappa .coppie + p, .tappa .scorre + p { margin-top: 16px; }
+
+/* introduzione del modulo */
+.introduzione { border-left: 5px solid var(--verde); }
+.tappa .parole { list-style: none; padding: 0; } .parole li { display: grid; } .parole span { color: var(--testo-2); font-size: .9375rem; line-height: 1.45; }

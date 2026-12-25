@@ -12,12 +12,19 @@
   const capire = () => {
     const sim = simulatore("s01-sim", D.probabilita);
     return h("div", null,
-      tappa({ id: "s01-previsione", forma: "Previsione", minuti: 5, titolo: "Prima di sapere, scommetti" },
-        h("p", null, "Un dipendente scrive:"), h("blockquote", null, MESSAGGIO),
-        h("p", null, "Immagina di chiedere a una IA quanto è urgente, con una parola sola. Dieci volte, ogni volta in una conversazione nuova. Le risposte vere le trovi nella seconda seduta."),
-        campo("s01-prev-aperta", "Quante volte uscirà la risposta più frequente? Con sei «Media» e quattro «Bassa» scriveresti 6.", { numero: 10 }),
-        campo("s01-prev-parole", "E se gli dici di scegliere fra Alta, Media e Bassa?", { numero: 10 }),
-        campo("s01-prev-criteri", "E se aggiungi anche cosa vuol dire urgenza alta, media e bassa?", { numero: 10 })),
+      introduzione({ cosa: ["Quando scrivi a una IA, lei non va a cercare la risposta in un archivio. La scrive in quel momento, un pezzo alla volta, scegliendo ogni pezzo fra quelli che stanno meglio dopo i precedenti.", "In quella scelta c'è anche un po' di caso. Per questo la stessa domanda, fatta due volte, può ricevere due risposte diverse."],
+        perche: "Se sai come nasce una risposta, non ti stupisci quando cambia. E non ti fidi solo perché è sempre la stessa: può essere sempre sbagliata.",
+        saprai: ["Spiegare come una IA scrive una risposta, un pezzo alla volta.", "Dire che cosa fa la temperatura, e che cosa non può fare.", "Controllare se una risposta è stabile, e se hai motivo di crederle."],
+        parole: [["Modello", "Il programma che scrive le risposte, quello che lavora dietro ChatGPT o Claude."], ["Token", "Un pezzo di testo: una parola, una parte di parola, una virgola."], ["Temperatura", "Una regolazione che decide quanto spazio lasciare al caso."]] }),
+      tappa({ id: "s01-previsione", forma: "Previsione", minuti: 3, titolo: "Risponderà sempre allo stesso modo?", facoltativa: true },
+        h("p", null, PERCHE_INDOVINARE),
+        h("p", null, "Mostri a una IA questo messaggio e le chiedi: quanto è urgente? Rispondi con una parola."), h("blockquote", null, MESSAGGIO),
+        h("p", null, "Rifai la stessa domanda dieci volte, ogni volta in una conversazione nuova. Devi indovinare quante volte darà la stessa risposta. Non importa quale. Per esempio:"),
+        h("ul", null, h("li", null, h("b", null, "10"), " se pensi che risponda sempre uguale;"), h("li", null, h("b", null, "6"), " se pensi che dica sei volte una cosa e quattro volte un'altra;"), h("li", null, h("b", null, "4"), " se pensi che cambi spesso.")),
+        campo("s01-prev-aperta", "Può rispondere con la parola che vuole. Quante volte su dieci darà la stessa risposta?", { numero: 10 }),
+        campo("s01-prev-parole", "Ora le dici di scegliere fra tre parole: Alta, Media, Bassa. Quante volte su dieci darà la stessa?", { numero: 10 }),
+        campo("s01-prev-criteri", "In più le spieghi che cosa vuol dire Alta, Media e Bassa. Quante volte su dieci darà la stessa?", { numero: 10 }),
+        h("p", { class: "nota" }, "Le risposte vere, raccolte da noi, sono nella seduta Provare.")),
       tappa({ id: "s01-podcast", forma: "Podcast", minuti: Math.ceil(D.puntata.durata / 60), titolo: D.puntata.titolo },
         h("p", null, "Puoi ascoltarlo in auto o camminando. In tre punti ti fa una domanda e aspetta: prova a rispondere ad alta voce."),
         podcast("s01-podcast", "audio/puntata-01.mp3", D.puntata)),
@@ -56,7 +63,7 @@
     const confronto = h("div", { class: "spiega" }), PROVE = [["aperta", "Domanda aperta", 14], ["parole", "Con le tre parole", 20], ["criteri", "Con parole e criteri", 19]];
     const aggiorna = () => {
       const viste = PROVE.filter(([k]) => deposito.leggi("s01-prova-" + k, 0)); confronto.hidden = !viste.length;
-      confronto.replaceChildren(h("b", null, "La tua previsione e la prova"), h("ul", null, viste.map(([k, t, n]) => { const p = deposito.leggi("s01-prev-" + k); return h("li", null, t + ": " + (p !== "" ? "prevedevi " + p + " su 10, " : "") + "la più frequente è uscita " + n + " volte su 20."); })));
+      confronto.replaceChildren(h("b", null, "La tua previsione e la prova"), h("ul", null, viste.map(([k, t, n]) => { const p = deposito.leggi("s01-prev-" + k); return h("li", null, t + ": " + (p !== "" ? "prevedevi " + p + " su 10, " : "") + "la stessa risposta è uscita " + n + " volte su 20, cioè " + (n / 2).toLocaleString("it") + " su 10."); })));
     };
     PROVE.forEach(([k]) => { deposito.ascolta("s01-prova-" + k, aggiorna); deposito.ascolta("s01-prev-" + k, aggiorna); }); aggiorna();
     const prova = (k, titolo, testo, conta) => h("div", { class: "richiesta" }, h("h3", null, titolo), registrate("s01-prova-" + k, { testo, conta, bottone: "Mostra le venti risposte" }));
@@ -65,7 +72,7 @@
     const copiaA = h("button", { onclick: () => { const b = B.querySelector("textarea"); b.value = A.querySelector("textarea").value; b.dispatchEvent(new Event("input")); b.focus(); } }, "Parti da una copia di A");
     return h("div", null,
       tappa({ id: "s01-guidata", forma: "Prova", minuti: 20, titolo: "Tre richieste, una differenza alla volta" },
-        h("p", null, "Ogni richiesta è stata mandata venti volte a Claude Haiku 5.5, in venti conversazioni separate. Ognuna aggiunge una cosa sola alla precedente. Prima di aprire le risposte, ripensa a quello che avevi previsto."),
+        h("p", null, "Ogni richiesta è stata mandata venti volte a Claude Haiku 5.5, in venti conversazioni separate. Ognuna aggiunge una cosa sola alla precedente. Prima di aprire le risposte, chiediti quante volte su venti uscirà la più frequente. Più il numero è vicino a 20, più la IA è costante."),
         prova("aperta", "1. Domanda aperta", APERTA, [["Bassa", 14], ["Media", 6]]), prova("parole", "2. Le stesse parole, più le tre risposte possibili", PAROLE, [["Media", 20]]), prova("criteri", "3. In più, i criteri", CRITERI, [["Media", 19], ["Bassa", 1]]),
         confronto,
         campo("s01-osservato", "Che cosa hai osservato? Solo i fatti, senza spiegazioni."),
@@ -112,7 +119,7 @@
   const S = {
     id: "s01", numero: 1, titolo: "Token e temperatura", domanda: "Perché la stessa domanda dà risposte diverse, e quando ti puoi fidare?",
     intro: { capire: "Prima seduta, circa un'ora. Puoi fermarti dopo ogni parte: ritrovi tutto dove lo hai lasciato.", provare: "Seconda seduta, meno di un'ora. Per l'ultima parte serve un assistente IA a tua scelta.", verificare: "Terza seduta, quaranta minuti. Falla un altro giorno: misura che cosa ti è rimasto.", specchietto: "Mezza pagina da ritrovare quando ti serve." },
-    tappe: { capire: ["s01-previsione", "s01-podcast", "s01-animazione", "s01-divisore", "s01-temperatura", "s01-video"], provare: ["s01-guidata", "s01-mia"], verificare: ["s01-carte", "s01-esame", "s01-conclusione"] },
+    tappe: { capire: ["s01-podcast", "s01-animazione", "s01-divisore", "s01-temperatura", "s01-video"], provare: ["s01-guidata", "s01-mia"], verificare: ["s01-carte", "s01-esame", "s01-conclusione"] },
     costruisci: { capire, provare, verificare, specchietto },
     carte: [
       { d: "Che cos'è un token?", r: "Un pezzo di testo: una parola, una parte di parola, una cifra, un segno. Ogni modello divide il testo con il suo vocabolario." },

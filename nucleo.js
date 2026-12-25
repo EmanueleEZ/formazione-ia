@@ -70,7 +70,15 @@ function campo(id, etichetta, opzioni = {}) {
   deposito.ascolta(id, v => { if (document.activeElement !== e && e.value !== v) e.value = v; });
   return h("div", { class: "campo" }, h("label", { for: id }, etichetta), e);
 }
-function tappa({ id, forma, minuti: m, titolo }, ...contenuto) {
+/* apre il modulo: di che cosa si parla, a che cosa serve, che cosa si saprà fare, le parole da conoscere prima */
+function introduzione({ cosa, perche, saprai, parole }) {
+  return h("section", { class: "tappa introduzione" }, h("div", { class: "capo" }, h("span", null, "Per cominciare"), h("span", null, "2 min")), h("h2", null, "Di che cosa si parla"), cosa.map(x => h("p", null, x)),
+    h("h3", null, "Perché ti serve"), h("p", null, perche), h("h3", null, "Alla fine saprai"), h("ul", null, saprai.map(x => h("li", null, x))),
+    h("h3", null, "Parole che incontrerai subito"), h("ul", { class: "parole" }, parole.map(([p, x]) => h("li", null, h("b", null, p), h("span", null, x)))));
+}
+const PERCHE_INDOVINARE = "Scrivi un numero a istinto: non è una verifica, e non c'è niente che dovresti già sapere. Provare a indovinare aiuta a ricordare meglio la risposta vera, quando la trovi. Se non ti va, passa al podcast.";
+function tappa({ id, forma, minuti: m, titolo, facoltativa }, ...contenuto) {
+  if (facoltativa) return h("section", { class: "tappa", id }, h("div", { class: "capo" }, h("span", null, forma + ", facoltativa"), h("span", null, m + " min")), h("h2", null, titolo), contenuto);
   const b = h("button", { onclick: () => deposito.scrivi(id + "-fatto", deposito.leggi(id + "-fatto", 0) ? 0 : 1) });
   const mostra = () => { const f = deposito.leggi(id + "-fatto", 0); b.textContent = f ? "✓ Fatto" : "Segna come fatto"; b.setAttribute("aria-pressed", f ? "true" : "false"); };
   deposito.ascolta(id + "-fatto", () => { mostra(); aggiornaAvanzamento(); }); mostra();

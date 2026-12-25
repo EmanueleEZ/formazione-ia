@@ -18,11 +18,16 @@
   const capire = () => {
     const c = ciSta("s04-memoria");
     return h("div", null,
-      tappa({ id: "s04-previsione", forma: "Previsione", minuti: 4, titolo: "Prima di sapere, scommetti" },
-        P("Tre numeri, senza cercare la risposta. Li ritrovi nello specchietto, accanto a quelli veri."),
-        campo("s04-prev-memoria", "Un modello da 8 miliardi di parametri, salvato con 32 bit per ogni numero, occupa 32 GB. Compresso a 4 bit, quanti GB?", { numero: 32 }),
-        campo("s04-prev-fatti", "Un modello piccolo, su un PC da ufficio, risponde a memoria a 27 domande su fatti precisi, come l'altezza di una torre. Quante ne azzecca?", { numero: 27 }),
-        campo("s04-prev-lettere", "Lo stesso modello copre nomi, indirizzi e telefoni in dieci lettere. In quante non resta scoperto niente?", { numero: 10 })),
+      introduzione({ cosa: ["Di solito le tue domande viaggiano fino ai computer di un'azienda, che risponde da lì. Alcuni modelli però si possono scaricare e far lavorare sul proprio computer, anche senza rete. Si chiama IA locale.", "Questo modulo spiega che cosa serve per farlo, che cosa ci guadagni e che cosa perdi."],
+        perche: "Riguarda chi ha documenti che non possono uscire, e chi si sente proporre una IA «in casa» e deve capire se conviene.",
+        saprai: ["Calcolare se un modello entra in un computer.", "Scegliere i lavori adatti a un modello piccolo.", "Controllare che cosa resta in casa e che cosa esce."],
+        parole: [["Parametri", "I numeri di cui è fatto un modello. Più sono, più il modello è grande."], ["GB", "Gigabyte: misura lo spazio che un file occupa nella memoria del computer."], ["Bit", "Lo spazio usato per salvare ogni numero. Con meno bit il file è più piccolo e meno preciso."]] }),
+      tappa({ id: "s04-previsione", forma: "Previsione", minuti: 3, titolo: "Quanto è bravo un modello piccolo?", facoltativa: true },
+        P(PERCHE_INDOVINARE),
+        campo("s04-prev-memoria", "Un modello occupa 32 GB, perché ogni suo numero è salvato con 32 bit. Lo comprimi, usando circa 4 bit per numero. Quanti GB occuperà?", { numero: 32 }),
+        campo("s04-prev-fatti", "Un modello piccolo lavora su un PC da ufficio, senza rete. Gli fai 27 domande di cultura generale, come «quanto è alta questa torre?». Quante ne azzecca?", { numero: 27 }),
+        campo("s04-prev-lettere", "Gli dai dieci lettere: deve trovare nomi, indirizzi e telefoni, così un programma li copre. In quante lettere li troverà tutti, senza dimenticarne nessuno?", { numero: 10 }),
+        h("p", { class: "nota" }, "I numeri veri li scopri strada facendo, e li ritrovi nello specchietto accanto ai tuoi.")),
       tappa({ id: "s04-podcast", forma: "Podcast", minuti: Math.ceil(D.puntata.durata / 60), titolo: D.puntata.titolo },
         P("Si ascolta senza guardare lo schermo. In quattro punti ti fa una domanda e aspetta: rispondi ad alta voce."),
         podcast("s04-podcast", "audio/puntata-04.mp3", D.puntata)),
@@ -208,7 +213,7 @@
   const S = {
     id: "s04", numero: 4, titolo: "IA locale", domanda: "Un modello sul tuo computer. Che cosa ci guadagni, che cosa perdi, e che cosa resta davvero in casa?",
     intro: { capire: "Prima seduta, circa un'ora e mezza. Conviene dividerla: ogni parte sta in piedi da sola, e ritrovi tutto dove lo hai lasciato.", provare: "Seconda seduta, circa un'ora. Le prove le abbiamo fatte noi su un PC da ufficio: qui prevedi, guardi e decidi.", verificare: "Terza seduta, tre quarti d'ora. Falla un altro giorno: misura che cosa ti è rimasto.", specchietto: "Da ritrovare quando qualcuno propone un modello «in casa», o quando ci stai pensando tu." },
-    tappe: { capire: ["s04-previsione", "s04-podcast", "s04-memoria", "s04-comprimi", "s04-velocita", "s04-uscite", "s04-licenze", "s04-storie", "s04-lettura", "s04-fonti"], provare: ["s04-fatti", "s04-bit", "s04-taglio", "s04-caccia", "s04-costi"], verificare: ["s04-carte", "s04-esame", "s04-conclusione"] },
+    tappe: { capire: ["s04-podcast", "s04-memoria", "s04-comprimi", "s04-velocita", "s04-uscite", "s04-licenze", "s04-storie", "s04-lettura", "s04-fonti"], provare: ["s04-fatti", "s04-bit", "s04-taglio", "s04-caccia", "s04-costi"], verificare: ["s04-carte", "s04-esame", "s04-conclusione"] },
     costruisci: { capire, provare, verificare, specchietto },
     carte: [
       { d: "Quali tre cose riempiono la memoria quando un modello lavora?", r: "I numeri del modello, gli appunti sul testo che ha davanti, un margine. Gli appunti crescono con il testo e con le persone collegate." },

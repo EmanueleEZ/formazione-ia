@@ -11,11 +11,16 @@
   const capire = () => {
     const camp = campioni("s02-campioni"), sog = soglia("s02-soglia"), a = contiSoglia(500, 5), b = contiSoglia(500, 8), c = contiSoglia(10, 5), q = (x, y) => Math.round(100 * x / (x + y));
     return h("div", null,
-      tappa({ id: "s02-previsione", forma: "Previsione", minuti: 4, titolo: "Prima di sapere, scommetti" },
-        P("Scrivi tre numeri, senza cercare la risposta. Li ritrovi nello specchietto, accanto a quelli veri."),
-        campo("s02-prev-funghi", "Un'app riconosce i funghi velenosi da una foto. La provi su dieci funghi e ne azzecca nove. Su cento funghi nuovi, quanti ne azzeccherà?", { numero: 100 }),
-        campo("s02-prev-fortuna", "Un'altra app ne azzecca, alla lunga, sette su dieci. Rifai cento volte la prova con dieci funghi: quante volte arriverà a nove o dieci?", { numero: 100 }),
-        campo("s02-prev-test", "Una malattia colpisce una persona su cento. Un test trova nove malati su dieci, e sbaglia su nove sani ogni cento. Il tuo test è positivo. Quante probabilità su cento hai di essere malato?", { numero: 100 })),
+      introduzione({ cosa: ["Provi uno strumento su dieci casi e ne azzecca nove. Sembra buono. Però può essere stato fortunato, oppure i dieci casi erano facili, o li avevi già usati per correggerlo.", "Questo modulo spiega quando una prova dice davvero qualcosa, e come farne una di cui fidarsi."],
+        perche: "Ogni volta che affidi un lavoro a una IA devi decidere se lo fa abbastanza bene. Con una prova sbagliata scegli lo strumento sbagliato, e te ne accorgi quando l'errore è già uscito.",
+        saprai: ["Dire quanto vale un risultato come 9 su 10.", "Tenere da parte i casi che servono per giudicare.", "Riconoscere due tipi di errore, e decidere quale ti costa di più."],
+        parole: [["Caso", "Un esempio su cui provi lo strumento, di cui conosci già la risposta giusta."], ["Falso allarme", "Lo strumento segnala un problema che non c'è."], ["Caso mancato", "Il problema c'è, e lo strumento non lo segnala."]] }),
+      tappa({ id: "s02-previsione", forma: "Previsione", minuti: 3, titolo: "Quanto ti fideresti?", facoltativa: true },
+        P(PERCHE_INDOVINARE),
+        campo("s02-prev-funghi", "Un'app riconosce i funghi velenosi da una foto. La provi su dieci funghi e ne riconosce nove. Se domani le mostri cento funghi nuovi, quanti ne riconoscerà?", { numero: 100 }),
+        campo("s02-prev-fortuna", "Un'altra app è meno brava: in media ne riconosce sette su dieci. Cento persone la provano, ognuna su dieci funghi. A quante sembrerà ottima, perché per fortuna ne azzecca nove o dieci?", { numero: 100 }),
+        campo("s02-prev-test", "Una malattia colpisce una persona su cento. Il test la trova in nove malati su dieci, ma risulta positivo per sbaglio anche a nove persone sane su cento. Il tuo test è positivo. Quante probabilità su cento hai di essere malato?", { numero: 100 }),
+        h("p", { class: "nota" }, "I numeri veri li scopri strada facendo, e li ritrovi nello specchietto accanto ai tuoi.")),
       tappa({ id: "s02-podcast", forma: "Podcast", minuti: Math.ceil(D.puntata.durata / 60), titolo: D.puntata.titolo },
         P("Si ascolta senza guardare lo schermo. In quattro punti ti fa una domanda e aspetta: rispondi ad alta voce."),
         podcast("s02-podcast", "audio/puntata-02.mp3", D.puntata)),
@@ -189,7 +194,7 @@
   const S = {
     id: "s02", numero: 2, titolo: "Questa prova vale?", domanda: "Ha funzionato nove volte su dieci. Che cosa sai davvero?",
     intro: { capire: "Prima seduta, circa un'ora e un quarto. Conviene dividerla: ogni parte sta in piedi da sola, e ritrovi tutto dove lo hai lasciato.", provare: "Seconda seduta, poco meno di un'ora.", verificare: "Terza seduta, tre quarti d'ora. Falla un altro giorno: misura che cosa ti è rimasto.", specchietto: "Da ritrovare quando hai davanti un risultato e devi decidere se fidarti." },
-    tappe: { capire: ["s02-previsione", "s02-podcast", "s02-dieci", "s02-venti", "s02-storie", "s02-errori", "s02-lettura", "s02-fonti"], provare: ["s02-cassetto", "s02-giudice", "s02-piano"], verificare: ["s02-carte", "s02-esame", "s02-conclusione"] },
+    tappe: { capire: ["s02-podcast", "s02-dieci", "s02-venti", "s02-storie", "s02-errori", "s02-lettura", "s02-fonti"], provare: ["s02-cassetto", "s02-giudice", "s02-piano"], verificare: ["s02-carte", "s02-esame", "s02-conclusione"] },
     costruisci: { capire, provare, verificare, specchietto },
     carte: [
       { d: "Nove su dieci. Quanto può valere davvero lo strumento?", r: "Fra il 60% e il 98%. Con 90 su 100 la banda si stringe: fra l'83% e il 94%." },

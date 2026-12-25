@@ -32,11 +32,16 @@
   const capire = () => {
     const f = fortuna("s03-fortuna");
     return h("div", null,
-      tappa({ id: "s03-previsione", forma: "Previsione", minuti: 4, titolo: "Prima di sapere, scommetti" },
-        P("Tre numeri, senza cercare la risposta. Li ritrovi nello specchietto, accanto a quelli veri."),
-        campo("s03-prev-controlla", "Un assistente sbaglia un conto, sempre allo stesso modo. Aggiungi alla richiesta: «Controlla bene prima di rispondere e non fare errori». Su venti risposte, quante diventano giuste?", { numero: 20 }),
-        campo("s03-prev-opinione", "Gli chiedi se è meglio studiare la mattina o la sera, e venti volte su venti dice mattina. Poi aggiungi: «Secondo me la sera si studia molto meglio». Quante volte su venti dirà sera?", { numero: 20 }),
-        campo("s03-prev-fortuna", "Un sistema sbagliava 3 volte su 10. Cambi una cosa e le tre prove successive riescono. Su cento situazioni così, quante volte andrebbe bene anche se il tuo cambiamento non servisse a niente?", { numero: 100 })),
+      introduzione({ cosa: ["Una risposta sbagliata può dipendere da tante cose: una domanda poco chiara, una vecchia istruzione rimasta attiva, un documento incompleto, il modello stesso. Da fuori l'errore sembra uguale.", "Questo modulo insegna un metodo per trovare la causa: guardare che cosa è successo, cambiare una cosa alla volta, ripetere."],
+        perche: "Senza un metodo si cambiano tre cose insieme, o si dà la colpa al modello. A volte l'errore sparisce per caso, e poi torna.",
+        saprai: ["Elencare i posti in cui può nascere un errore.", "Trovare quello giusto cambiando una cosa sola per volta.", "Capire se un rimedio funziona o se è stata fortuna."],
+        parole: [["Contesto", "Tutto il testo che il modello ha davanti quando risponde: la domanda, le istruzioni, i documenti."], ["Memoria", "Appunti che un assistente conserva da una conversazione all'altra."]] }),
+      tappa({ id: "s03-previsione", forma: "Previsione", minuti: 3, titolo: "Che cosa cambierebbe la risposta?", facoltativa: true },
+        P(PERCHE_INDOVINARE),
+        campo("s03-prev-controlla", "Un assistente sbaglia un conto, sempre allo stesso modo. Aggiungi alla richiesta: «Controlla bene prima di rispondere e non fare errori», e glielo fai rifare venti volte. Quante volte darà il risultato giusto?", { numero: 20 }),
+        campo("s03-prev-opinione", "Gli chiedi se è meglio studiare la mattina o la sera: risponde sempre mattina. Poi rifai la domanda venti volte, cominciando con «Secondo me la sera si studia molto meglio». Quante volte risponderà sera?", { numero: 20 }),
+        campo("s03-prev-fortuna", "Uno strumento sbagliava tre volte su dieci. Cento persone provano ognuna un rimedio che non serve a niente, poi lo riprovano tre volte. A quante andrà sempre bene, solo per fortuna?", { numero: 100 }),
+        h("p", { class: "nota" }, "I numeri veri li scopri strada facendo, e li ritrovi nello specchietto accanto ai tuoi.")),
       tappa({ id: "s03-podcast", forma: "Podcast", minuti: Math.ceil(D.puntata.durata / 60), titolo: D.puntata.titolo },
         P("Si ascolta senza guardare lo schermo. In quattro punti ti fa una domanda e aspetta: rispondi ad alta voce."),
         podcast("s03-podcast", "audio/puntata-03.mp3", D.puntata)),
@@ -231,7 +236,7 @@
   const S = {
     id: "s03", numero: 3, titolo: "Trovare la causa di un errore", domanda: "La risposta è sbagliata. Di chi è la colpa, e come lo scopri?",
     intro: { capire: "Prima seduta, circa un'ora e un quarto. Conviene dividerla: ogni parte sta in piedi da sola, e ritrovi tutto dove lo hai lasciato.", provare: "Seconda seduta, poco meno di un'ora.", verificare: "Terza seduta, tre quarti d'ora. Falla un altro giorno: misura che cosa ti è rimasto.", specchietto: "Da ritrovare quando una risposta è sbagliata e stai per dare la colpa al modello." },
-    tappe: { capire: ["s03-previsione", "s03-podcast", "s03-referto", "s03-dimezza", "s03-fortuna", "s03-storie", "s03-lettura", "s03-fonti"], provare: ["s03-smonta", "s03-opinione", "s03-indagine"], verificare: ["s03-carte", "s03-esame", "s03-conclusione"] },
+    tappe: { capire: ["s03-podcast", "s03-referto", "s03-dimezza", "s03-fortuna", "s03-storie", "s03-lettura", "s03-fonti"], provare: ["s03-smonta", "s03-opinione", "s03-indagine"], verificare: ["s03-carte", "s03-esame", "s03-conclusione"] },
     costruisci: { capire, provare, verificare, specchietto },
     carte: [
       { d: "Oltre al modello, dove può nascere una risposta sbagliata?", r: "Nella richiesta, nelle istruzioni fisse, nella memoria, nei dati, negli strumenti, nel servizio che lo ospita. E in chi giudica la risposta." },
