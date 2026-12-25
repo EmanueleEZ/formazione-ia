@@ -202,3 +202,24 @@ audio { width: 100%; margin-top: 12px; display: block; }
 .moduli span { color: var(--testo-2); font-size: .9375rem; }
 .testo { white-space: pre-wrap; }
 @media (min-width: 640px) { .scelte.tre { grid-template-columns: repeat(3, 1fr); } .scelte.tre button { justify-content: center; } }
+
+/* trovare la causa */
+.carte-referto { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+.carte-referto > * { border-radius: 10px; min-height: 58px; }
+.carte-referto .aperta { background: var(--tenue); border: 1px solid var(--bordo); padding: 11px 14px; }
+.carte-referto .aperta p { font-size: .9375rem; line-height: 1.45; }
+.percorso .scelte button:disabled[aria-pressed=true] { opacity: 1; }
+.regole { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+.regole button { padding: 0; min-height: 44px; font-variant-numeric: tabular-nums; }
+.regole button[aria-pressed=false] { border-style: dashed; color: var(--testo-2); font-weight: 400; }
+.regole .scagionata { opacity: .4; text-decoration: line-through; }
+.regole .colpevole { opacity: 1; background: var(--avviso-tinta); border-color: var(--avviso); color: var(--avviso); }
+.diario { font-size: .9375rem; } .diario li { margin-top: 4px; } .diario:empty { display: none; }
+.pezzi-richiesta { display: grid; gap: 6px; margin-top: 16px; }
+.pezzi-richiesta > div { background: var(--tenue); border: 1px solid var(--bordo); border-radius: 10px; padding: 10px 14px; font-size: .9375rem; line-height: 1.45; }
+.pezzi-richiesta p + p { margin-top: 2px; }
+.pezzi-richiesta .tolto { border-style: dashed; background: none; } .pezzi-richiesta .tolto p, .pezzi-richiesta .tolta { color: var(--testo-2); text-decoration: line-through; }
+.pezzi-richiesta .tolta .piccolo { display: inline-block; margin-left: 6px; }
+.pezzi-richiesta .aggiunta { background: var(--verde-chiaro); border-radius: 6px; padding: 4px 8px; margin-top: 6px; }
+.coppie .richiesta { padding: 12px 0 0; }
+@media (max-width: 480px) { .regole { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
