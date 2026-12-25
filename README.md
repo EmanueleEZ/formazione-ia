@@ -1,0 +1,20 @@
+# Formazione IA
+
+Un corso sulla IA a moduli, in italiano, per chi la usa e vuole capire che cosa c'è dietro. Si apre senza registrarsi. Le risposte di chi studia restano nel suo browser.
+
+## Come è fatto
+
+Pagine statiche, senza installazioni: `index.html` carica `nucleo.js` (navigazione, salvataggio, forme comuni), `strumenti-prove.js` (strumenti interattivi) e un file per modulo. Dati, audio e carattere stanno nella cartella.
+
+Le prove usano risposte registrate di un modello, con data e numero di ripetizioni indicati nella pagina. Le voci dei podcast sono sintetiche.
+
+## Materiali di terzi
+
+| Materiale | Origine | Licenza |
+|---|---|---|
+| Carattere Google Sans Flex | Google Fonts | SIL Open Font License 1.1, testo in `caratteri/OFL.txt` |
+| Vocabolario o200k_base | OpenAI, tiktoken | MIT |
+| Voci dei podcast | modello Kokoro | Apache 2.0 |
+| Probabilità dei token | misurate su Gemma 3 1B di Google | valori misurati, il modello non è incluso |
+
+Le fonti dei contenuti sono collegate accanto a ogni affermazione.
