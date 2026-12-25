@@ -8,6 +8,10 @@ Pagine statiche, senza installazioni: `index.html` carica `nucleo.js` (navigazio
 
 Le prove usano risposte registrate di un modello, con data e numero di ripetizioni indicati nella pagina. Le voci dei podcast sono sintetiche.
 
+## Le misure del corso
+
+`corso-01.js` usa misure fatte su Qwen3-1.7B-Base (Apache 2.0), rifacendo il calcolo del modello un'operazione alla volta. I valori delle figure stanno in `dati/dentro-qwen.json`; il modello non è incluso.
+
 ## Materiali di terzi
 
 | Materiale | Origine | Licenza |

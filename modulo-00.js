@@ -125,7 +125,7 @@
   };
 
   const S = {
-    id: "s00", numero: 1, titolo: "Che cos'è un modello di IA", domanda: "Che cosa c'è dentro gli assistenti che usi, come funzionano, e che cosa puoi aspettarti.", nuovo: true,
+    id: "s00", numero: 1, titolo: "Che cos'è un modello di IA", domanda: "Che cosa c'è dentro gli assistenti che usi, come funzionano, e che cosa puoi aspettarti.",
     intro: { capire: "La spiegazione. Puoi fermarti dopo ogni capitolo.", provare: "Tre prove da fare con il tuo assistente, per vedere con i tuoi occhi ciò che hai letto.", verificare: "Quattro domande e un caso, meglio se un altro giorno.", specchietto: "Da ritrovare quando ti serve." },
     tappe: { capire: ["s00-video"], provare: ["s00-prove"], verificare: ["s00-esame", "s00-carte"] },
     costruisci: { capire, provare, verificare, specchietto },
