@@ -234,7 +234,7 @@
   };
 
   const S = {
-    id: "s03", numero: 3, titolo: "Trovare la causa di un errore", domanda: "La risposta è sbagliata. Di chi è la colpa, e come lo scopri?",
+    id: "s03", numero: "3, prima versione", titolo: "Trovare la causa di un errore", domanda: "La risposta è sbagliata. Di chi è la colpa, e come lo scopri?",
     intro: { capire: "Prima seduta, circa un'ora e un quarto. Conviene dividerla: ogni parte sta in piedi da sola, e ritrovi tutto dove lo hai lasciato.", provare: "Seconda seduta, poco meno di un'ora.", verificare: "Terza seduta, tre quarti d'ora. Falla un altro giorno: misura che cosa ti è rimasto.", specchietto: "Da ritrovare quando una risposta è sbagliata e stai per dare la colpa al modello." },
     tappe: { capire: ["s03-podcast", "s03-referto", "s03-dimezza", "s03-fortuna", "s03-storie", "s03-lettura", "s03-fonti"], provare: ["s03-smonta", "s03-opinione", "s03-indagine"], verificare: ["s03-carte", "s03-esame", "s03-conclusione"] },
     costruisci: { capire, provare, verificare, specchietto },

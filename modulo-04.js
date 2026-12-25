@@ -211,7 +211,7 @@
   };
 
   const S = {
-    id: "s04", numero: 4, titolo: "IA locale", domanda: "Un modello sul tuo computer. Che cosa ci guadagni, che cosa perdi, e che cosa resta davvero in casa?",
+    id: "s04", numero: "4, prima versione", titolo: "IA locale", domanda: "Un modello sul tuo computer. Che cosa ci guadagni, che cosa perdi, e che cosa resta davvero in casa?",
     intro: { capire: "Prima seduta, circa un'ora e mezza. Conviene dividerla: ogni parte sta in piedi da sola, e ritrovi tutto dove lo hai lasciato.", provare: "Seconda seduta, circa un'ora. Le prove le abbiamo fatte noi su un PC da ufficio: qui prevedi, guardi e decidi.", verificare: "Terza seduta, tre quarti d'ora. Falla un altro giorno: misura che cosa ti è rimasto.", specchietto: "Da ritrovare quando qualcuno propone un modello «in casa», o quando ci stai pensando tu." },
     tappe: { capire: ["s04-podcast", "s04-memoria", "s04-comprimi", "s04-velocita", "s04-uscite", "s04-licenze", "s04-storie", "s04-lettura", "s04-fonti"], provare: ["s04-fatti", "s04-bit", "s04-taglio", "s04-caccia", "s04-costi"], verificare: ["s04-carte", "s04-esame", "s04-conclusione"] },
     costruisci: { capire, provare, verificare, specchietto },

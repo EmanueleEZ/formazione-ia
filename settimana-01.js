@@ -117,7 +117,7 @@
   };
 
   const S = {
-    id: "s01", numero: 1, titolo: "Token e temperatura", domanda: "Perché la stessa domanda dà risposte diverse, e quando ti puoi fidare?",
+    id: "s01", numero: "1, prima versione", titolo: "Token e temperatura", domanda: "Perché la stessa domanda dà risposte diverse, e quando ti puoi fidare?",
     intro: { capire: "Prima seduta, circa un'ora. Puoi fermarti dopo ogni parte: ritrovi tutto dove lo hai lasciato.", provare: "Seconda seduta, meno di un'ora. Per l'ultima parte serve un assistente IA a tua scelta.", verificare: "Terza seduta, quaranta minuti. Falla un altro giorno: misura che cosa ti è rimasto.", specchietto: "Mezza pagina da ritrovare quando ti serve." },
     tappe: { capire: ["s01-podcast", "s01-animazione", "s01-divisore", "s01-temperatura", "s01-video"], provare: ["s01-guidata", "s01-mia"], verificare: ["s01-carte", "s01-esame", "s01-conclusione"] },
     costruisci: { capire, provare, verificare, specchietto },

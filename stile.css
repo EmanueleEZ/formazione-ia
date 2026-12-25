@@ -249,3 +249,11 @@ button.acceso { background: var(--avviso-tinta); border-color: var(--avviso); }
 /* introduzione del modulo */
 .introduzione { border-left: 5px solid var(--verde); }
 .tappa .parole { list-style: none; padding: 0; } .parole li { display: grid; } .parole span { color: var(--testo-2); font-size: .9375rem; line-height: 1.45; }
+
+/* corso riscritto: capitoli da leggere */
+.capitolo > h2 { font-size: 1.5rem; margin-bottom: 14px; } .capitolo > h2 span { color: var(--verde); }
+.capitolo p { line-height: 1.65; max-width: 66ch; } .capitolo p + p { margin-top: 15px; }
+.figura { margin: 22px 0; } .figura figcaption { font-size: .9375rem; color: var(--testo-2); margin-top: 10px; } .figura + p { margin-top: 18px; }
+.strati { display: grid; gap: 8px; } .strati > div { background: var(--tenue); border: 1px solid var(--bordo); border-radius: 12px; padding: 13px 16px; display: grid; } .strati span { font-size: .9375rem; line-height: 1.45; color: var(--testo-2); }
+.strati .cuore { background: var(--verde-chiaro); border-color: var(--verde); } .strati .cuore span { color: var(--testo); }
+.tappa .indice { list-style: none; padding: 0; } .indice button { border: 0; background: none; padding: 4px 0; min-height: 40px; font-weight: 400; color: var(--verde); text-decoration: underline; text-underline-offset: 3px; text-align: left; justify-content: flex-start; }

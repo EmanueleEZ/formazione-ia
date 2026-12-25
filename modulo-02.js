@@ -192,7 +192,7 @@
   };
 
   const S = {
-    id: "s02", numero: 2, titolo: "Questa prova vale?", domanda: "Ha funzionato nove volte su dieci. Che cosa sai davvero?",
+    id: "s02", numero: "2, prima versione", titolo: "Questa prova vale?", domanda: "Ha funzionato nove volte su dieci. Che cosa sai davvero?",
     intro: { capire: "Prima seduta, circa un'ora e un quarto. Conviene dividerla: ogni parte sta in piedi da sola, e ritrovi tutto dove lo hai lasciato.", provare: "Seconda seduta, poco meno di un'ora.", verificare: "Terza seduta, tre quarti d'ora. Falla un altro giorno: misura che cosa ti è rimasto.", specchietto: "Da ritrovare quando hai davanti un risultato e devi decidere se fidarti." },
     tappe: { capire: ["s02-podcast", "s02-dieci", "s02-venti", "s02-storie", "s02-errori", "s02-lettura", "s02-fonti"], provare: ["s02-cassetto", "s02-giudice", "s02-piano"], verificare: ["s02-carte", "s02-esame", "s02-conclusione"] },
     costruisci: { capire, provare, verificare, specchietto },

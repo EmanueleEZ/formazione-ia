@@ -367,14 +367,17 @@ function vistaInizio() {
       h("div", { class: "riga" }, h("a", { class: "bottone primo", href: "#" + s.id + "-" + (p ? p[0] : "specchietto") }, p ? (p[1] === s.tappe.capire[0] ? "Comincia" : "Continua da «" + nome + "»") : "Apri lo specchietto")),
       carte > 0 && h("p", { class: "nota" }, carte === 1 ? "Una carta da ripassare oggi, nella seduta Verificare." : carte + " carte da ripassare oggi, nella seduta Verificare."));
   };
-  return h("div", null, SETTIMANE.map(pronto),
-    h("section", { class: "tappa" }, h("h2", null, "I prossimi moduli"), h("p", { class: "piccolo" }, "Ognuno sta in piedi da solo: si fanno nell'ordine che preferisci."),
-      h("ul", { class: "moduli" }, MODULI.filter(([t]) => !SETTIMANE.some(s => s.titolo === t)).map(([t, d]) => h("li", null, h("b", null, t), h("span", null, d))))),
+  const vecchi = SETTIMANE.filter(s => !s.nuovo);
+  return h("div", null, SETTIMANE.filter(s => s.nuovo).map(pronto),
+    h("section", { class: "tappa" }, h("h2", null, "I prossimi moduli"), h("p", { class: "piccolo" }, "Si costruiscono uno alla volta, nello stesso modo del primo."),
+      h("ul", { class: "moduli" }, MODULI.filter(([t]) => !SETTIMANE.some(s => s.nuovo && s.titolo === t)).map(([t, d]) => h("li", null, h("b", null, t), h("span", null, d))))),
+    vecchi.length > 0 && h("section", { class: "tappa" }, h("h2", null, "Prima versione, da riscrivere"), h("p", { class: "piccolo" }, "Quattro moduli già completi, ma poco spiegati. Le risposte che hai scritto restano dove sono."), h("ul", null, vecchi.map(s => h("li", null, h("a", { href: "#" + s.id + "-capire" }, s.titolo))))),
     trasferimento());
 }
 const MODULI = [
-  ["Token e temperatura", ""],
-  ["Questa prova vale?", ""],
+  ["Che cos'è un modello di IA", ""],
+  ["Token e temperatura", "Come sceglie le parole, perché la stessa domanda dà risposte diverse, che cosa si può regolare."],
+  ["Questa prova vale?", "Quanto dice un «nove su dieci», e come mettere alla prova uno strumento prima di fidarsi."],
   ["Trovare la causa di un errore", "Modello, istruzioni, memoria o dati: come isolare il colpevole cambiando una cosa alla volta."],
   ["IA locale", "Modelli che girano sul tuo computer: memoria, compressione, licenze, e che cosa resta davvero in casa."],
   ["Scegliere un modello", "Che cosa dicono i miliardi di parametri, quando serve farlo ragionare di più, come leggere una classifica."],
