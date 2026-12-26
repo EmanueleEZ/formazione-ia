@@ -10,7 +10,7 @@ Le prove usano risposte registrate di un modello, con data e numero di ripetizio
 
 ## Le misure del corso
 
-Il modulo «Come funziona un modello» (`modello-a.js`, `modello-b.js`, `modello-c.js`) usa misure fatte su Qwen3-1.7B-Base (Apache 2.0), rifacendo il calcolo del modello un'operazione alla volta. I valori stanno in `dati/misure-modello.json` e `dati/dentro-qwen.json`; il modello non è incluso. `corso-01.js` è la versione precedente, superata.
+Il modulo «Come funziona un modello» (da `modello-a.js` a `modello-e.js`; l'ordine delle lezioni sta nell'ultimo) usa un modello in miniatura calcolato nella pagina, prove su Claude Haiku 5.5 e Sonnet 5.6, e misure fatte su Qwen3-1.7B-Base (Apache 2.0), rifacendo il calcolo del modello un'operazione alla volta. I valori stanno in `dati/misure-modello.json` e `dati/dentro-qwen.json`; il modello non è incluso. `corso-01.js` è la versione precedente, superata.
 
 ## Materiali di terzi
 
