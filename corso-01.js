@@ -163,7 +163,7 @@
   };
 
   const S = {
-    id: "s10", numero: 1, etichetta: "Capitolo 1", nuovo: true, titolo: "Che cosa calcola un modello", domanda: "Che cosa succede, un'operazione alla volta, fra la frase che scrivi e la parola che esce.",
+    id: "s10", numero: 1, etichetta: "Capitolo 1, superato", titolo: "Che cosa calcola un modello", domanda: "Che cosa succede, un'operazione alla volta, fra la frase che scrivi e la parola che esce.",
     nomi: { capire: "Capitolo", provare: "Esercizi", verificare: "Verifica", specchietto: "Formule" },
     intro: { capire: "Da leggere con calma, anche in più sedute: ogni parte usa quelle prima.", provare: "Cinque esercizi con soluzione. Carta e penna aiutano.", verificare: "Quattro domande e un caso.", specchietto: "Per ritrovare un passaggio senza rileggere tutto." },
     tappe: { capire: ["s10-letto"], provare: ["s10-esercizi"], verificare: ["s10-esame"] },

@@ -10,7 +10,7 @@ Le prove usano risposte registrate di un modello, con data e numero di ripetizio
 
 ## Le misure del corso
 
-`corso-01.js` usa misure fatte su Qwen3-1.7B-Base (Apache 2.0), rifacendo il calcolo del modello un'operazione alla volta. I valori delle figure stanno in `dati/dentro-qwen.json`; il modello non è incluso.
+Il modulo «Come funziona un modello» (`modello-a.js`, `modello-b.js`, `modello-c.js`) usa misure fatte su Qwen3-1.7B-Base (Apache 2.0), rifacendo il calcolo del modello un'operazione alla volta. I valori stanno in `dati/misure-modello.json` e `dati/dentro-qwen.json`; il modello non è incluso. `corso-01.js` è la versione precedente, superata.
 
 ## Materiali di terzi
 

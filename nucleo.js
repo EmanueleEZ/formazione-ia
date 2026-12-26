@@ -352,32 +352,31 @@ function trasferimento() {
 
 /* ---- navigazione ---- */
 const SEDUTE = [["capire", "Capire"], ["provare", "Provare"], ["verificare", "Verificare"], ["specchietto", "Specchietto"]];
+const seduteDi = s => s.sedute || SEDUTE;
 const viste = new Map();
 function aggiornaAvanzamento() {
-  for (const s of SETTIMANE) for (const [k] of SEDUTE) {
+  for (const s of SETTIMANE) for (const [k] of seduteDi(s)) {
     const t = s.tappe[k] || [], b = document.querySelector('[data-barra="' + s.id + "-" + k + '"]');
     if (b) b.style.width = t.length ? 100 * t.filter(x => deposito.leggi(x + "-fatto", 0)).length / t.length + "%" : "0%";
   }
 }
-function prossima(s) { for (const [k] of SEDUTE) for (const t of s.tappe[k] || []) if (!deposito.leggi(t + "-fatto", 0)) return [k, t]; return null; }
+function prossima(s) { for (const [k] of seduteDi(s)) for (const t of s.tappe[k] || []) if (!deposito.leggi(t + "-fatto", 0)) return [k, t]; return null; }
 function vistaInizio() {
   const pronto = s => {
-    const p = prossima(s), nome = p && (s.nomi?.[p[0]] || SEDUTE.find(([k]) => k === p[0])[1]), carte = carteDaFare(s).filter(c => deposito.leggi(c.k, null)).length;
+    const p = prossima(s), nome = p && (s.nomi?.[p[0]] || seduteDi(s).find(([k]) => k === p[0])[2] || seduteDi(s).find(([k]) => k === p[0])[1]), carte = carteDaFare(s).filter(c => deposito.leggi(c.k, null)).length;
     return h("section", { class: "tappa" }, h("div", { class: "capo" }, h("span", null, s.etichetta || "Modulo " + s.numero)), h("h2", null, s.titolo), h("p", null, s.domanda),
-      h("div", { class: "riga" }, h("a", { class: "bottone primo", href: "#" + s.id + "-" + (p ? p[0] : "specchietto") }, p ? (p[1] === s.tappe.capire[0] ? "Comincia" : "Continua da «" + nome + "»") : "Apri lo specchietto")),
+      h("div", { class: "riga" }, h("a", { class: "bottone primo", href: "#" + s.id + "-" + (p ? p[0] : seduteDi(s).at(-1)[0]) }, p ? (p[1] === Object.values(s.tappe).flat()[0] ? "Comincia" : "Continua da «" + nome + "»") : "Apri lo specchietto")),
       carte > 0 && h("p", { class: "nota" }, carte === 1 ? "Una carta da ripassare oggi, nella seduta Verificare." : carte + " carte da ripassare oggi, nella seduta Verificare."));
   };
   const vecchi = SETTIMANE.filter(s => !s.nuovo);
   return h("div", null, SETTIMANE.filter(s => s.nuovo).map(pronto),
-    h("section", { class: "tappa" }, h("h2", null, "I prossimi capitoli"), h("p", { class: "piccolo" }, "Si scrivono uno alla volta, allo stesso livello del primo."),
+    h("section", { class: "tappa" }, h("h2", null, "I prossimi moduli"), h("p", { class: "piccolo" }, "Si costruiscono uno alla volta, allo stesso livello del primo."),
       h("ul", { class: "moduli" }, MODULI.filter(([t]) => !SETTIMANE.some(s => s.nuovo && s.titolo === t)).map(([t, d]) => h("li", null, h("b", null, t), h("span", null, d))))),
-    vecchi.length > 0 && h("section", { class: "tappa" }, h("h2", null, "Prima versione, da riscrivere"), h("p", { class: "piccolo" }, "Troppo semplici rispetto al corso di oggi. Le risposte che hai scritto restano dove sono."), h("ul", null, vecchi.map(s => h("li", null, h("a", { href: "#" + s.id + "-capire" }, s.titolo))))),
+    vecchi.length > 0 && h("section", { class: "tappa" }, h("h2", null, "Materiale precedente"), h("p", { class: "piccolo" }, "Versioni superate, tenute per confronto. Le risposte che hai scritto restano dove sono."), h("ul", null, vecchi.map(s => h("li", null, h("a", { href: "#" + s.id + "-capire" }, s.titolo))))),
     trasferimento());
 }
 const MODULI = [
-  ["Che cosa calcola un modello", ""],
-  ["Come impara", "Dalla previsione della parola alla capacità di rispondere: errore, correzione, quantità di dati, esempi umani, esercizio con premio."],
-  ["Token e temperatura", "Come sceglie le parole, perché la stessa domanda dà risposte diverse, che cosa si può regolare."],
+  ["Come funziona un modello", ""],
   ["Questa prova vale?", "Quanto dice un «nove su dieci», e come mettere alla prova uno strumento prima di fidarsi."],
   ["Trovare la causa di un errore", "Modello, istruzioni, memoria o dati: come isolare il colpevole cambiando una cosa alla volta."],
   ["IA locale", "Modelli che girano sul tuo computer: memoria, compressione, licenze, e che cosa resta davvero in casa."],
@@ -390,7 +389,7 @@ const MODULI = [
   ["SQL, API e Git", "Quanto serve per controllare ciò che la IA costruisce."]
 ];
 function mostraVista() {
-  const nome = location.hash.slice(1), s = SETTIMANE.find(x => nome.startsWith(x.id + "-")), k = s && SEDUTE.find(([x]) => nome === s.id + "-" + x)?.[0];
+  const nome = location.hash.slice(1), s = SETTIMANE.find(x => nome.startsWith(x.id + "-")), k = s && seduteDi(s).find(([x]) => nome === s.id + "-" + x)?.[0];
   const chiave = k ? nome : "inizio", main = document.getElementById("viste"), testata = document.getElementById("testata"), schede = document.getElementById("schede");
   document.getElementById("attesa")?.remove();
   if (chiave === "inizio") { viste.get("inizio")?.remove(); viste.delete("inizio"); }
@@ -399,8 +398,8 @@ function mostraVista() {
   schede.hidden = !k;
   if (k) {
     testata.replaceChildren(h("a", { href: "#inizio" }, "← Tutti i moduli"), h("h1", null, s.titolo), h("p", null, s.domanda));
-    schede.firstElementChild.replaceChildren(...SEDUTE.map(([x, t]) => h("a", { href: "#" + s.id + "-" + x, "aria-current": x === k && "page" }, s.nomi?.[x] || t, x !== "specchietto" && h("i", { "aria-hidden": "true" }, h("b", { "data-barra": s.id + "-" + x })))));
-    aggiornaAvanzamento();
+    schede.firstElementChild.className = "dentro" + (s.sedute ? " scorri" : ""); schede.firstElementChild.replaceChildren(...seduteDi(s).map(([x, t]) => h("a", { href: "#" + s.id + "-" + x, "aria-current": x === k && "page" }, s.nomi?.[x] || t, x !== "specchietto" && h("i", { "aria-hidden": "true" }, h("b", { "data-barra": s.id + "-" + x })))));
+    aggiornaAvanzamento(); if (s.sedute) schede.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
   } else testata.replaceChildren(h("h1", null, "Formazione IA 2027"), h("p", null, "Capire cosa c'è dietro, provarlo, controllare di averlo capito."));
   window.scrollTo({ top: 0, behavior: "instant" });
 }
