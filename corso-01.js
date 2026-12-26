@@ -121,6 +121,7 @@
     ];
     return h("div", null,
       h("section", { class: "tappa" }, h("div", { class: "capo" }, h("span", null, "Capitolo 1"), h("span", null, "45-60 min")), h("h2", null, "Prima di cominciare"),
+        h("p", { class: "avviso" }, h("b", null, "In revisione. "), "Questa versione è superata: descrive un modello del 2025 come se i modelli di fine 2026 fossero costruiti allo stesso modo, e due delle misure (l'accordo del verbo e la risposta in inglese) contengono errori di conteggio. La nuova la sostituirà."),
         P("Questo capitolo segue una frase dentro un modello, dal testo che entra alla parola che esce. Bastano le quattro operazioni e un po' di pazienza; le formule sono svolte con i numeri."),
         P("Gli esempi non sono inventati, salvo dove è scritto. Ho preso Qwen3, un modello aperto da 1,7 miliardi di parametri, addestrato su 36 mila miliardi di token in 119 lingue, e ho rifatto il suo calcolo un'operazione alla volta, fermandomi a guardare. È piccolo rispetto a quelli che usi ogni giorno, ma è costruito nello stesso modo.", fonte("scheda del modello", "https://huggingface.co/Qwen/Qwen3-1.7B-Base")),
         P("Alla fine saprai spiegare che cosa sono token, vettori, attenzione e strati, rifare a mano il calcolo dell'attenzione, e ricavare da lì perché un modello legge bene, inventa, si confonde."),
