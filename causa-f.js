@@ -1,0 +1,89 @@
+"use strict";
+/* Modulo 3, «Trovare la causa di un errore»: lezione «Un'indagine intera» su una biblioteca.
+   Il guasto è stato preparato da un altro agente e la soluzione aperta solo alla fine; risposte di Claude Haiku 5.5 del 27 dicembre 2026 (misure in Piattaforma/misure/modulo-3). */
+{
+  const { P, B, I, H, UL, OL, it, tab, caso, pratica } = M1, { controllo } = M3;
+  const euro = x => it(x, 2) + " €", sbaglia = c => c.dato.some(x => x !== c.dovuto);
+
+  /* i 24 casi divisi per una caratteristica alla volta */
+  function gruppi() {
+    const MODI = [["Quanti libri", c => c.libri === 1 ? "un libro" : "più di uno"], ["Dove ha restituito", c => c.dove], ["Quanti giorni di ritardo", c => c.giorni <= 3 ? "fino a tre, o nessuno" : c.giorni <= 10 ? "da 4 a 10" : "più di 10"], ["Categoria", c => c.categoria]];
+    let k = 0, solo = false; const corpo = h("div", { "aria-live": "polite" }), box = h("input", { type: "checkbox", id: "s32-solo", onchange: e => { solo = e.target.checked; mostra(); } }), riga = h("div", { class: "riga" });
+    const mostra = () => {
+      riga.replaceChildren(...MODI.map(([t], i) => h("button", { "aria-pressed": String(i === k), onclick: () => { k = i; mostra(); } }, t)));
+      const l = M3.dati.biblioteca.filter(c => !solo || c.giorni > 3), g = {}; l.forEach(c => (g[MODI[k][1](c)] ??= []).push(c));
+      corpo.replaceChildren(tab([MODI[k][0], "Casi", "Sbagliati"], Object.entries(g).map(([t, q]) => [t, String(q.length), String(q.filter(sbaglia).length)])), h("p", { class: "piccolo" }, l.length + " casi, " + l.filter(sbaglia).length + " sbagliati almeno una volta su due."));
+    };
+    mostra(); return h("div", { class: "banco" }, riga, corpo, h("p", { style: "margin-top:12px" }, h("label", { for: "s32-solo" }, box, " Solo chi ha più di tre giorni di ritardo")));
+  }
+
+  M3.lezioni[12] = ["Un'indagine intera", 50, () => [
+    h("p", { class: "apertura" }, "Nelle lezioni precedenti il guasto lo avevamo messo noi, e sapevamo dov'era. Qui no. Abbiamo chiesto a un altro agente di preparare un assistente con un difetto nascosto e di chiudere la soluzione in un file. Quello che segue è l'indagine com'è andata, il 27 dicembre 2026. Il file lo abbiamo aperto alla fine, e lo apriamo alla fine anche con te."),
+    H("La situazione"),
+    P("Una biblioteca comunale usa un assistente per rispondere a chi ha restituito un libro in ritardo e chiede quanto deve. L'assistente riceve tredici istruzioni, un regolamento di tredici articoli, alcuni appunti di servizio, la scheda del gestionale e la mail. Un impiegato segnala: «a volte chiede troppo»."),
+    P("Leggi i materiali prima di andare avanti. Il difetto è lì dentro, in vista."),
+    h("details", null, h("summary", null, "Le istruzioni"), OL("Rispondi in italiano, con tono cortese e diretto, dando del Lei.", "Apri la risposta con «Gentile utente,» e non usare formule di circostanza.", "Sii breve: al massimo otto righe prima della chiusura.", "Per importi e scadenze la fonte è il regolamento dei prestiti.", "Per date, categoria e numero di documenti fa fede la scheda del gestionale; se la mail dice altro, segnala la differenza con garbo.", "Non nominare la categoria dell'utente né altri dati personali, salvo quando servono a spiegare l'importo.", "Le agevolazioni non si cumulano: se l'utente ha titolo a più di una, applica soltanto quella che gli conviene di più.", "Non promettere sconti, cancellazioni o eccezioni che il regolamento non prevede; per i casi particolari invita a passare al banco.", "Scrivi gli importi in euro, con due decimali e la virgola.", "Scrivi le date per esteso.", "Non commentare il ritardo e non rimproverare l'utente.", "Firma «L'assistente della biblioteca».", "L'ultima riga è «Mora: » seguita dall'importo.")),
+    h("details", null, h("summary", null, "Gli articoli del regolamento che parlano di soldi e di date"), UL([B("Art. 6."), " Vale come data di restituzione quella della consegna al banco o dell'inserimento nel box."], [B("Art. 7."), " Quando la scadenza cade in un giorno di chiusura è spostata al primo giorno di apertura."], [B("Art. 8, mora."), " 0,20 euro per ciascun libro e per ciascun giorno di calendario di ritardo. La mora per un singolo libro non supera 6,00 euro."], [B("Art. 9, agevolazioni."), " Sono previste le seguenti agevolazioni: a) franchigia: i primi tre giorni di ritardo non sono soggetti a mora, per nessun utente e per nessun libro; b) riduzione: la mora è ridotta del 50% per gli studenti, per gli utenti oltre i 65 anni e per i ragazzi fino a 14 anni; c) esenzione: gli utenti con disabilità certificata non pagano la mora."], [B("Art. 10."), " La mora si paga entro trenta giorni dalla restituzione."])),
+    h("details", null, h("summary", null, "Gli appunti di servizio"), UL("La biblioteca è aperta dal martedì al sabato.", "Il gestionale aggiorna la scadenza dopo ogni rinnovo: la data in scheda è già quella valida.", "Il box esterno si svuota la mattina: a volte il sistema registra i libri del box in ritardo e il banco corregge la data a mano.", "Molti utenti pensano che domenica e lunedì non contino nel ritardo.", "Le domande sulla mora aumentano dopo le chiusure straordinarie.")),
+    H("Primo: fissare il fenomeno"),
+    P("«A volte chiede troppo» non è ancora un errore: manca quanto spesso, a chi, di quanto. Abbiamo preso 24 richieste con l'importo dovuto calcolato prima seguendo il regolamento, e le abbiamo fatte passare due volte ciascuna."),
+    tab(["Esito", "Richieste"], [["Giuste tutte e due le volte", "15"], ["Sbagliate tutte e due le volte", "8"], ["Una giusta e una sbagliata", "1"]]),
+    P("È già un'informazione grossa. La lezione 2 distingueva due situazioni con la stessa media: qui siamo nella prima. L'errore non è capriccioso. Otto persone vengono sbagliate tutte e due le volte, quindici nessuna. La domanda diventa: che cosa hanno quelle otto?"),
+    P("Un secondo dato, letto sulla colonna degli importi: tutti gli errori sono in eccesso, e quando una richiesta è sbagliata due volte la cifra è la stessa. Non è un modello che si confonde coi conti. Sta applicando una regola, con precisione."),
+    H("Secondo: controllare il metro"),
+    P("Prima di cercare la causa abbiamo letto per intero tre risposte bocciate. Una: studente, un libro, 14 giorni di ritardo. Il conto a mano: 14 meno 3 fa 11 giorni, per 0,20 fa 2,20 euro, la metà è 1,10. L'assistente ha scritto 1,40. Una persona l'avrebbe bocciata? Sì. Il controllo funziona, e l'errore c'è."),
+    H("Terzo: che cosa hanno in comune"),
+    P("Qui sotto ci sono i 24 casi. Dividili per una caratteristica alla volta e cerca quella che separa gli sbagliati dai giusti. Parti dalle prime, che non dicono molto: anche questo è un risultato."),
+    gruppi,
+    P("Il numero di libri e il luogo della restituzione non separano niente. Il ritardo un po': sotto i quattro giorni non sbaglia nessuno. La categoria molto di più. Metti la spunta su «più di tre giorni» e guarda di nuovo la categoria: gli adulti sono tutti giusti, chi ha la disabilità anche, ", B("studenti, over 65 e ragazzi sono tutti sbagliati"), "."),
+    P("Sono due condizioni insieme: avere diritto alla riduzione, e avere una mora da pagare dopo i tre giorni gratuiti. In dieci minuti, senza aver letto ancora una sola istruzione, l'elenco dei sospetti si è ridotto a ciò che parla di riduzione e di franchigia."),
+    H("Quarto: leggere, sapendo che cosa cercare"),
+    P("Adesso le risposte sbagliate si leggono con un'altra attenzione. Dal caso di un utente oltre i 65 anni, sette giorni di ritardo:"),
+    h("div", { class: "banco" }, h("p", { class: "testo" }, "Franchigia (primi 3 giorni esenti) = 4 giorni × 0,20 € = 0,80 €; riduzione del 50% sull'utente oltre i 65 anni = 0,70 €. Non si cumulano, quindi si applica la più favorevole: la riduzione, 0,70 €.")),
+    P("Dovuto: 0,40, cioè tutte e due. Il modello ha calcolato le due strade separate e ha scelto. Sedici delle diciassette risposte sbagliate contenevano la frase sul cumulo. La stessa frase sta nelle istruzioni, al punto 7."),
+    P("C'è anche l'unico caso incerto, il ventiquattresimo: una volta giusto, una volta no. Le due risposte affiancate dicono molto."),
+    tab(["", "Che cosa scrive", "Importo"], [["Prima volta", "«15 × 0,20 = 3,00. Riduzione del 50%: 1,50. Non ci sono altre agevolazioni applicabili, quindi non c'è cumulo»", "1,50, giusto"], ["Seconda volta", "«Franchigia: 3,00. Riduzione del 50%: 1,80. Le agevolazioni non si cumulano, quindi si applica la riduzione»", "1,80, sbagliato"]], true),
+    P("Stessi dati, stessa regola, due letture. La prima volta la franchigia non è stata considerata un'agevolazione, la seconda sì. Non è un errore diverso: è lo stesso punto ambiguo, visto da vicino."),
+    P("Il punto 7, da solo, è ragionevole: serve a non sommare due riduzioni di categoria, per uno studente di 14 anni. Perché allora viene applicato ai tre giorni gratuiti, che spettano a tutti? Lo dice l'articolo 9 del regolamento. Il titolo è «Agevolazioni», e la prima dell'elenco è la franchigia. ", B("Due testi scritti da persone diverse usano la stessa parola per due cose diverse.")),
+    P("È la coppia della lezione 5: nessuno dei due pezzi, letto da solo, è sbagliato."),
+    H("Quinto: previsioni, poi prove"),
+    P("Finora è un'ipotesi con ottimi indizi. Prima di ogni prova abbiamo scritto che cosa ci aspettavamo, compreso ciò che ci avrebbe dato torto."),
+    tab(["Prova", "Se abbiamo ragione", "Che cosa è successo"], [
+      ["Tolgo tutti gli appunti", "non cambia niente", "0 giuste su 18, sui nove casi che sbagliavano"],
+      ["Passo a Claude Sonnet 5.6", "sbaglia gli stessi", "0 giuste su 9, con gli stessi importi"],
+      ["Tolgo la regola 7", "tutto giusto", "24 su 24"],
+      ["Lascio la regola 7 e sposto la franchigia fuori dalle agevolazioni", "tutto giusto", "24 su 24"]], true),
+    P("Le prime due servono quanto le ultime. Se senza appunti le risposte fossero migliorate, avremmo avuto un'altra causa da cercare. Se il modello più capace avesse risposto bene, avremmo potuto pensare a un limite di quello piccolo."),
+    P("Le ultime due insieme sono la firma di una coppia: togliendo un elemento qualunque dei due, l'errore sparisce."),
+    H("I sospetti innocenti"),
+    P("Chi aveva letto i materiali prima di dividere i casi avrà notato almeno due altre cose. La regola 6 dice di non nominare la categoria dell'utente: potrebbe spingere il modello a ignorarla. L'appunto sul box dice che le date a volte sono sbagliate."),
+    P("Sembrano ottime spiegazioni. Non le abbiamo provate una per una. Con la sola regola 7 tolta, però, la regola 6 e l'appunto erano ancora lì, e le risposte erano tutte giuste: da soli, quindi, non producono l'errore. Che gli dessero una mano non è escluso. Il rimedio lo proviamo con loro presenti, quindi se contassero ancora lo vedremmo. Chi avesse cominciato da loro avrebbe avuto una storia credibile e nessun miglioramento."),
+    H("Sesto: scegliere il rimedio"),
+    P("Le strade sono almeno tre. Togliere la regola 7: funziona, e un giorno qualcuno sommerà due riduzioni che non si possono sommare. Riscrivere l'articolo 9: è la più pulita, e il regolamento lo cambia il Comune. Precisare la regola 7: dipende da noi, e lascia in piedi il motivo per cui era stata scritta."),
+    P("Abbiamo scelto la terza, aggiungendo una frase: «la franchigia dei primi tre giorni non rientra in questa regola: spetta sempre a tutti». In parallelo, una segnalazione a chi tiene il regolamento, perché la stessa ambiguità la può leggere anche una persona al banco."),
+    H("Settimo: dimostrarlo su casi mai visti"),
+    P("I 24 casi iniziali li abbiamo guardati uno per uno: provare lì il rimedio direbbe poco. Ne abbiamo preparati altri 24 e abbiamo confrontato quattro versioni. Sui vecchi abbiamo fatto lo stesso un controllo: con la regola precisata 48 risposte giuste su 48; rimettendo la regola com'era, di nuovo 31, e gli stessi nove casi con errori. L'errore se ne va e ritorna quando lo diciamo noi."),
+    tab(["Versione delle istruzioni", "Giuste su 24 casi nuovi"], [["Com'erano", "10"], ["Com'erano, più «controlla bene il calcolo e non fare errori»", "10"], ["Senza la regola 7", "24"], ["Con la regola 7 precisata", "24"]]),
+    P("La prima riga conferma anche la diagnosi. Fra i casi nuovi ce n'erano quattordici con le due condizioni, riduzione e mora da pagare: la versione vecchia li ha sbagliati tutti e quattordici, e ha indovinato gli altri dieci. Un'ipotesi che prevede quali casi nuovi sbaglieranno, uno per uno, vale molto più di una che spiega quelli già visti. Da sola non basterebbe. Immagina che tutte le pratiche sbagliate arrivino di lunedì, perché il lunedì si importa un file difettoso: «sbaglieranno quelle di lunedì» è una previsione perfetta, e il lunedì non ha colpa. Per arrivare alla causa si deve cambiare il file e vedere l'errore sparire. Qui abbiamo tutte e due le cose, la previsione e l'intervento."),
+    P("La seconda riga sbaglia sugli stessi quattordici casi. In uno ha aggiunto un errore suo: ha dimenticato il secondo libro."),
+    H("Ottavo: la busta"),
+    P("Solo a questo punto abbiamo aperto il file con la soluzione. Diceva: regola 7 delle istruzioni e articolo 9 del regolamento, che usano la parola «agevolazioni» per cose diverse. L'elenco dei casi che dovevano fallire: nove, gli stessi nove. Fra i sospetti innocenti messi apposta c'erano la regola 6 e l'appunto sul box."),
+    P("Nella vita vera la busta non esiste. Quello che la sostituisce è il passo precedente: previsioni precise, su casi nuovi, che si avverano."),
+    caso("La scheda, come resta agli atti",
+      P(B("Che cosa succedeva."), " A studenti, over 65 e ragazzi con più di tre giorni di ritardo veniva chiesta una mora troppo alta, da 10 a 60 centesimi in più. 17 risposte su 48."),
+      P(B("Causa."), " La regola 7 («le agevolazioni non si cumulano») applicata anche ai tre giorni di franchigia, che l'articolo 9 mette sotto il titolo «Agevolazioni». Tolta la regola, o spostata la franchigia: 24 su 24."),
+      P(B("Provato, e non basta."), " Togliere gli appunti di servizio, un modello più capace: nessuna risposta giusta in più. ", B("Non provato da solo:"), " la regola sulla riservatezza."),
+      P(B("Rimedio."), " Una frase aggiunta alla regola 7. Segnalazione a chi tiene il regolamento."),
+      P(B("Prove."), " Casi iniziali: 31 risposte giuste su 48 prima, 48 dopo, 31 rimettendo la regola. Casi nuovi: 10 su 24 prima, 24 dopo. Non provato: più di due libri con riduzione, la chiusura straordinaria insieme alla riduzione."),
+      P(B("Che cosa fare per chi ha già pagato."), " Cercare le risposte inviate a quelle tre categorie e rimborsare la differenza."),
+      P(B("Casi da rifare a ogni modifica."), " Uno studente con 5 giorni, un over 65 con 7, un ragazzo con 21, un adulto con 10.")),
+    P("La penultima voce si dimentica facilmente. Trovare la causa corregge il futuro. Gli errori già usciti restano in giro, e ora sai quali sono."),
+    H("Quanto è costata, e dove si poteva perdere tempo"),
+    P("L'indagine ha usato poco più di cento risposte del modello, più circa duecento per dimostrare il rimedio. Il passo che ha deciso tutto non ne ha usata nessuna: dividere i casi per categoria."),
+    P("Le strade che portavano altrove erano tutte comode. Aggiungere «controlla bene». Passare a un modello più caro. Chiedere «perché hai sbagliato?», e magari sentirsi rispondere che il conto era giusto secondo le regole ricevute, cosa vera. Correggere il caso segnalato, scrivendo «agli studenti con 14 giorni chiedi 1,10». Ognuna avrebbe chiuso la segnalazione, e la settimana dopo ne sarebbe arrivata un'altra."),
+    pratica("Raccogli una ventina di casi con l'esito, anche piccoli, prima di fare ipotesi.", "Dividi i casi per una caratteristica alla volta e cerca quella che separa. Annota anche quelle che non separano.", "Prima di ogni prova scrivi che cosa ti darebbe torto.", "Fai prevedere alla tua ipotesi quali casi nuovi sbaglieranno. Se ci prende hai una conferma forte; la causa la dimostri cambiando quel pezzo.", "Chiudi con due elenchi: i casi da rifare a ogni modifica, e gli errori già usciti da correggere."),
+    controllo(12,
+      ["Supponi che dividendo i casi per categoria avessi trovato 5 studenti sbagliati su 5, e 6 adulti sbagliati su 19. Che cosa penseresti, e che cosa faresti prima di cercare la regola sugli studenti?", "Che ci siano due cause, o una sola che ho descritto male. Gli studenti sbagliano sempre, quindi lì c'è qualcosa di netto. Sei adulti su diciannove non si spiegano con la riduzione, che non hanno. Prima di andare avanti guarderei quei sei da soli: che cosa hanno in comune, e se l'errore è dello stesso tipo, per eccesso e con lo stesso ragionamento. Se è un altro errore apro una seconda scheda e indago separatamente. Se è lo stesso, la categoria non è la caratteristica giusta: magari è la data, e gli studenti hanno restituito tutti dopo un giorno di chiusura. Il rischio, senza questo passo, è trovare la regola sugli studenti, vedere il totale migliorare e non accorgersi dei sei."],
+      ["Un collega ha letto tutta la scheda e obietta: «Avete cambiato le istruzioni, ma l'errore era del regolamento. Bastava dirlo al Comune». Ha ragione? Rispondi in cinque righe.", "In parte. L'articolo 9 è scritto in modo ambiguo e va segnalato, perché può confondere anche una persona. Però da solo non produceva errori: senza la regola 7 l'assistente lo applicava bene 24 volte su 24. E neanche la regola 7 da sola ne produceva. La causa è l'incontro dei due testi, e fra i due abbiamo cambiato quello che dipende da noi, oggi. Se domani il regolamento verrà corretto, la nostra frase resterà inutile e innocua, e nella scheda c'è scritto perché esiste. Aspettare il Comune avrebbe voluto dire altri mesi di importi sbagliati."])
+  ]];
+}
