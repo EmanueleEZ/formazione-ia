@@ -136,8 +136,8 @@
       ["La probabilità che la risposta finale sia «Parigi»", false, "Alla fine «Parigi» ha circa il 12%, perché la frase può continuare in molti modi. Il 99,95% si legge cinque strati prima, su un foglio non finito."],
       ["La sicurezza del modello, misurata in anticipo", false, "È l'errore del giornale. La lente dice quale parola sarebbe in cima se il modello si fermasse lì, e il modello non si ferma lì."],
       ["La lettura di una lente su un vettore non finito", true, "Dice a quale parola il vettore somiglia di più in quel punto. Non è la sicurezza del modello: alla fine «Parigi» ha circa il 12%."]]],
-    ["Un paio di strati prima, la stessa lente non leggeva niente. Che cosa ne concludi?", [
-      ["L'informazione poteva esserci già, in un'altra forma", true, "La lente mostra solo ciò che è già in una forma che sa leggere. Se non legge niente, non puoi dire che non ci sia niente."],
+    ["Uno strato prima la stessa lente leggeva « a» al 52%, due strati prima un segnaposto vuoto al 75%: di Parigi nessuna traccia. Che cosa ne concludi?", [
+      ["L'informazione poteva esserci già, in un'altra forma", true, "La lente mostra solo ciò che è già in una forma che sa leggere. Se non legge la risposta, non puoi dire che non ci sia."],
       ["Il modello ha trovato la risposta al ventitreesimo strato", false, "In quel punto la risposta diventa leggibile con questa lente. Poteva esserci già prima, in un'altra forma."],
       ["Fino a quel punto il modello non stava lavorando", false, "I frammenti senza senso dicono che ciò che scrive non è ancora leggibile con questa lente, e ogni strato parte da ciò che hanno scritto i precedenti."]]],
     ["Resta «pensa in inglese». Con quale frase la sostituisci?", [

@@ -95,7 +95,7 @@
     const mostra = () => { const [nome, tutti, usati, circa, q, n] = MODELLI[k], su = scelti(q, n); bott.forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
       numeri.replaceChildren(h("div", null, h("b", null, F.mila(tutti)), h("span", null, "miliardi di parametri posseduti")), h("div", null, h("b", null, circa + usati), h("span", null, "miliardi usati per ogni token"))); barra2.firstChild.style.width = 100 * usati / tutti + "%";
       griglia.replaceChildren(...Array.from({ length: n }, (_, i) => h("i", { class: su.has(i) ? "si" : "" }))); griglia.setAttribute("aria-label", q + " esperti accesi su " + n + ".");
-      esito.textContent = nome + ", token " + (giro + 1) + ": lavorano " + q + " esperti su " + n + ", gli altri restano fermi."; };
+      esito.textContent = nome + ", token " + (giro + 1) + ": lavorano " + q + " esperti su " + n + ", gli altri restano fermi." + (k === 0 ? " Il nome dice 35 miliardi: il file ne contiene 57, perché conta anche la tabella per le espressioni fisse." : ""); };
     const bott = MODELLI.map(([t], i) => h("button", { onclick: () => { k = i; giro = 0; mostra(); } }, t)), poi = h("button", { class: "primo", onclick: () => { giro++; mostra(); } }, "Token successivo"); mostra();
     return h("div", { class: "banco" }, h("div", { class: "riga k05-prima" }, bott), numeri, barra2, griglia, esito, h("div", { class: "riga" }, poi), h("p", { class: "piccolo" }, "Gli esperti accesi qui sono un esempio. Nel modello la scelta avviene token per token e strato per strato, su criteri che nessuno ha stabilito."));
   }
