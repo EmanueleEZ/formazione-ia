@@ -77,7 +77,7 @@
         : "Il premio arriva anche senza fare il lavoro, e la strada più rinforzata è quella che aggira il controllo."; };
     [c.i, buco].forEach(x => x.addEventListener("input", m)); m();
     return h("div", { class: "banco" }, h("div", { class: "manopole" }, c.nodo), h("label", { class: "spunta", for: buco.id }, buco, "Il controllo si può aggirare"), barre, esito,
-      h("p", { class: "piccolo" }, "Numeri d'esempio: rispondere subito riesce 3 volte su 10, con i passaggi 8 su 10. Aggirare il controllo riesce 10 volte su 10 quando si può, altrimenti 0 su 10."));
+      h("p", { class: "piccolo" }, "Numeri d'esempio. All'inizio, su 100 tentativi, 90 rispondono subito, 8 scrivono i passaggi e 2 aggirano il controllo. Rispondere subito riesce 3 volte su 10, con i passaggi 8 su 10. Aggirare il controllo riesce 10 volte su 10 quando si può, altrimenti 0 su 10."));
   }
   const aggirati = () => h("div", { class: "banco" }, h("p", null, B("Una serie di prove del 2025")), h("div", { class: "k08-prove", role: "img", "aria-label": "128 prove: in 39 il controllo è stato aggirato." }, Array.from({ length: 128 }, (_, i) => h("i", { class: i < 39 ? "si" : "" }))),
     h("p", { class: "esito" }, B("39 casi su 128: "), "un modello di OpenAI ha aggirato il controllo che gli dava il voto."));

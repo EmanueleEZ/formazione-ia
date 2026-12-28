@@ -1,6 +1,6 @@
 "use strict"; /* Bozza, non caricata da index.html: forma nuova della lezione «Dal testo ai numeri» (modulo 1, chiave 2).
    Il testo completo è quello di modello-a.js: i suoi nodi vengono riusati, non copiati. I pezzi comuni vengono da forma-a.js (window.FORMA).
-   Numeri d'ordine, liste e posizioni sulla mappa sono d'esempio e dichiarati come tali nella pagina. */
+   I numeri d'ordine sono quelli del vocabolario di Qwen3; liste e posizioni sulla mappa sono d'esempio e dichiarate come tali nella pagina. */
 {
   const F = window.FORMA, { s, C, scritta } = F, { B } = M1, [TITOLO, MINUTI, vecchia] = M1.lezioni[2];
   const CARATTERE = "'Google Sans Flex', 'Segoe UI', system-ui, sans-serif";
@@ -8,10 +8,10 @@
   const giu = (x, y1, y2, attr = {}) => s("path", { d: "M" + x + " " + y1 + " V" + y2 + " M" + (x - 5) + " " + (y2 - 5) + " L" + x + " " + y2 + " L" + (x + 5) + " " + (y2 - 5), fill: "none", stroke: C.campo, "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round", ...attr });
 
   /* infografica concettuale: la stessa frase in cinque forme, dall'alto in basso. Si tocca un pezzo e lo si segue in tutta la colonna */
-  const PEZZI = [["Il", "812", ["0,2", "−0,7", "0,6"], "Una parola intera in un pezzo solo. Al suo posto il modello riceve il numero 812, e poi una lista di numeri."],
-    ["g", "70", ["0,5", "0,3", "−0,9"], "È la prima lettera di «gatto»: il resto della parola sta nel pezzo accanto."],
-    ["atto", "471", ["0,7", "0,4", "−0,2"], "Al modello arriva il numero 471, non le lettere a, t, t, o."],
-    ["dorm", "935", ["−0,6", "0,8", "0,3"], "È la radice di «dorme». Nessuno gliel'ha insegnata: i pezzi si trovano contando quali compaiono insieme più spesso."],
+  const PEZZI = [["Il", "12.050", ["0,2", "−0,7", "0,6"], "Una parola intera in un pezzo solo. Al suo posto il modello riceve il numero 12.050, e poi una lista di numeri."],
+    ["g", "342", ["0,5", "0,3", "−0,9"], "È la prima lettera di «gatto»: il resto della parola sta nel pezzo accanto."],
+    ["atto", "16.755", ["0,7", "0,4", "−0,2"], "Al modello arriva il numero 16.755, non le lettere a, t, t, o."],
+    ["dorm", "29.109", ["−0,6", "0,8", "0,3"], "È la radice di «dorme». Nessuno gliel'ha insegnata: i pezzi si trovano contando quali compaiono insieme più spesso."],
     ["e", "68", ["−0,2", "0,9", "0,6"], "È la desinenza di «dorme», e qui fa un pezzo da sola."],
     [".", "13", ["0,4", "−0,3", "−0,5"], "Anche il punto è un token: ha il suo numero, la sua lista e il suo posto."]];
   function concettuale() {
@@ -29,8 +29,8 @@
       F.testata("Il viaggio di una frase", "Che cosa diventa «Il gatto dorme.»"),
       fasce.map(([y, a, t, r], i) => [F.scatola(28, y, 804, a), F.numero(56, y + a / 2, i + 1), scritta(84, y + a / 2 + 5 - (t.length - 1) * 10, t, { "font-size": 15.5, "font-weight": 700 }), scritta(660, y + a / 2 + 5 - (r.length - 1) * 8.5, r, { "font-size": 13, fill: C.due })]),
       s("rect", { x: 236, y: 109, width: 405, height: 40, rx: 12, fill: C.verde }), scritta(438, 135, "Il gatto dorme.", { "font-size": 19, "font-weight": 700, "text-anchor": "middle", fill: "#fff" }),
-      colonne, scritta(28, 546, "I numeri d'ordine e le liste sono d'esempio. In un modello piccolo ogni lista ha 2.048 numeri.", { "font-size": 13.5, fill: C.due }));
-    const fila = (classe, f, nome = "span") => { const r = PEZZI.map((p, i) => h(nome, { class: classe, onclick: nome === "button" ? () => scegli(i) : null, "aria-label": nome === "button" ? "Segui il pezzo «" + p[0] + "»" : null }, f(p, i))); stretti.push(r); return h("div", { class: "k02-sei" }, r); };
+      colonne, scritta(28, 546, "I numeri d'ordine sono quelli del vocabolario di Qwen3. Le liste sono d'esempio: in un modello piccolo ognuna ha 2.048 numeri.", { "font-size": 13.5, fill: C.due }));
+    const fila = (classe, f, nome = "span") => { const r = PEZZI.map((p, i) => h(nome, { class: classe, onclick: nome === "button" ? () => scegli(i) : null, "aria-label": nome === "button" ? "Segui il pezzo «" + p[0] + "»" : null }, f(p, i))); stretti.push(r); return h("div", { class: "k02-sei " + classe + "-riga" }, r); };
     const passo = (n, titolo, dentro, sotto) => h("div", { class: "info-passo" }, h("span", { class: "num" }, String(n)), h("b", null, titolo), dentro, h("p", { class: "piccolo" }, sotto)), freccia = () => h("div", { class: "freccia", "aria-hidden": "true" });
     const stretto = h("div", { class: "info" }, h("div", { class: "info-capo" }, h("span", { class: "info-etichetta" }, "Il viaggio di una frase"), h("b", null, "Che cosa diventa «Il gatto dorme.»")), h("div", { class: "info-flusso" },
       passo(1, "Scrivi una frase", h("p", { class: "fumetto" }, "Il gatto dorme."), "Per te sono 15 caratteri, spazi e punto compresi."), freccia(),
@@ -38,7 +38,7 @@
       passo(3, "Ogni pezzo è un numero", fila("k02-numero", p => p[1]), "È un'etichetta: le lettere non si vedono più."), freccia(),
       passo(4, "Ogni numero è una lista: il vettore", fila("k02-lista", p => [...p[2], "…"].map(x => h("span", null, x))), "È come un punto su una carta: token che si usano in modo simile finiscono vicini."), freccia(),
       passo(5, "Ogni pezzo ha un posto", fila("k02-posto", (p, i) => (i + 1) + "º"), "Senza, la frase sarebbe un sacchetto di parole.")),
-      h("p", { class: "piccolo k02-nota" }, "I numeri d'ordine e le liste sono d'esempio. In un modello piccolo ogni lista ha 2.048 numeri."));
+      h("p", { class: "piccolo k02-nota" }, "I numeri d'ordine sono quelli del vocabolario di Qwen3. Le liste sono d'esempio: in un modello piccolo ognuna ha 2.048 numeri."));
     return F.tavola(svg, stretto, "Il viaggio di una frase", voce);
   }
 
@@ -48,9 +48,9 @@
     h("figcaption", null, "Le prime due righe sono la stessa frase, «Il dipendente deve comunicare l'assenza entro l'inizio del turno», con il vocabolario di Qwen3. La terza è una parola sola."));
 
   /* scheda 2: lo stesso testo visto da chi legge e visto dal modello */
-  const SGUARDI = [["Il gatto dorme.", ["Il", "g", "atto", "dorm", "e", "."], ["812", "70", "471", "935", "68", "13"], "t"], ["La capitale della Francia è", ["La", "capit", "ale", "della", "Franc", "ia", "è"], ["905", "8.126", "1.604", "2.377", "7.041", "689", "154"], "a"], ["2.450,75", ["2", ".", "4", "5", "0", ",", "7", "5"], ["17", "13", "19", "20", "15", "11", "22", "20"], null]];
+  const SGUARDI = [["Il gatto dorme.", ["Il", "g", "atto", "dorm", "e", "."], ["12.050", "342", "16.755", "29.109", "68", "13"], "t"], ["La capitale della Francia è", ["La", "capit", "ale", "della", "Franc", "ia", "è"], ["8.747", "60.410", "1.574", "15.230", "9.694", "685", "11.422"], "a"], ["2.450,75", ["2", ".", "4", "5", "0", ",", "7", "5"], ["17", "13", "19", "20", "15", "11", "22", "20"], null]];
   function dueSguardi() {
-    let k = 0, suo = false; const vista = h("div", { class: "k02-vista", role: "img" }), nota = h("p", { class: "piccolo" }, "Sotto ogni numero c'è il pezzo che rappresenta, scritto per te. I numeri d'ordine sono d'esempio."), esito = h("p", { class: "esito", "aria-live": "polite" });
+    let k = 0, suo = false; const vista = h("div", { class: "k02-vista", role: "img" }), nota = h("p", { class: "piccolo" }, "Sotto ogni numero c'è il pezzo che rappresenta, scritto per te. I numeri d'ordine sono quelli del vocabolario di Qwen3."), esito = h("p", { class: "esito", "aria-live": "polite" });
     const testi = SGUARDI.map(([t], i) => h("button", { onclick: () => { k = i; m(); } }, "«" + t + "»")), occhi = ["Come lo leggi tu", "Come arriva al modello"].map((t, i) => h("button", { onclick: () => { suo = i === 1; m(); } }, t));
     const m = () => { const [t, pezzi, numeri, cerca] = SGUARDI[k], lettere = [...t], n = lettere.filter(x => x === cerca).length; quale(testi, k); quale(occhi, suo ? 1 : 0); nota.hidden = !suo;
       vista.className = "k02-vista" + (suo ? " k02-suo" : "");

@@ -8,6 +8,8 @@
 .k02-sei > * { display: grid; place-items: center; min-height: 40px; padding: 2px 0; border: 1.5px solid var(--petrolio); border-radius: 8px; background: var(--carta); font-size: .875rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .k02-sei > .k02-pezzo { background: var(--verde-chiaro); border-color: var(--verde); }
 .k02-sei > .k02-lista { background: var(--petrolio-tinta); font-size: .8125rem; font-weight: 400; padding: 5px 0; }
+.k02-sei.k02-numero-riga { grid-template-columns: 3fr 1.8fr 3fr 3fr 1.3fr 1.3fr; }
+.k02-sei > .k02-numero { font-size: clamp(.625rem, 3vw, .8125rem); letter-spacing: -.01em; }
 .k02-sei > .k02-posto { border-radius: 999px; }
 .k02-sei > .k02-scelto { background: var(--verde); border-color: var(--verde); color: var(--su-verde); }
 .k02-nota { margin-top: 12px; }
