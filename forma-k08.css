@@ -1,0 +1,43 @@
+/* Bozza, non caricata da index.html: stili propri della forma nuova della lezione con chiave 8. Usa i colori di stile.css e le classi di forma.css. */
+
+.lezione .k08-titolo { margin-top: 8px; }
+
+/* infografica concettuale: le fasi che si toccano */
+.k08-fase { cursor: pointer; outline: none; }
+.k08-fase.acceso > rect:first-child { stroke: #0e4823; stroke-width: 3; } .k08-fase:focus-visible > rect:first-child { stroke: #1f6f8b; stroke-width: 3; }
+.k08-passo { cursor: pointer; } .k08-passo.k08-acceso { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde); }
+.k08-capo { display: flex; gap: 10px; align-items: center; font-size: 1.0625rem; line-height: 1.3; }
+.k08-strati { display: grid; gap: 3px; } .k08-strati i { font-style: normal; font-size: .875rem; font-weight: 650; text-align: center; border-radius: 6px; padding: 5px 8px; min-height: 14px; line-height: 1.3; }
+.k08-t0 { background: var(--verde); color: var(--su-verde); } .k08-t1 { background: var(--petrolio); color: var(--carta); } .k08-t2 { background: color-mix(in srgb, var(--petrolio) 50%, var(--carta)); }
+.k08-strati .k08-sotto { opacity: .35; padding: 0; min-height: 12px; } .k08-strati .k08-contesto { background: var(--verde-chiaro); } .k08-strati .k08-fermi { border: 2px solid var(--testo-2); }
+.k08-spiega { border-top: 1px solid var(--bordo); padding-top: 8px; font-size: .9375rem; color: var(--testo-2); }
+
+/* il giudice */
+.k08-coppia + .k08-coppia { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--bordo); } .k08-coppia small { display: block; font-size: .8125rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--verde); }
+.k08-risposte { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .k08-risposte button { font-weight: 400; text-align: left; justify-content: flex-start; line-height: 1.4; }
+.k08-coppia .piccolo { margin-top: 8px; min-height: 1.5em; } .k08-coppia + div { margin-top: 14px; padding-top: 2px; border-top: 1px solid var(--bordo); } [id^="s30-f08-"] .banco > div + .piccolo { margin-top: 8px; }
+
+/* uno contro cento */
+.k08-due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .k08-due > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 14px; display: grid; gap: 4px; justify-items: center; align-content: end; text-align: center; font-size: .9375rem; line-height: 1.4; }
+.k08-due .k08-scelto { border: 2px solid var(--verde); } .k08-due .fermo { margin-top: 4px; } .k08-confronto .piccolo { margin-top: 10px; }
+.k08-cento { display: grid; grid-template-columns: repeat(10, 11px); gap: 3px; margin-bottom: 8px; } .k08-uno { margin-bottom: 8px; } .k08-cento i, .k08-uno i { display: block; width: 11px; height: 11px; border-radius: 2.5px; background: var(--campo); } .k08-uno i { background: var(--verde); }
+
+/* il premio */
+.k08-prove { display: grid; grid-template-columns: repeat(32, 1fr); gap: 4px; margin-top: 12px; } .k08-prove i { aspect-ratio: 1; border-radius: 3px; background: var(--spenta); } .k08-prove .si { background: var(--avviso); border-radius: 50%; }
+
+/* i passaggi e i risultati scritti */
+.k08-catena { display: grid; gap: 8px; margin-top: 16px; } .k08-tratto { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.k08-tratto i { width: 38px; height: 38px; display: grid; place-items: center; font-style: normal; font-weight: 650; border-radius: 9px; border: 1.5px dashed var(--campo); color: var(--testo-2); } .k08-tratto .si { background: var(--petrolio); border: 0; color: var(--carta); }
+.k08-tratto span { background: var(--verde-chiaro); border-radius: 8px; padding: 6px 12px; font-size: .9375rem; font-weight: 650; }
+
+/* le due scatole */
+.k08-scatole > div { min-height: 104px; } .k08-scatole + div { margin-top: 16px; } [id^="s30-f08-"] .quesito + .piccolo { margin-top: 4px; } .k08-scatole .chip li { border-radius: 10px; }
+
+/* dal comportamento alle ipotesi */
+.k08-vedi { margin-top: 0; } .k08-vedi button { font-size: .9375rem; min-height: 42px; } .k08-flusso { margin-top: 14px; } .k08-flusso small { font-size: .8125rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--testo-2); line-height: 1.35; }
+
+@media (max-width: 720px) {
+  .k08-risposte { grid-template-columns: 1fr; } .k08-vedi button { flex: 1 1 100%; } .k08-prove { grid-template-columns: repeat(16, 1fr); }
+  .k08-tratto i { width: 34px; height: 34px; } .k08-tratto span { flex: 1 1 auto; padding-inline: 8px; }
+  .k08-due > div { padding: 12px 8px; } .k08-cento { grid-template-columns: repeat(10, 9px); gap: 2px; } .k08-cento i, .k08-uno i { width: 9px; height: 9px; }
+}

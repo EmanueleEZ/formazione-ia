@@ -1,0 +1,42 @@
+/* Bozza, non caricata da index.html: stili propri della forma nuova della lezione con chiave 7. Usa i colori di stile.css e le classi di forma.css. */
+
+/* infografica concettuale: le voci che si toccano */
+.k07-voce { cursor: pointer; outline: none; }
+.k07-voce.acceso rect:first-child { stroke: #0e4823; stroke-width: 3; } .k07-voce:focus-visible rect:first-child { stroke: #1f6f8b; stroke-width: 3; }
+.k07-pila li { display: flex; justify-content: space-between; gap: 10px; padding-block: 9px; font-variant-numeric: tabular-nums; }
+.composta.k07-nastro { margin-top: 0; } .k07-nastro span { flex-basis: 0; display: grid; place-items: center; color: var(--carta); font-size: .9375rem; font-weight: 650; } .k07-nastro .k07-qui { box-shadow: inset 0 0 0 4px var(--carta), inset 0 0 0 6px var(--testo); }
+.k07-esce { background: var(--verde); color: var(--su-verde); border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+
+/* pezzi comuni agli strumenti di questa lezione */
+.k07-scelte { margin-top: 0; } .k07-scelte + .k07-scelte { margin-top: 10px; } .k07-scelte + .fumetto { margin-top: 14px; }
+.lezione .k07-capo { margin-top: 8px; }
+[id^="s30-f07-"] .esito + .piccolo, .k07-verso ~ .piccolo { margin-top: 10px; }
+
+/* il piano del verso */
+.k07-verso { margin-top: 18px; display: grid; } .k07-seme { justify-self: start; background: var(--verde); color: var(--su-verde); border-radius: 10px; padding: 7px 12px; font-size: .9375rem; font-weight: 650; line-height: 1.35; }
+.k07-arco { position: relative; height: 28px; margin: 0 calc(100% / 7) 0 calc(100% / 14); }
+.k07-arco::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; border: solid var(--verde); border-width: 0 0 3px 3px; border-radius: 0 0 0 8px; }
+.k07-arco::after { content: ""; position: absolute; right: -8px; top: 12px; border: 8px solid transparent; border-top: 13px solid var(--verde); border-bottom: 0; }
+.k07-forzata .k07-arco::before { border-color: var(--petrolio); } .k07-forzata .k07-arco::after { border-top-color: var(--petrolio); }
+.k07-caselle { display: grid; grid-template-columns: repeat(5, 1fr) 2fr; gap: 5px; margin-top: 2px; } .k07-caselle i { height: 46px; display: grid; place-items: center; text-align: center; font-style: normal; font-size: .9375rem; font-weight: 650; line-height: 1.2; border: 1px solid var(--campo); border-radius: 9px; background: var(--carta); }
+.k07-caselle i:last-child { background: var(--verde); border-color: var(--verde); color: var(--su-verde); }
+.k07-forzata .k07-seme, .k07-forzata .k07-caselle i:last-child { background: var(--petrolio); border-color: var(--petrolio); color: var(--carta); }
+.k07-sigla .k07-seme { background: none; color: var(--testo-2); border: 1px dashed var(--campo); } .k07-sigla .k07-arco { visibility: hidden; } .k07-sigla .k07-caselle i:last-child { background: var(--carta); border-color: var(--campo); }
+.k07-dieci { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 320px; margin-top: 18px; } .k07-dieci i { height: 18px; border-radius: 5px; border: 1.5px solid var(--campo); } .k07-dieci .si { background: var(--petrolio); border-color: var(--petrolio); }
+.k07-quanto { margin-top: 8px; font-size: .9375rem; color: var(--testo-2); line-height: 1.45; }
+
+/* il freno */
+.k07-due { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: center; margin-top: 14px; } .k07-medio { max-width: 400px; border-radius: 12px; }
+
+/* la nostra prova: otto titoli, cinque risposte ognuno */
+.k07-titoli { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; max-width: 420px; margin-top: 16px; } .k07-titoli div { display: grid; gap: 4px; } .k07-titoli i { height: 18px; border-radius: 5px; border: 1.5px solid var(--campo); background: var(--carta); } .k07-titoli .si { background: var(--avviso); border-color: var(--avviso); }
+.k07-prova > p + .k07-scelte { margin-top: 10px; }
+
+/* venti risposte */
+.k07-venti { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; max-width: 420px; margin-top: 14px; } .k07-venti i { height: 26px; border-radius: 7px; background: var(--spenta); } .k07-venti .si { background: var(--avviso); border-radius: 13px; }
+
+@media (max-width: 720px) {
+  .k07-due { grid-template-columns: 1fr; gap: 4px; } .k07-medio { margin-inline: auto; }
+  .k07-scelte button { flex: 1 1 100%; }
+  .k07-caselle { grid-template-columns: repeat(5, 1fr) 2.6fr; } .k07-arco { margin: 0 calc(100% / 5.85) 0 calc(100% / 15.2); }
+}

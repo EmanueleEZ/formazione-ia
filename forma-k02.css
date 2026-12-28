@@ -1,0 +1,48 @@
+/* Bozza, non caricata da index.html: stili propri della lezione «Dal testo ai numeri» (modulo 1, chiave 2). Usa i colori di stile.css. */
+
+/* infografica concettuale: la colonna seguita, su PC e su telefono */
+.k02-colonna { cursor: pointer; outline: none; }
+.k02-colonna.acceso rect:not(:first-child) { stroke: #0e4823; stroke-width: 3; } .k02-colonna.acceso path { stroke: #0e4823; stroke-width: 3.5; } .k02-colonna.acceso circle { fill: #0e4823; }
+.k02-colonna:focus-visible rect:not(:first-child) { stroke: #1f6f8b; stroke-width: 3; }
+.k02-sei { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-inline: -6px; }
+.k02-sei > * { display: grid; place-items: center; min-height: 40px; padding: 2px 0; border: 1.5px solid var(--petrolio); border-radius: 8px; background: var(--carta); font-size: .875rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.k02-sei > .k02-pezzo { background: var(--verde-chiaro); border-color: var(--verde); }
+.k02-sei > .k02-lista { background: var(--petrolio-tinta); font-size: .8125rem; font-weight: 400; padding: 5px 0; }
+.k02-sei > .k02-posto { border-radius: 999px; }
+.k02-sei > .k02-scelto { background: var(--verde); border-color: var(--verde); color: var(--su-verde); }
+.k02-nota { margin-top: 12px; }
+
+/* i nodi della lezione dentro la spiegazione completa */
+[id^=s30-f02-] .completa > h3:first-of-type { margin-top: 6px; } [id^=s30-f02-] .completa > ul { max-width: 66ch; padding-left: 22px; margin: 14px 0; line-height: 1.6; } [id^=s30-f02-] .completa > ul li { margin-top: 9px; } [id^=s30-f02-] .completa > ul + p { margin-top: 15px; } [id^=s30-f02-] .completa > p + .scorre { margin-top: 14px; }
+
+/* scheda 1: quadretti */
+.k02-fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; line-height: 1.35; } .k02-fila + .k02-fila { margin-top: 12px; }
+.k02-fila div { flex: 0 1 100%; display: grid; grid-template-columns: repeat(19, 1fr); gap: 3px; max-width: 520px; } .k02-fila i { aspect-ratio: 1; border-radius: 4px; background: var(--petrolio); }
+.k02-en i { background: var(--verde); } .k02-sola i { background: var(--campo); }
+
+/* scheda 2: due sguardi */
+.riga.k02-prima, .spunta.k02-prima { margin-top: 0; }
+.k02-vista { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; min-height: 66px; align-content: center; }
+.k02-vista span { display: grid; place-items: center; min-width: 26px; height: 40px; padding: 0 4px; border-radius: 6px; background: var(--carta); border: 1px solid var(--bordo); font-size: 1.125rem; }
+.k02-vista .k02-trovata { background: var(--verde); border-color: var(--verde); color: var(--su-verde); font-weight: 700; }
+.k02-suo span { height: 62px; min-width: 44px; padding: 6px 10px; background: var(--petrolio-tinta); border-color: var(--petrolio); line-height: 1.2; font-variant-numeric: tabular-nums; } .k02-suo small { font-size: .875rem; color: var(--testo-2); }
+.k02-vista + .esito + .piccolo { margin-top: 8px; }
+
+/* scheda 3: la mappa */
+.k02-mappa { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: center; margin-top: 10px; } .k02-mappa + p { margin-top: 10px; }
+.k02-vicini { counter-reset: k02; } .chip.k02-vicini li { counter-increment: k02; } .k02-vicini li::before { content: counter(k02) ". "; color: var(--verde); }
+
+/* scheda 4: il sacchetto */
+.k02-due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; } .k02-due > div { background: var(--petrolio-tinta); border-radius: 12px; padding: 12px 14px; }
+.chip .k02-diverso { background: var(--verde); border-color: var(--verde); color: var(--su-verde); }
+[id^=s30-f02-] .guida + .banco { margin-top: 10px; } [id^=s30-f02-] .banco + .guida { margin-top: 16px; }
+
+/* scheda 5: il limite dei mille caratteri */
+.k02-limite { position: relative; height: 34px; margin-top: 20px; border-radius: 8px; background: color-mix(in srgb, var(--spenta) 35%, transparent); } .k02-limite i { display: block; height: 100%; border-radius: 8px; background: var(--verde); transition: width .3s; } .k02-limite.k02-oltre i { background: var(--avviso); }
+.k02-limite u { position: absolute; left: 80%; top: -8px; bottom: -8px; border-left: 3px dashed var(--testo); } .k02-segno { width: 80%; text-align: right; margin-top: 8px; }
+
+/* infografica operativa sul telefono: il conto */
+.k02-conto { display: grid; gap: 4px; } .k02-conto p { display: grid; grid-template-columns: 6rem 1fr; gap: 10px; align-items: baseline; background: var(--verde-chiaro); border-radius: 8px; padding: 4px 10px; } .k02-conto b { font-size: 1.0625rem; font-variant-numeric: tabular-nums; text-align: right; } .k02-conto p:last-child { background: var(--verde); color: var(--su-verde); }
+
+@media (max-width: 720px) { .k02-mappa, .k02-due { grid-template-columns: 1fr; } .k02-suo span { min-width: 38px; padding: 6px 7px; } }
+@media (prefers-reduced-motion: reduce) { .k02-limite i { transition: none; } }

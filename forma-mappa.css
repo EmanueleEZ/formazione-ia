@@ -1,0 +1,59 @@
+/* Bozza, non caricata da index.html: stile della mappa che si tocca (forma-mappa.js). Usa i colori di stile.css e i pezzi di forma.css.
+   Dentro il disegno i colori sono valori fissi, come nelle altre infografiche: la tavola resta chiara anche nel tema scuro. */
+
+/* il disegno: ciò che si vede solo nella pagina, e non nell'immagine salvata */
+.mappa-piu, .mappa-solo-pagina { display: inline; }
+.mappa-tasto { cursor: pointer; }
+.mappa-tasto .mappa-forma { transition: fill .15s; }
+.mappa-tasto:hover .mappa-forma { fill: #d7ebcb; } .mappa-ricca:hover .mappa-forma { fill: #fff; stroke: #0e4823; }
+.mappa-tasto:focus { outline: none; } .mappa-tasto:focus-visible { outline: 3px solid #1f6f8b; outline-offset: 3px; border-radius: 12px; }
+/* la voce aperta: piena, con il filo verde e il segno meno */
+.mappa-tasto[aria-expanded=true] .mappa-forma { fill: #0e4823; stroke: #0e4823; stroke-width: 4; }
+.mappa-filo.mappa-acceso { stroke: #0e4823; stroke-width: 6; }
+.mappa-tasto[aria-expanded=true]:not(.mappa-ricca) text { fill: #fff; }
+.mappa-tasto[aria-expanded=true]:not(.mappa-ricca) circle:not(.mappa-forma) { fill: #fff; } .mappa-tasto[aria-expanded=true]:not(.mappa-ricca) circle:not(.mappa-forma) + text { fill: #0e4823; }
+.mappa-tasto[aria-expanded=true]:not(.mappa-ricca) path { stroke: #fff; } .mappa-tasto[aria-expanded=true] .mappa-piu path { stroke: #0e4823; }
+.mappa-tasto[aria-expanded=true] .mappa-verticale { display: none; }
+/* i riquadri che contengono un disegno: si accendono la cornice e la testata, e il disegno dentro resta leggibile */
+.mappa-ricca[aria-expanded=true] .mappa-forma { fill: #fff; stroke-width: 5; }
+.mappa-ricca[aria-expanded=true] .mappa-striscia { display: inline; }
+.mappa-ricca[aria-expanded=true] .mappa-testata text { fill: #fff; } .mappa-ricca[aria-expanded=true] .mappa-testata circle, .mappa-ricca[aria-expanded=true] .mappa-piu circle { fill: #fff; } .mappa-ricca[aria-expanded=true] .mappa-testata circle + text { fill: #0e4823; }
+
+/* il pannello, sotto il disegno */
+.mappa-pannello { margin-top: 10px; border: 2px dashed var(--campo); border-radius: 14px; background: var(--carta); padding: 14px 18px; }
+.mappa-pannello.mappa-pieno { border: 2px solid var(--verde); display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px 26px; align-items: start; }
+.mappa-f .mappa-invito { max-width: none; color: var(--testo-2); }
+.mappa-capo { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mappa-f .mappa-capo h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+.mappa-capo button { min-height: 36px; padding: 4px 12px; font-size: .9375rem; }
+
+/* le parti, uguali nel pannello e nell'elenco del telefono */
+.mappa-f h4 { margin: 0 0 3px; font-size: .9375rem; line-height: 1.35; font-weight: 700; color: var(--verde); }
+.mappa-f .mappa-prova p, .mappa-f .mappa-lato p { max-width: none; margin: 0; line-height: 1.5; } .mappa-f .mappa-prova p + p { margin-top: 8px; } .mappa-f .mappa-lato p + h4 { margin-top: 12px; }
+.mappa-prova p { font-size: 1rem; } .mappa-lato > p { font-size: .9375rem; }
+.mappa-dove { display: grid; gap: 6px; margin-top: 4px; }
+.mappa-dove a, .mappa-qui { display: grid; gap: 1px; padding: 7px 34px 8px 12px; border: 1px solid var(--bordo); border-radius: 10px; line-height: 1.3; }
+.mappa-dove a { position: relative; background: var(--verde-chiaro); color: var(--testo); text-decoration: none; } .mappa-dove a:hover { border-color: var(--verde); } .mappa-dove a:hover b { text-decoration: underline; }
+.mappa-dove a::after { content: "\2192"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font: 700 1.125rem/1 system-ui, sans-serif; color: var(--verde); }
+.mappa-altre .mappa-dove a { background: var(--carta); }
+.mappa-qui { border-style: dashed; } .mappa-dove small { font-size: .875rem; color: var(--testo-2); } .mappa-dove a small { color: inherit; } .mappa-dove b { font-weight: 650; }
+.mappa-f .mappa-altre { margin: 6px 0 0; border: 0; padding: 0; } .mappa-altre > summary { font-size: .9375rem; padding-block: 6px; }
+.mappa-f .mappa-oltre { grid-column: 1 / -1; margin: 0; background: var(--tenue); padding: 0 14px; } .mappa-oltre[open] { padding-bottom: 12px; } .mappa-f .mappa-oltre p { max-width: 78ch; line-height: 1.55; margin: 0; }
+
+/* telefono: l'elenco */
+.mappa-gruppo { display: flex; align-items: center; gap: 10px; font-weight: 700; line-height: 1.3; } .mappa-f .mappa-riga + .mappa-gruppo { margin-top: 18px; }
+.mappa-elenco { border: 1px solid var(--bordo); border-radius: 16px; background: var(--tenue); padding: 14px; }
+.mappa-f .mappa-riga { margin: 8px 0 0; padding: 0; border: 2px solid var(--verde); border-radius: 12px; background: var(--carta); overflow: hidden; overflow-anchor: none; }
+.mappa-riga > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; line-height: 1.3; font-weight: 700; } .mappa-riga > summary::-webkit-details-marker { display: none; }
+.mappa-testi { flex: 1; display: grid; gap: 2px; } .mappa-testi small { font-size: .9375rem; font-weight: 400; line-height: 1.4; color: var(--testo-2); } .mappa-riga[open] .mappa-testi small { color: inherit; }
+.mappa-riga > summary::after { content: "+"; font: 700 1.5rem/1 system-ui, sans-serif; color: var(--verde); } .mappa-riga[open] > summary::after { content: "\2212"; color: inherit; }
+.mappa-riga[open] > summary { background: var(--verde); color: var(--su-verde); } .mappa-riga[open] > summary .num { background: var(--su-verde); color: var(--verde); }
+.mappa-riga > summary:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+.mappa-corpo { display: grid; gap: 14px; padding: 14px; }
+.mappa-f .mappa-coda { background: var(--verde); color: var(--su-verde); border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-weight: 650; line-height: 1.45; }
+
+/* la pagina iniziale: i due ingressi, e la mappa quando si apre */
+.mappa-ingressi { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.mappa-ingressi > .tappa { margin: 0; display: flex; flex-direction: column; } .mappa-ingressi .riga { margin-top: auto; padding-top: 14px; } .mappa-comincia { border: 2px solid var(--verde); }
+.mappa-sopra { font-size: .9375rem; color: var(--testo-2); }
+@media (max-width: 720px) { .mappa-ingressi { grid-template-columns: 1fr; gap: 12px; } .mappa-ingressi > .tappa { padding: 16px 18px; } .mappa-sezione .mappa-elenco { border: 0; padding: 0; background: none; } }

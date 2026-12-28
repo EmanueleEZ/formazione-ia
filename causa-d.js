@@ -4,7 +4,7 @@
   const { P, B, I, H, UL, OL, ax, it, tab, caso, pratica } = M1, { controllo } = M3;
 
   M3.lezioni[9] = ["Quando la causa è in uno strumento", 45, () => [
-    h("p", { class: "apertura" }, "Un assistente che apre file, interroga un gestionale o cerca in rete ragiona su ciò che gli torna indietro. Se lo strumento risponde «errore», se ne accorgono tutti. Se risponde con un numero sbagliato e ben scritto, non se ne accorge quasi nessuno, e l'errore prosegue con l'aria di un dato verificato."),
+    h("p", { class: "apertura" }, "Un assistente che apre file, interroga un gestionale o cerca in rete ragiona su ciò che gli torna indietro. Se lo strumento risponde «errore», di solito lo tratta come un problema. Se risponde con un numero sbagliato e ben scritto, lo fa meno spesso, e l'errore può proseguire con l'aria di un dato verificato."),
     H("Rumorosi e silenziosi"),
     P("Un ricercatore ha rotto apposta gli strumenti di sei modelli durante lavori a più passaggi, e ha guardato se trattavano il risultato come un problema. ", fonte("Kraishan, 2026", ax("2610.10062"))),
     tab(["Che cosa restituiva lo strumento", "Lo tratta come un problema, su 100"], [["Un errore dichiarato", "91"], ["Un valore sbagliato ma verosimile", "59"], ["Niente di rotto, per confronto", "27"]]),

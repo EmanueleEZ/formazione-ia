@@ -1,0 +1,49 @@
+/* Bozza, non caricata da index.html: stili propri della forma nuova della lezione 5 (chiave), «Dove sta quello che sa». Usa i colori di stile.css. */
+[id^="s30-f05-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s30-f05-"] .completa > .scorre { margin-top: 14px; } [id^="s30-f05-"] .completa > .caso { margin-top: 18px; }
+[id^="s30-f05-"] .manopole output { white-space: nowrap; padding-left: 10px; }
+.riga.k05-prima { margin-top: 0; }
+
+/* infografica: le parti spente mentre se ne guarda una, e la versione per il telefono */
+.k05-parte { transition: opacity .15s; } .k05-fioco { opacity: .3; }
+.k05-tappa { cursor: pointer; } .k05-tappa.k05-scelta { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+.k05-parole { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-weight: 650; } .k05-parole span { background: var(--tenue); border: 1px solid var(--bordo); border-radius: 8px; padding: 3px 8px; } .k05-parole .si { background: var(--verde-chiaro); border-color: var(--verde); }
+.k05-coda { margin-top: 12px; }
+
+/* scheda 1: le quote dei parametri e la soglia */
+.k05-quote { display: flex; gap: 3px; margin-top: 8px; } .k05-quote div { flex-basis: 0; display: grid; padding: 9px 12px; line-height: 1.3; border-radius: 4px; } .k05-quote div:first-child { border-radius: 10px 4px 4px 10px; } .k05-quote div:last-child { border-radius: 4px 10px 10px 4px; }
+.k05-quote b { font-size: 1.125rem; } .k05-quote span { font-size: .9375rem; } .k05-quote .a { background: var(--verde); color: var(--su-verde); } .k05-quote .b { background: var(--petrolio-tinta); } .k05-quote .c { background: color-mix(in srgb, var(--spenta) 55%, var(--carta)); }
+.k05-soglia { position: relative; display: flex; height: 30px; margin: 34px 0 0; border-radius: 6px; background: color-mix(in srgb, var(--spenta) 35%, transparent); }
+.k05-soglia i { display: block; height: 100%; background: var(--campo); } .k05-soglia i.b { background: var(--spenta); } .k05-soglia i.a.acceso { background: var(--petrolio); } .k05-soglia i.b.acceso { background: var(--verde); }
+.k05-soglia::after { content: ""; position: absolute; left: 50%; top: -8px; bottom: -8px; border-left: 3px solid var(--testo); } .k05-soglia em { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font-style: normal; font-size: .875rem; font-weight: 650; }
+.k05-soglia + .esito { margin-top: 18px; }
+
+/* scheda 2: gli strati tolti e le capitali che restano */
+.k05-strati { display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; margin-top: 16px; } .k05-strati i { height: 34px; border-radius: 4px; background: var(--petrolio); }
+.k05-strati i.via { background: none; border: 1.5px dashed var(--avviso); } .k05-strati i.prova { background: repeating-linear-gradient(135deg, var(--petrolio) 0 4px, var(--petrolio-tinta) 4px 8px); }
+.k05-assi { display: flex; justify-content: space-between; margin-top: 4px; font-size: .875rem; }
+.k05-capitali { display: grid; grid-template-columns: repeat(17, 1fr); gap: 5px; margin-top: 14px; max-width: 460px; } .k05-capitali i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--campo); } .k05-capitali i.si { background: var(--verde); border-color: var(--verde); } .k05-capitali i.forse { background: linear-gradient(90deg, var(--verde) 50%, transparent 50%); border-color: var(--verde); }
+
+/* scheda 3: le due strade */
+.k05-strade { margin-top: 12px; } .k05-capo { background: var(--verde); color: var(--su-verde); border-radius: 12px; padding: 11px 16px; font-weight: 650; }
+.k05-rami { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-top: 24px; } .k05-rami > div { position: relative; display: grid; gap: 2px; align-content: start; border-radius: 12px; padding: 11px 14px; line-height: 1.4; }
+.k05-rami > div::before { content: ""; position: absolute; left: 50%; top: -20px; height: 15px; border-left: 3px solid var(--verde); } .k05-rami span { font-size: .9375rem; }
+.k05-rami .si { background: var(--verde-chiaro); border: 1.5px solid var(--verde); } .k05-rami .no { background: var(--carta); border: 1.5px dashed var(--campo); } .k05-rami > .no::before { border-left-style: dashed; border-color: var(--campo); }
+
+/* scheda 4: gli esperti */
+.k05-usati { height: 14px; border-radius: 7px; background: var(--spenta); overflow: hidden; margin-top: 12px; } .k05-usati i { display: block; height: 100%; background: var(--verde); }
+.k05-esperti { display: grid; grid-template-columns: repeat(64, 1fr); gap: 2px; margin-top: 14px; } .k05-esperti i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--spenta) 70%, transparent); } .k05-esperti i.si { background: var(--verde); outline: 2px solid var(--verde); }
+
+/* scheda 5: la porta e le tre misure */
+.k05-porta { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 14px; } .k05-porta div { display: grid; gap: 2px; border-radius: 12px; padding: 12px 14px; background: var(--petrolio-tinta); line-height: 1.4; } .k05-porta div span { font-size: .9375rem; }
+.k05-porta .arriva { background: var(--verde-chiaro); } .k05-porta .vuoto { background: none; border: 1.5px dashed var(--campo); } .k05-varco { border: 2px solid var(--campo); border-radius: 8px; padding: 10px 14px; font-weight: 650; text-align: center; } .k05-varco.aperto { border-color: var(--verde); color: var(--verde); }
+.k05-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; } .k05-tre > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; display: grid; gap: 5px; align-content: start; } .k05-tre p { font-size: .9375rem; line-height: 1.45; } .k05-tre .k05-grande { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; } .k05-tre .manca { background: none; border: 1.5px dashed var(--campo); }
+
+/* operativa per il telefono: quanto dura una correzione */
+.k05-durata { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 5px; align-items: center; font-size: .9375rem; } .k05-durata span { padding-right: 6px; } .k05-durata i { height: 20px; border-radius: 5px; border: 1px dashed var(--campo); } .k05-durata i.b { background: var(--petrolio); border: 0; } .k05-durata i.a { background: var(--verde); border: 0; } .k05-durata i.lungo { grid-column: span 3; }
+
+@media (max-width: 720px) {
+  .k05-quote { flex-direction: column; } .k05-quote div { display: flex; gap: 8px; align-items: baseline; flex-basis: auto; } .k05-quote div:nth-child(n) { border-radius: 8px; } .k05-quote .a { padding-block: 22px; }
+  .k05-strati { gap: 2px; } .k05-strati i { border-radius: 2px; } .k05-capitali { gap: 4px; }
+  .k05-esperti { grid-template-columns: repeat(32, 1fr); gap: 2px; } .k05-porta, .k05-tre { grid-template-columns: 1fr; }
+  .k05-rami { grid-auto-flow: row; margin-top: 10px; } .k05-rami > div::before { display: none; }
+}

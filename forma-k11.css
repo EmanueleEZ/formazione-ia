@@ -1,0 +1,28 @@
+/* Bozza, non caricata da index.html: stili propri della lezione «Imparare dagli esempi che gli dai» (modulo 1, chiave 11). Usa i colori di stile.css. */
+
+/* le tre etichette della prova: hanno sempre anche il nome scritto */
+.k11-et { display: inline-block; min-width: 3.9em; text-align: center; border-radius: 7px; padding: 3px 8px; font-size: .875rem; font-weight: 700; line-height: 1.35; color: #fff; } .k11-blu { background: #2b5fa5; } .k11-verde { background: #2f7a43; } .k11-rosso { background: #b3392f; }
+.k11-vuota { background: none; border: 1px dashed var(--campo); color: var(--testo-2); font-weight: 400; }
+
+/* le parti che si toccano, nel disegno e nella versione per il telefono */
+.k11-tocca { cursor: pointer; outline: none; }
+svg .k11-tocca.acceso > rect:first-child { stroke: #0e4823; stroke-width: 3; } svg .k11-tocca:focus-visible > rect:first-child { stroke: #1f6f8b; stroke-width: 3; }
+div.k11-tocca.acceso { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); } div.k11-tocca:focus-visible { outline: 3px solid var(--petrolio); outline-offset: 2px; }
+.k11-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .k11-quadro > b { font-size: .9375rem; line-height: 1.3; align-self: end; } .k11-quadro > .k11-riga { grid-column: 1 / -1; margin-top: 6px; }
+.k11-casella { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 10px; display: grid; gap: 8px; align-content: start; justify-items: start; font-size: .9375rem; line-height: 1.4; } .k11-casella.nuova { border-style: dashed; border-color: var(--campo); }
+.k11-regola { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 10px; display: grid; grid-template-columns: 116px 1fr; gap: 12px; align-items: center; margin-top: 8px; line-height: 1.4; } .k11-regola svg { display: block; width: 116px; height: auto; } .k11-regola b { display: block; }
+.k11-stretta { margin-top: 10px; } .k11-disegno { display: block; width: 100%; max-width: 360px; height: auto; } .banco .k11-disegno { margin-top: 14px; }
+
+/* le prove sulle etichette */
+.k11-elenco { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; } .k11-elenco li { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 8px; padding: 6px 10px; font-size: .9375rem; line-height: 1.4; } .k11-elenco .k11-et { flex: none; }
+.k11-sotto { font-weight: 650; margin-top: 14px; }
+.k11-prova { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 10px 12px; margin-top: 8px; display: grid; gap: 8px; } .k11-prova > span { display: flex; flex-wrap: wrap; gap: 5px; } .k11-prova .k11-et { min-width: 0; flex: 0 1 4rem; padding-inline: 4px; }
+.k11-regole { display: grid; gap: 8px; margin-top: 10px; } .k11-regole > div { background: var(--carta); border: 1px solid var(--verde); border-left-width: 6px; border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; line-height: 1.45; } .k11-regole > .fuori { border-color: var(--campo); border-style: dashed; color: var(--testo-2); } .k11-regole .fuori b { text-decoration: line-through; } .k11-regole span { font-size: .9375rem; }
+.k11-aggiungi { display: grid; gap: 8px; margin-top: 10px; } .k11-aggiungi button { justify-content: space-between; text-align: left; gap: 10px; font-weight: 400; line-height: 1.4; } .k11-aggiungi .k11-et { flex: none; }
+
+/* quanto dura */
+.k11-dura { display: grid; gap: 8px; margin-top: 14px; } .k11-dura > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; } .k11-dura span { grid-column: 1; font-size: .9375rem; line-height: 1.45; color: var(--testo-2); }
+.k11-dura i { grid-column: 2; grid-row: 1 / 3; font-style: normal; font-weight: 700; font-size: .9375rem; border-radius: 999px; padding: 3px 12px; background: var(--verde-chiaro); } .k11-dura .no i { background: none; border: 1px dashed var(--campo); color: var(--testo-2); }
+
+.k11-spunta input { flex: none; }
+@media (max-width: 720px) { .k11-larga { display: none; } .k11-prova > span:not(.piccolo) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; } .k11-prova .k11-et { font-size: .75rem; padding-inline: 0; } }
