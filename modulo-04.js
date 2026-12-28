@@ -32,7 +32,7 @@
         P("Si ascolta senza guardare lo schermo. In quattro punti ti fa una domanda e aspetta: rispondi ad alta voce."),
         podcast("s04-podcast", "audio/puntata-04.mp3", D.puntata)),
       tappa({ id: "s04-memoria", forma: "Strumento", minuti: 10, titolo: "Ci sta, nel tuo computer?" },
-        P("Per rispondere, un modello deve stare tutto nella memoria veloce, insieme al testo che ha davanti. Sono i due numeri da guardare prima di comprare una macchina o scaricare un file."),
+        P("Per rispondere in fretta, un modello deve stare tutto nella memoria veloce, insieme al testo che ha davanti. Se una parte resta nella memoria ordinaria del computer funziona lo stesso, molto più piano. Sono i due numeri da guardare prima di comprare una macchina o scaricare un file."),
         percorso([
           ["s04-q-compresso", "Modello da 8 miliardi, a 16 bit. Lo comprimi a 4. Che cosa succede alla memoria?", ["Resta uguale", "Scende a circa un terzo", "Scende della metà"], "Da 16 GB scende a circa 5: un file detto «a 4 bit» ne usa in media un po' di più. Contando tutto, su una macchina da 8 GB prima non ci stava, adesso sì.", () => c.imposta("1", "4", 0, 1)],
           ["s04-q-testo", "Stesso modello, a 4 bit. Gli dai da leggere 128 mila token, più di duecento pagine. Che cosa pesa di più?", ["Il modello", "Il testo che tiene davanti", "Uguale"], "Il testo: quasi 20 GB contro 5 del modello. Per ogni token il modello conserva degli appunti, e gli appunti occupano memoria.", () => c.imposta("1", "4", 5, 1)],

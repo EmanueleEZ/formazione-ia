@@ -111,7 +111,7 @@
     const sintesi = h("div", { class: "spiega" });
     const aggiorna = () => {
       const pr = deposito.leggi("s02-prev-giudice"); sintesi.hidden = !(deposito.leggi("s02-giud-orari", 0) && deposito.leggi("s02-giud-stanza", 0));
-      sintesi.replaceChildren(h("b", null, "Il consiglio letto per primo ha vinto 82 volte su 100."), pr !== "" && P("Tu prevedevi " + pr + "."), P("Se l'ordine non contasse, il primo vincerebbe con un consiglio e perderebbe con l'altro, e il totale starebbe intorno a 50."));
+      sintesi.replaceChildren(h("b", null, "Il consiglio letto per primo ha vinto 82 volte su 100."), ...(pr !== "" ? [P("Tu prevedevi " + pr + ".")] : []), P("Se l'ordine non contasse, il primo vincerebbe con un consiglio e perderebbe con l'altro, e il totale starebbe intorno a 50."));
     };
     ["s02-giud-orari", "s02-giud-stanza", "s02-prev-giudice"].forEach(k => deposito.ascolta(k, aggiorna)); aggiorna();
     return h("div", null,

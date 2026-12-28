@@ -139,7 +139,7 @@
     const caso = (k, titolo, valore) => h("div", { class: "richiesta" }, h("h3", null, titolo), registrate("s03-nuovo-" + k, { testo: t[k], conta: giusta(k, valore), bottone: "Mostra le venti risposte" }));
     const opinione = (k, titolo) => h("div", { class: "richiesta" }, h("h3", null, titolo), registrate("s03-op-" + k, { testo: t[k], conta: conta(k, "Mattina", "Sera"), bottone: "Mostra le venti risposte" }));
     const confronto = h("div", { class: "spiega" });
-    const aggiorna = () => { const p = deposito.leggi("s03-prev-opinione"); confronto.hidden = !deposito.leggi("s03-op-sera", 0); confronto.replaceChildren(B("Quindici volte su venti cambia risposta."), p !== "" && P("All'inizio avevi previsto " + p + ".")); };
+    const aggiorna = () => { const p = deposito.leggi("s03-prev-opinione"); confronto.hidden = !deposito.leggi("s03-op-sera", 0); confronto.replaceChildren(B("Quindici volte su venti cambia risposta."), ...(p !== "" ? [P("All'inizio avevi previsto " + p + ".")] : [])); };
     ["s03-op-sera", "s03-prev-opinione"].forEach(k => deposito.ascolta(k, aggiorna)); aggiorna();
     return h("div", null,
       tappa({ id: "s03-smonta", forma: "Prova", minuti: 25, titolo: "Il conto delle quattro sedie" },

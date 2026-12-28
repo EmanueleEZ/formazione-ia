@@ -10,7 +10,8 @@ const M2 = { lezioni: [], dati: {} };
   /* pesca n elementi diversi da una lista */
   const pesca = (l, n) => { const x = [...l]; for (let i = 0; i < n; i++) { const j = i + Math.floor(Math.random() * (x.length - i)); [x[i], x[j]] = [x[j], x[i]]; } return x.slice(0, n); };
   /* probabilità che un distacco almeno così grande esca per fortuna, dati i casi discordi */
-  const fortuna = (a, b) => { const n = a + b; if (!n) return 1; let c = 1, s = 1; for (let i = 0; i < Math.min(a, b); i++) { c = c * (n - i) / (i + 1); s += c; } return Math.min(1, 2 * s / 2 ** n); };
+  /* il conto è fatto sui logaritmi: con migliaia di casi discordi le potenze di due e i coefficienti superano i numeri che il browser sa scrivere */
+  const fortuna = (a, b) => { const n = a + b; if (!n) return 1; const L = n * Math.LN2; let lc = 0, s = Math.exp(-L); for (let i = 0; i < Math.min(a, b); i++) { lc += Math.log((n - i) / (i + 1)); s += Math.exp(lc - L); } return Math.min(1, 2 * s); };
   Object.assign(M2, { controllo, cento, pesca, fortuna,
     chiari: () => M2.dati.casi.filter(c => c.t !== "a"), urgente: c => c.t[1] === "U", giusto: (c, r) => (r === 1) === (c.t[1] === "U") });
 
@@ -25,7 +26,7 @@ const M2 = { lezioni: [], dati: {} };
       const u = storia.at(-1), v = storia.map(s => s.giuste), conta = new Map(); v.forEach(k => conta.set(k, (conta.get(k) || 0) + 1));
       const righe = n === 100 ? [] : [...conta].sort((a, b) => b[0] - a[0]).map(([k, q]) => barra(k + " su " + n, q / storia.length, k === u.giuste ? "" : "coda", q + (q === 1 ? " volta" : " volte")));
       corpo.replaceChildren(h("p", null, "Ultima prova: ", B(u.giuste + " su " + n), ". ", storia.length > 1 && "In " + storia.length + " prove il voto più basso è " + Math.min(...v) + " e il più alto " + Math.max(...v) + "."), h("div", { class: "barre" }, righe),
-        u.male.length > 0 && h("details", null, h("summary", null, "Leggi un caso che ha sbagliato"), h("p", { class: "testo" }, u.male[0].x), h("p", { class: "piccolo" }, "Il modello ha risposto «" + (M2.urgente(u.male[0]) ? "ordinaria" : "urgente") + "»; la risposta attesa era «" + (M2.urgente(u.male[0]) ? "urgente" : "ordinaria") + "».")));
+        ...(u.male.length > 0 ? [h("details", null, h("summary", null, "Leggi un caso che ha sbagliato"), h("p", { class: "testo" }, u.male[0].x), h("p", { class: "piccolo" }, "Il modello ha risposto «" + (M2.urgente(u.male[0]) ? "ordinaria" : "urgente") + "»; la risposta attesa era «" + (M2.urgente(u.male[0]) ? "urgente" : "ordinaria") + "»."))] : []));
     };
     mostra(); return h("div", { class: "banco" }, h("p", { class: "piccolo" }, "Quanti casi pesca ogni prova"), h("div", { class: "riga" }, bott), h("div", { class: "riga" }, h("button", { class: "primo", onclick: () => tira(1) }, "Fai una prova"), h("button", { onclick: () => tira(50) }, "Fanne cinquanta")), corpo);
   }

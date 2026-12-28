@@ -41,7 +41,15 @@ const deposito = {
   /* unisce le risposte di un altro dispositivo: per ogni voce resta la più recente */
   unisci(altri) {
     let n = 0;
-    for (const [k, x] of Object.entries(altri)) if (/^s\d\d-[\w-]+$/.test(k) && x && typeof x.t === "number" && "v" in x && !(this.dati[k]?.t >= x.t)) { this.dati[k] = { v: x.v, t: x.t }; this.tieni(k); n++; }
+    for (const [k, x] of Object.entries(altri)) if (/^s\d\d-[\w-]+$/.test(k) && x && typeof x.t === "number" && "v" in x) {
+      const mio = this.dati[k];
+      /* una prova tiene l'elenco dei suoi tentativi: quelli dell'altro dispositivo si aggiungono ai miei, e per lo stesso tentativo resta la versione più recente */
+      if (Array.isArray(x.v?.t) && Array.isArray(mio?.v?.t)) {
+        const [prima, poi] = mio.t >= x.t ? [x, mio] : [mio, x], per = new Map(); for (const a of [...prima.v.t, ...poi.v.t]) per.set(a.nato ?? JSON.stringify(a), a);
+        const t = [...per.values()].sort((a, b) => (a.nato ?? 0) - (b.nato ?? 0));
+        if (JSON.stringify(t) !== JSON.stringify(mio.v.t)) { this.dati[k] = { v: { ...poi.v, t }, t: Math.max(mio.t, x.t) }; this.tieni(k); n++; }
+      } else if (!(mio?.t >= x.t)) { this.dati[k] = { v: x.v, t: x.t }; this.tieni(k); n++; }
+    }
     return n;
   },
   ascolta(k, f) { (this.ascolti[k] ??= []).push(f); },
@@ -393,7 +401,7 @@ function mostraVista() {
   const chiave = k ? nome : "inizio", main = document.getElementById("viste"), testata = document.getElementById("testata"), schede = document.getElementById("schede");
   document.getElementById("attesa")?.remove();
   if (chiave === "inizio") { viste.get("inizio")?.remove(); viste.delete("inizio"); }
-  if (!viste.has(chiave)) { const v = k ? h("div", null, h("p", { class: "intro" }, s.intro[k]), s.costruisci[k]()) : vistaInizio(); viste.set(chiave, v); main.append(v); }
+  if (!viste.has(chiave)) { const v = !k ? vistaInizio() : s.guasto ? h("div", null, h("p", { class: "avviso" }, "Questo modulo non si è caricato: manca uno dei suoi file. Controlla la connessione e ricarica la pagina. Gli altri moduli si aprono.")) : h("div", null, h("p", { class: "intro" }, s.intro[k]), s.costruisci[k]()); viste.set(chiave, v); main.append(v); }
   viste.forEach((v, n) => { v.hidden = n !== chiave; });
   schede.hidden = !k;
   if (k) {
@@ -405,7 +413,8 @@ function mostraVista() {
 }
 async function avvia() {
   deposito.apriLocale();
-  try { for (const s of SETTIMANE) await s.prepara(); }
-  catch { document.getElementById("attesa").textContent = "Il corso non si è caricato. Controlla la connessione e ricarica la pagina."; return; }
+  /* ogni modulo prepara i suoi dati per conto suo: se a uno manca un file, gli altri si aprono lo stesso */
+  await Promise.all(SETTIMANE.map(s => Promise.resolve().then(() => s.prepara()).catch(() => { s.guasto = true; })));
+  if (SETTIMANE.every(s => s.guasto)) { document.getElementById("attesa").textContent = "Il corso non si è caricato. Controlla la connessione e ricarica la pagina."; return; }
   addEventListener("hashchange", mostraVista); mostraVista();
 }
