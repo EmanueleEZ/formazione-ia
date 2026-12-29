@@ -1,0 +1,44 @@
+/* Stili propri della forma nuova della lezione 3 del modulo 2, «Chi decide che cosa è giusto». Usa i colori di stile.css. */
+[id^="s31-f03-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s31-f03-"] .completa > .scorre { margin-top: 14px; }
+[id^="s31-f03-"] .completa > ul, [id^="s31-f03-"] .completa > ol { max-width: 66ch; line-height: 1.68; padding-left: 22px; margin: 14px 0; } [id^="s31-f03-"] .completa > ul li, [id^="s31-f03-"] .completa > ol li { margin-top: 9px; }
+[id^="s31-f03-"] .completa > ul + p, [id^="s31-f03-"] .completa > ol + p { margin-top: 18px; }
+[id^="s31-f03-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; } [id^="s31-f03-"] .numeri { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); } [id^="s31-f03-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.riga.m2k03-prima, .m2k03-conti > .riga { margin-top: 0; } .m2k03-conti > .riga + div { margin-top: 12px; }
+
+/* infografica: le tessere si toccano */
+.m2k03-caso { cursor: pointer; outline: none; } .m2k03-caso:hover rect { stroke: #1f6f8b; stroke-width: 2.5; } .m2k03-caso.acceso rect { stroke: #161a15; stroke-width: 3.5; } .m2k03-caso:focus-visible rect { stroke: #1f6f8b; stroke-width: 4; }
+.m2k03-griglia { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; } .m2k03-griglia button { min-height: 0; height: 26px; padding: 0; border-radius: 5px; border: 1.5px solid var(--campo); background: var(--carta); } .m2k03-griglia button.si { background: var(--verde); border-color: var(--verde); } .m2k03-griglia button.scelta { outline: 3px solid var(--testo); outline-offset: 0; }
+.m2k03-parola { color: var(--petrolio); text-decoration: underline; } .chiave i.m2k03-vuota { background: var(--carta); border: 1.5px solid var(--campo); }
+.m2k03-chi { margin-top: 12px; background: var(--verde); color: var(--su-verde); border-radius: 12px; padding: 11px 14px; font-weight: 650; line-height: 1.4; } .info-idee b.m2k03-grande { font-size: 1.375rem; color: var(--petrolio); }
+
+/* scheda 1 */
+.m2k03-perse { padding-left: 22px; margin: 0; } .m2k03-perse li { margin-top: 8px; font-size: .9375rem; line-height: 1.5; }
+
+/* scheda 2: i cento casi dei medici */
+.m2k03-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 12px; } .m2k03-tre > div { display: grid; gap: 4px; align-content: start; } .m2k03-tre > div > b { font-size: 1.25rem; margin-top: 4px; } .m2k03-tre span { font-size: .9375rem; line-height: 1.4; }
+.m2k03-cento { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; } .m2k03-cento i { aspect-ratio: 1; border-radius: 3px; background: var(--spenta); } .m2k03-cento i.si { background: var(--petrolio); } .m2k03-tre + .piccolo { margin-top: 12px; }
+
+/* scheda 3: accordo e caso */
+.m2k03-accordo { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; margin-top: 14px; } .m2k03-accordo i { aspect-ratio: 1; border-radius: 4px; background: var(--spenta); } .m2k03-accordo i.due { background: var(--verde); }
+.m2k03-accordo i.primo, .chiave i.m2k03-primo { background: var(--petrolio); } .m2k03-accordo i.secondo, .chiave i.m2k03-secondo { background: repeating-linear-gradient(135deg, var(--petrolio) 0 2.5px, var(--petrolio-tinta) 2.5px 5px); }
+
+/* scheda 4: il numero e i casi aperti */
+.m2k03-aperto { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; } .m2k03-aperto > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; }
+.m2k03-aperto small { font-size: .8125rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--testo-2); } .m2k03-scritto { display: inline-block; border-radius: 7px; padding: 1px 9px; font-weight: 700; border: 1.5px solid var(--verde); background: var(--verde-chiaro); } .m2k03-scritto.no { border-color: var(--avviso); background: var(--avviso-tinta); color: var(--avviso); }
+.m2k03-scala { display: block; width: 100%; max-width: 320px; height: auto; } .m2k03-scala text { font: 600 13.5px "Google Sans Flex", "Segoe UI", system-ui, sans-serif; fill: var(--testo); }
+
+/* scheda 5: i sei passi e il voto scomposto */
+.m2k03-passi { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; } .m2k03-passi button { padding: 6px; } .m2k03-passi button[aria-pressed=true] { background: var(--verde); border-color: var(--verde); color: var(--su-verde); }
+.m2k03-casi { display: grid; grid-template-columns: 1fr 170px; gap: 14px; margin-top: 14px; align-items: stretch; } .m2k03-trenta { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; } .m2k03-trenta i { aspect-ratio: 1; border-radius: 4px; background: var(--carta); border: 1.5px solid var(--campo); } .m2k03-trenta i.si { background: var(--petrolio); border-color: var(--petrolio); }
+.m2k03-nuovi { border: 1.5px dashed var(--campo); border-radius: 8px; display: grid; place-items: center; text-align: center; padding: 6px 10px; font-size: .9375rem; line-height: 1.3; color: var(--testo-2); } .m2k03-nuovi.si { background: var(--verde); border: 1.5px solid var(--verde); color: var(--su-verde); font-weight: 650; }
+.m2k03-voto { display: grid; grid-template-columns: auto 34px 1fr; gap: 10px; align-items: center; margin-top: 12px; } .m2k03-cinque { display: flex; gap: 4px; } .m2k03-cinque i { font-style: normal; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--spenta); color: var(--testo); } .m2k03-cinque i.dubbio { background: none; width: 14px; color: var(--avviso); }
+.m2k03-voto ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .m2k03-voto li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 10px; font-size: .9375rem; } .m2k03-caselle { display: inline-flex; flex-wrap: wrap; gap: 5px; } .m2k03-caselle i { font-style: normal; font-size: .875rem; border: 1px solid var(--campo); border-radius: 7px; padding: 1px 8px; background: var(--carta); } .m2k03-voto + .piccolo { margin-top: 12px; }
+
+/* operativa per il telefono */
+.specchio-griglia .m2k03-quando { font-size: .875rem; font-weight: 700; color: var(--verde); } .specchio-griglia p + b { margin-top: 6px; }
+
+@media (max-width: 720px) {
+  .m2k03-tre { grid-template-columns: 1fr; gap: 16px; } .m2k03-cento { grid-template-columns: repeat(20, 1fr); } .m2k03-accordo { grid-template-columns: repeat(20, 1fr); gap: 2px; }
+  .m2k03-aperto { grid-template-columns: 1fr; } .m2k03-casi { grid-template-columns: 1fr; } .m2k03-passi { gap: 5px; }
+  .m2k03-voto { grid-template-columns: 1fr; } .m2k03-voto .freccia { height: 22px; justify-content: start; padding-left: 10px; }
+}

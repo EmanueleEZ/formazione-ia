@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html: forma nuova della lezione «Strato dopo strato» (chiave 6).
+/* Forma nuova della lezione «Strato dopo strato» (chiave 6).
    Il testo completo è quello di modello-c.js: i suoi nodi vengono riusati, non copiati. I pezzi comuni vengono da forma-a.js (window.FORMA).
    I numeri della lente e delle lingue vengono da dati/dentro-qwen.json e dati/misure-modello.json; quelli dello strumento sui passaggi sono d'esempio, e la pagina lo dice. */
 {
@@ -33,9 +33,9 @@
     attiva(fogli, ["click", "mouseenter", "focus"], (_, i) => voce.replaceChildren(B(NOMI[i] + ". "), SPIEGA[i]));
     const inMezzo = TAPPE.slice(1).map((t, i) => { const n = t - TAPPE[i], x = (cx(i) + cx(i + 1)) / 2; return [Array.from({ length: n }, (_, k) => s("rect", { x: x - 16, y: 176 + k * 6.4, width: 32, height: 4.4, rx: 2, fill: TINTE[i] })), versoDestra(x - 19, 280, x + 19), centro(x, 304, "+" + n, { "font-size": 14.5, "font-weight": 700 })]; });
     const linea = { fill: "none", stroke: C.verde, "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round" };
-    const svg = F.tela(860, 664, "Il foglio attraversa 28 strati e ogni strato aggiunge una nota senza togliere le precedenti. A ogni altezza la lente legge una parola diversa: «è» all'ingresso, un frammento dopo 5 strati, «Cities» dopo 10, «Paris» dopo 23, parole italiane dopo 28. Ciò che il modello scrive diventa testo e torna all'ingresso.",
+    const svg = F.tela(860, 664, "Il foglio attraversa 28 strati e ogni strato somma una nota a ciò che c'era. A ogni altezza la lente legge una parola diversa: «è» all'ingresso, un frammento dopo 5 strati, «Cities» dopo 10, «Paris» dopo 23, parole italiane dopo 28. Ciò che il modello scrive diventa testo e torna all'ingresso.",
       F.testata("Strato dopo strato", "Il foglio che passa di mano, e che cosa ci si legge"), scritta(28, 101, "La frase è «La capitale della Francia è…», il modello ha 28 strati.", { "font-size": 14.5, fill: C.due }),
-      numero(67, 137, 1), scritta(90, 143, "Ogni strato aggiunge una nota, e quelle di prima restano", { "font-size": 17, "font-weight": 700 }), inMezzo,
+      numero(67, 137, 1), scritta(90, 143, "Ogni strato somma una nota a ciò che c'era", { "font-size": 17, "font-weight": 700 }), inMezzo,
       numero(67, 382, 2), scritta(90, 388, "Se si fermasse lì, in cima alla classifica ci sarebbe", { "font-size": 17, "font-weight": 700 }), fogli,
       s("path", { d: "M" + cx(4) + " 520 V540 Q" + cx(4) + " 556 " + (cx(4) - 16) + " 556 H46 Q30 556 30 540 V261 Q30 245 46 245 H62", ...linea }), s("path", { d: "M56 238 L65 245 L56 252", ...linea }),
       s("rect", { x: 300, y: 537, width: 260, height: 38, rx: 19, fill: C.verde }), centro(430, 561, "ciò che scrive diventa testo", { "font-size": 15, "font-weight": 700, fill: "#fff" }),
@@ -45,7 +45,7 @@
       h("span", null, h("b", null, NOMI[i]), h("span", null, LETTURE[i][0] + (LETTURE[i][1] && " · " + LETTURE[i][1])), h("small", null, LETTURE[i][2].join(" ")))));
     const dice = h("p", { class: "k06-dice", "aria-live": "polite" }); attiva(voci, ["click", "focus"], (li, i) => { dice.textContent = SPIEGA[i]; li.append(dice); }); /* sul telefono la spiegazione si apre dentro la riga toccata */
     const stretto = h("div", { class: "info" }, h("div", { class: "info-capo" }, h("span", { class: "info-etichetta" }, "Strato dopo strato"), h("b", null, "Il foglio che passa di mano, e che cosa ci si legge"), h("span", { class: "piccolo" }, "La frase è «La capitale della Francia è…», il modello ha 28 strati.")),
-      h("div", { class: "info-flusso" }, h("div", { class: "info-passo" }, h("span", { class: "num" }, "1"), h("b", null, "Ogni strato aggiunge una nota, e quelle di prima restano"), h("p", { class: "piccolo" }, "Accanto a ogni foglio, la parola che sarebbe in cima alla classifica se il modello si fermasse lì. Tocca un foglio per saperne di più."), h("ol", { class: "pila k06-pila" }, voci)),
+      h("div", { class: "info-flusso" }, h("div", { class: "info-passo" }, h("span", { class: "num" }, "1"), h("b", null, "Ogni strato somma una nota a ciò che c'era"), h("p", { class: "piccolo" }, "Accanto a ogni foglio, la parola che sarebbe in cima alla classifica se il modello si fermasse lì. Tocca un foglio per saperne di più."), h("ol", { class: "pila k06-pila" }, voci)),
         h("div", { class: "freccia", "aria-hidden": "true" }), h("div", { class: "info-passo" }, h("span", { class: "num" }, "2"), h("b", null, "Ciò che scrive diventa testo"), h("p", { class: "piccolo" }, "Per ogni token il numero di strati è fissato. Se scrive un risultato intermedio, il giro dopo riparte da lì, con tutti gli strati di nuovo a disposizione."))));
     return F.tavola(svg, stretto, "Strato dopo strato", h("div", { class: "solo-largo" }, voce));
   }
@@ -75,7 +75,7 @@
       esito.textContent = "Dopo " + k + " strati, in media, " + (ing > ita ? "la parola inglese è più probabile di quella italiana." : "la parola italiana è davanti a quella inglese."); };
     c.i.addEventListener("input", m); m();
     return h("div", { class: "banco" }, h("div", { class: "riga k06-gruppi" }, bott), h("div", { class: "manopole" }, c.nodo), barre, esito,
-      h("p", { class: "piccolo" }, "La lente legge un token alla volta, e una parola italiana spezzata non può comparire intera. Nel secondo gruppo anche la parola italiana è un token unico: una parte del vantaggio dell'inglese se ne va, il resto rimane. Anche questo controllo ha un limite, che trovi nella spiegazione completa."));
+      h("p", { class: "piccolo" }, "La lente legge un token alla volta, e una parola italiana spezzata non può comparire intera. Nel secondo gruppo anche la parola italiana è un token unico: il vantaggio dell'inglese diminuisce, e non sparisce. Anche questo controllo ha un limite, che trovi nella spiegazione completa."));
   }
 
   /* scheda 4: le dodici lingue dello studio, e il termine che scivola */
@@ -109,7 +109,7 @@
       titolo(55, 130, 1, "Un problema a più passaggi: prima i risultati, poi la conclusione"),
       casella(48, 156, 120, 48, "la domanda"), versoDestra(174, 180, 196), [0, 1, 2].map(i => [casella(202 + i * 148, 156, 116, 48, "risultato " + (i + 1), { fill: C.carta, stroke: C.petrolio, "stroke-width": 2 }), versoDestra(324 + i * 148, 180, 346 + i * 148)]), casella(646, 156, 166, 48, "la conclusione", { fill: C.verde }, "#fff"),
       scritta(48, 230, "Usa un modello che ragiona, o chiedi di scrivere i risultati intermedi.", { "font-size": 14, fill: C.due }), s("line", { x1: 48, y1: 248, x2: 812, y2: 248, stroke: C.bordo, "stroke-width": 1.5 }),
-      titolo(55, 276, 2, "«Rispondi solo sì o no» gli toglie lo spazio in cui lavora"),
+      titolo(55, 276, 2, "A una domanda complessa, «solo sì o no» toglie lo spazio in cui lavora"),
       casella(48, 302, 120, 48, "la domanda"), s("line", { x1: 178, y1: 326, x2: 634, y2: 326, ...tratto, "stroke-width": 2.5 }), s("rect", { x: 316, y: 312, width: 180, height: 28, fill: C.carta }), centro(406, 331, "nessun passaggio scritto", { "font-size": 14, fill: C.due }), casella(646, 302, 166, 48, "sì o no", { fill: C.carta, ...tratto }, C.due),
       scritta(48, 378, "Chiedi prima l'analisi, poi il sì o il no.", { "font-size": 14, fill: C.due }),
       scatola(28, 412, 396, 206), titolo(55, 444, 3, "Norme e istituti italiani"),
@@ -124,7 +124,7 @@
     const riga = (...x) => h("ul", { class: "chip" }, x.map(t => h("li", null, t)));
     const stretto = h("aside", { class: "specchio" }, h("div", { class: "specchio-capo" }, h("span", { class: "info-etichetta" }, "Da portare via"), h("b", null, "Come fare la richiesta")), h("div", { class: "specchio-griglia" },
       h("div", null, h("b", null, "Un problema a più passaggi: prima i risultati, poi la conclusione"), riga("la domanda", "risultato 1", "risultato 2", "risultato 3", "la conclusione"), h("p", null, "Usa un modello che ragiona, o chiedi di scrivere i risultati intermedi.")),
-      h("div", null, h("b", null, "«Rispondi solo sì o no» gli toglie lo spazio in cui lavora"), h("p", null, "Chiedi prima l'analisi, poi il sì o il no.")),
+      h("div", null, h("b", null, "A una domanda complessa, «solo sì o no» toglie lo spazio in cui lavora"), h("p", null, "Chiedi prima l'analisi, poi il sì o il no.")),
       h("div", null, h("b", null, "Norme e istituti italiani"), riga("«trattamento di fine rapporto»"), h("p", null, "Allega il testo e scrivi il termine esatto. Diffida delle spiegazioni che suonano come una traduzione.")),
       h("div", null, h("b", null, "Un fatto importante"), riga("in italiano", "in inglese"), h("p", null, "Fai la stessa domanda nelle due lingue e confronta. Se le risposte non coincidono, almeno una è sbagliata."))));
     return F.tavola(svg, stretto, "Come fare la richiesta");
@@ -143,7 +143,7 @@
     ["Resta «pensa in inglese». Con quale frase la sostituisci?", [
       ["«Il modello ragiona in inglese e alla fine traduce»", false, "Una parola letta in uno strato intermedio è un indizio, e non stabilisce in che lingua il modello ragiona. Gli studi non concordano su che cosa significhi."],
       ["«In questo modello, per molte risposte, la parola inglese è leggibile prima di quella italiana»", true, "Dice che cosa si è visto e in quale modello. Le parole inglesi hanno il vantaggio di essere intere; con i controlli giusti una parte dell'effetto resta, e gli studi non concordano su che cosa significhi."],
-      ["«L'inglese è un effetto della lente, nel modello non c'è»", false, "Una parte del vantaggio era dello strumento. Nelle 39 domande in cui anche la parola italiana è un token unico, l'inglese arriva ancora al 51%."]]]];
+      ["«L'inglese è un effetto della lente, nel modello non c'è»", false, "Nelle 39 domande in cui anche la parola italiana è un token unico il vantaggio diminuisce, ma l'inglese arriva ancora al 51%."]]]];
 
   M1.lezioni[6] = [TITOLO, MINUTI, () => { const v = vecchia(); return [
     v[0], F.rotta([["Guarda", "s30-f06-guarda"], ["Metti la lente", "s30-f06-lente"], ["Le lingue", "s30-f06-lingue"], ["Scrivi i passaggi", "s30-f06-scrivi"], ["Mettiti alla prova", "s30-f06-verifica"]]),
@@ -156,6 +156,6 @@
       F.scheda(4, "Che cosa cambia in italiano", "La stessa domanda, posta in lingue diverse, può ricevere risposte diverse. Il rischio maggiore riguarda ciò che in inglese non ha un equivalente preciso.", inItaliano(), [v[15], v[16], v[17]])),
     F.blocco("s30-f06-scrivi",
       F.scheda(5, "Scrivere i passaggi", "Per ogni token il numero di strati è fissato. Aumenta i passaggi che il problema richiede e guarda le due strade.", passaggi(), [v[18], v[19], v[20]]), operativa()),
-    F.blocco("s30-f06-verifica", F.scheda(6, "Mettiti alla prova: il titolo di giornale", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", chiudi(PASSI, "Di un numero letto dentro un modello chiedi con quale strumento è stato letto, in quale punto e in quale modello.")), v[22][0], v[22][1][0])];
+    F.blocco("s30-f06-verifica", F.scheda(6, "Mettiti alla prova: il titolo di giornale", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", chiudi(PASSI, "Il 99,95% è la lettura di una lente su un vettore non finito, non la sicurezza del modello.")), v[22][0], v[22][1][0])];
   }];
 }

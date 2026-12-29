@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html: forma nuova della lezione «L'attenzione: come le parole si parlano» (chiave 3 del modulo 1).
+/* Forma nuova della lezione «L'attenzione: come le parole si parlano» (chiave 3 del modulo 1).
    Il testo completo è quello di modello-c.js: i suoi nodi vengono riusati, non copiati. I pezzi comuni vengono da forma-a.js.
    I numeri della frase in miniatura li calcola M1.miniatura (modello-d.js), quelli dell'indagine sono nel testo della lezione;
    la posizione delle teste nel disegno viene da dati/misure-modello.json. */
@@ -76,7 +76,7 @@
 
   /* scheda 3: lo scambio delle teste, con gli esiti dell'indagine */
   function scambio() {
-    const PROVE = [["Quattro a caso", 0, "Quattro teste a caso, negli stessi strati: il verbo non cambia mai, 0 su 56, in tutti i 60 tentativi."], ["La prima", 14, "Con la prima testa sola il verbo cambia numero 14 volte su 56."], ["Le prime due", 53, "Con due teste il verbo cambia numero 53 volte su 56."], ["Le prime tre", 55, "Con tre teste su 448 il verbo cambia numero 55 volte su 56, in frasi che non erano servite a sceglierle."]];
+    const PROVE = [["Quattro a caso", 0, "Quattro teste a caso negli stessi strati, escluse le prime 16 della classifica: il verbo non cambia mai, 0 su 56, in tutti i 60 tentativi."], ["La prima", 14, "Con la prima testa sola il verbo cambia numero 14 volte su 56."], ["Le prime due", 53, "Con due teste il verbo cambia numero 53 volte su 56."], ["Le prime tre", 55, "Con tre teste su 448 il verbo cambia numero 55 volte su 56, in frasi che non erano servite a sceglierle."]];
     const tre = M1.dati.mis.accordo.top.slice(0, 3), sedici = new Set(M1.dati.mis.accordo.top.slice(0, 16).map(([a, b]) => a + "-" + b)), caso = [];
     for (let k = 0; caso.length < 4; k++) { const a = tre[k % 3][0], b = (k * 5 + 3) % 16; if (!sedici.has(a + "-" + b) && !caso.some(([x, y]) => x === a && y === b)) caso.push([a, b]); }
     const teste = s("svg", { viewBox: "0 0 560 320", class: "k03-teste", role: "img" }), frasi = h("div", { class: "k03-frasi", role: "img" }), conto = h("b"), esito = h("p", { class: "esito", "aria-live": "polite" });
@@ -127,13 +127,13 @@
       s("line", { x1: 230, y1: 419, x2: 246, y2: 419, stroke: C.verde, "stroke-width": 3 }), s("rect", { x: 246, y: 394, width: 162, height: 50, rx: 12, fill: C.verde }), scritta(327, 415, ["«Non includere", "i prezzi»"], { "font-size": 14, "font-weight": 700, "text-anchor": "middle", fill: "#fff" }),
       nota(46, 488, ["Lontana si perde più spesso: scrivila nel punto", "in cui parli della tabella."]),
       riquadro(436, 326, 4, "Un prodotto evidenzia le parole?"), pillola(456, 376, 356, "Chiedi: «Come l'avete verificato?»", C.verde),
-      [["«Guardando i pesi»", "non è una prova", 456], ["«Togliendo la parola»", "è una prova, se ripetuta", 640]].map(([a, b, x], i) => [s("path", { d: "M" + (x + 86) + " 410 V426 M" + (x + 80) + " 420 L" + (x + 86) + " 427 L" + (x + 92) + " 420", fill: "none", stroke: C.verde, "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round" }), s("rect", { x, y: 432, width: 172, height: 60, rx: 12, fill: i ? C.chiaro : C.carta, stroke: i ? C.chiaro : C.campo, "stroke-width": 1.5, "stroke-dasharray": i ? null : "5 5" }), scritta(x + 86, 458, a, { "font-size": 14, "font-weight": 700, "text-anchor": "middle" }), scritta(x + 86, 477, b, { "font-size": 13, "text-anchor": "middle", fill: C.due })]),
+      [["«Guardando i pesi»", "non è una prova", 456], ["«Togliendo la parola»", "può essere una prova", 640]].map(([a, b, x], i) => [s("path", { d: "M" + (x + 86) + " 410 V426 M" + (x + 80) + " 420 L" + (x + 86) + " 427 L" + (x + 92) + " 420", fill: "none", stroke: C.verde, "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round" }), s("rect", { x, y: 432, width: 172, height: 60, rx: 12, fill: i ? C.chiaro : C.carta, stroke: i ? C.chiaro : C.campo, "stroke-width": 1.5, "stroke-dasharray": i ? null : "5 5" }), scritta(x + 86, 458, a, { "font-size": 14, "font-weight": 700, "text-anchor": "middle" }), scritta(x + 86, 477, b, { "font-size": 13, "text-anchor": "middle", fill: C.due })]),
       nota(456, 516, "Il colore dice da dove è stata presa un'informazione."));
     const stretto = h("aside", { class: "specchio" }, h("div", { class: "specchio-capo" }, h("span", { class: "info-etichetta" }, "Da portare via"), h("b", null, "Scrivere un testo che si lascia seguire")), h("div", { class: "specchio-griglia" },
       h("div", null, h("b", null, "Avvicina ciò che deve stare insieme"), h("p", { class: "k03-foglio" }, h("span", null, "la regola"), h("span", { class: "altro" }, "il caso")), h("p", null, "Ogni parola in mezzo è una concorrente in più.")),
       h("div", null, h("b", null, "Nomi al posto dei pronomi"), h("p", null, "«Il suo contratto»: di chi? Con più persone o documenti è ambiguo anche per il modello. Scrivi «il contratto del fornitore».")),
       h("div", null, h("b", null, "La negazione vicino a ciò che nega"), h("p", null, "Lontana si perde più spesso. Scrivi «Non includere i prezzi» nel punto in cui parli della tabella.")),
-      h("div", null, h("b", null, "Un prodotto evidenzia le parole?"), h("p", null, "Chiedi: «Come l'avete verificato?»."), h("ul", { class: "chip" }, h("li", null, "«Guardando i pesi»: non è una prova"), h("li", null, "«Togliendo la parola»: è una prova, se ripetuta")))));
+      h("div", null, h("b", null, "Un prodotto evidenzia le parole?"), h("p", null, "Chiedi: «Come l'avete verificato?»."), h("ul", { class: "chip" }, h("li", null, "«Guardando i pesi»: non è una prova"), h("li", null, "«Togliendo la parola»: è una prova, se ripetuta e confrontata con altre parole")))));
     return F.tavola(svg, stretto, "Scrivere un testo che si lascia seguire");
   }
 

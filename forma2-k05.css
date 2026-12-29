@@ -1,0 +1,54 @@
+/* Modulo 2, stili propri della forma nuova della lezione «Due errori, due prezzi» (chiave 5). Usa i colori di stile.css. */
+[id^="s31-f05-"] .completa > summary + h3 { margin-top: 8px; } [id^="s31-f05-"] .completa > .scorre { margin: 14px 0; }
+[id^="s31-f05-"] .completa > ul, [id^="s31-f05-"] .completa > ol { max-width: 66ch; padding-left: 22px; margin: 14px 0; line-height: 1.68; } [id^="s31-f05-"] .completa li + li { margin-top: 8px; }
+[id^="s31-f05-"] .banco > .riga:first-child { margin-top: 0; } [id^="s31-f05-"] .banco > .piccolo { margin-top: 10px; } [id^="s31-f05-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; }
+[id^="s31-f05-"] .chiave i { flex: none; } .chiave i.m2k05-v { background: var(--verde); } .chiave i.m2k05-f { background: var(--petrolio); } .chiave i.m2k05-g { background: var(--campo); } .chiave i.m2k05-e { background: var(--avviso); }
+
+/* infografica: le parti spente e la versione per il telefono */
+.m2k05-parte { transition: opacity .15s; } .m2k05-fioco { opacity: .28; }
+.m2k05-pila { display: grid; gap: 10px; }
+.m2k05-mosaico { display: flex; gap: 2px; height: 130px; } .m2k05-mosaico > div { flex-basis: 0; background: var(--tenue); outline: 1px solid var(--bordo); } .m2k05-mosaico > .p0 { background: var(--campo); } .m2k05-mosaico i { display: block; background: var(--verde); } .m2k05-mosaico .p1 i { background: var(--petrolio); }
+.m2k05-chiavi { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .9375rem; font-weight: 650; } .m2k05-chiavi .p0 { color: var(--verde); } .m2k05-chiavi .p1 { color: var(--petrolio); }
+.m2k05-striscia { display: flex; gap: 2px; height: 22px; } .m2k05-striscia i { flex-basis: 0; background: var(--verde); border-radius: 4px; } .m2k05-striscia .f { background: var(--petrolio); } .m2k05-striscia .g { background: var(--spenta); }
+.info-passo[data-guarda="0"] :is(.p1, .p2), .info-passo[data-guarda="1"] :is(.p0, .p2), .info-passo[data-guarda="2"] :is(.p0, .p1) { opacity: .3; }
+.m2k05-tasto { cursor: pointer; } .m2k05-tasto > b { display: flex; gap: 10px; align-items: center; } .m2k05-tasto.scelto { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+
+/* quadretti: uno per caso, o cento per griglia */
+.m2k05-quadri { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 8px; } .m2k05-quadri i { width: 8px; height: 8px; border-radius: 2px; background: var(--campo); }
+.m2k05-quadri .v { background: var(--verde); } .m2k05-quadri .f { background: var(--petrolio); } .m2k05-quadri .e { background: var(--avviso); } .m2k05-quadri .g { background: var(--campo); } .m2k05-quadri .z { background: none; box-shadow: inset 0 0 0 1px var(--campo); }
+
+/* scheda 1: le quattro caselle */
+.m2k05-caselle { display: grid; grid-template-columns: 6.5rem 1fr 1fr; gap: 8px; margin-top: 14px; } .m2k05-caselle em { font-style: normal; font-weight: 650; font-size: .9375rem; line-height: 1.3; align-self: center; }
+.m2k05-cella { background: var(--carta); border: 2px solid var(--bordo); border-radius: 12px; padding: 10px 12px; } .m2k05-cella p { line-height: 1.3; font-size: .9375rem; } .m2k05-cella b { font-size: 1.5rem; margin-right: 2px; } .m2k05-cella.ok i { background: var(--verde); } .m2k05-cella.ko i { background: var(--avviso); }
+.m2k05-cella.m2k05-conta { border-color: var(--verde); background: var(--verde-chiaro); } .m2k05-cella.m2k05-spenta { opacity: .3; }
+.numeri .m2k05-detto { align-self: center; line-height: 1.5; }
+
+/* scheda 3: le griglie da cento */
+.m2k05-palco { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 14px; } .m2k05-cento p { font-size: .9375rem; } .m2k05-cento p + div + p { margin-top: 8px; font-size: 1.0625rem; }
+.m2k05-cento { flex: 0 1 300px; } .m2k05-cento .m2k05-quadri { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; } .m2k05-cento .m2k05-quadri i { width: auto; height: auto; aspect-ratio: 1; }
+
+/* scheda 4: i casi per punteggio */
+.m2k05-riquadro { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; margin: 10px 0 0; } .m2k05-riquadro > p:first-child { font-size: .9375rem; line-height: 1.4; }
+.m2k05-punteggi { display: block; width: 100%; max-width: 640px; height: auto; margin-top: 8px; } .m2k05-punteggi .zona { fill: var(--petrolio-tinta); } .m2k05-punteggi .soglia { stroke: var(--testo); stroke-width: 1.4; stroke-dasharray: 4 3; } .m2k05-punteggi .asse-p { stroke: var(--campo); stroke-width: 1; }
+.m2k05-punteggi .urg { fill: var(--verde); } .m2k05-punteggi .ord { fill: var(--campo); } .m2k05-punteggi .male { fill: var(--avviso); }
+.m2k05-scala { display: flex; justify-content: space-between; max-width: 640px; padding-inline: 2.2%; font-size: .875rem; color: var(--testo-2); font-variant-numeric: tabular-nums; }
+
+/* scheda 5: i costi */
+.m2k05-costi { display: grid; gap: 8px; margin-top: 12px; } .m2k05-costi > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; background: var(--carta); border: 2px solid var(--bordo); border-radius: 12px; padding: 9px 12px; } .m2k05-costi b { font-variant-numeric: tabular-nums; } .m2k05-costi .vince { border-color: var(--verde); background: var(--verde-chiaro); }
+.m2k05-costi .traccia { grid-column: 1 / -1; display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--spenta) 35%, transparent); } .m2k05-costi i { background: var(--petrolio); } .m2k05-costi .m { background: var(--avviso); }
+
+/* specchietto per il telefono */
+.m2k05-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .m2k05-mini i { font-style: normal; font-weight: 700; text-align: center; padding: 6px; border-radius: 8px; border: 1px solid var(--bordo); } .m2k05-mini .v { background: var(--verde); color: var(--su-verde); } .m2k05-mini .f { background: var(--petrolio); color: var(--su-verde); } .m2k05-mini .g { background: var(--spenta); }
+.m2k05-conto { margin: 0; padding-left: 20px; font-size: .9375rem; line-height: 1.5; }
+.m2k05-fisse { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 10px; align-items: center; font-size: .9375rem; } .m2k05-fisse .traccia { height: 14px; } .m2k05-fisse i { display: block; height: 100%; border-radius: 4px; background: var(--spenta); } .m2k05-fisse .s { background: var(--petrolio); }
+.specchio .m2k05-quadri { margin: 0; gap: 4px; } .specchio .m2k05-quadri i { width: 18px; height: 18px; border-radius: 5px; }
+
+@media (max-width: 720px) {
+  .m2k05-caselle { grid-template-columns: 1fr 1fr; } .m2k05-caselle > span { display: none; } .m2k05-caselle em:nth-of-type(n + 3) { grid-column: 1 / -1; margin-top: 4px; }
+  .m2k05-quadri i { width: 6px; height: 6px; border-radius: 1.5px; } .m2k05-cella { padding: 9px 10px; }
+}
+@media (max-width: 360px) {
+  [id^="s31-f05-"] .scheda .banco { padding: 12px 10px; } [id^="s31-f05-"] .quattro div { padding: 8px; font-size: .9375rem; } [id^="s31-f05-"] :is(.numeri, .manopole) { grid-template-columns: 1fr; }
+  [id^="s31-f05-"] .manopole label { flex-wrap: wrap; }
+  .m2k05-riquadro { padding: 10px; } .m2k05-costi > div { grid-template-columns: 1fr; }
+}

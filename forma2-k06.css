@@ -1,0 +1,40 @@
+/* Modulo 2, stili propri della forma nuova della lezione «Quale delle due è migliore» (chiave 6). Usa i colori di stile.css. */
+[id^="s31-f06-"] .completa > summary + h3 { margin-top: 8px; } [id^="s31-f06-"] .completa > .scorre { margin: 14px 0; }
+[id^="s31-f06-"] .banco > .riga:first-child { margin-top: 0; } [id^="s31-f06-"] .banco > .piccolo { margin-top: 10px; } [id^="s31-f06-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; }
+[id^="s31-f06-"] .chiave i { flex: none; } .chiave i.m2k06-su { background: var(--verde); } .chiave i.m2k06-giu { background: var(--avviso); } .chiave i.m2k06-pari { background: var(--spenta); }
+
+/* infografica per il telefono: i quattro gruppi e il tiro alla fune fra peggiorati e migliorati */
+.m2k06-quadri { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; } .m2k06-quadri i { width: 8px; height: 8px; border-radius: 2px; background: var(--spenta); }
+.m2k06-celle { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; } .m2k06-cella { cursor: pointer; border: 2px solid var(--bordo); border-radius: 12px; padding: 9px 10px; font-size: .9375rem; } .m2k06-cella p { line-height: 1.3; } .m2k06-cella b { font-size: 1.375rem; }
+.m2k06-cella.g1 { border-color: var(--petrolio); } .m2k06-cella.g2 { border-color: var(--verde); } .m2k06-cella.g1 i { background: var(--petrolio); } .m2k06-cella.g2 i { background: var(--verde); } .m2k06-cella.g3 i { background: var(--campo); } .m2k06-cella.scelta { background: var(--verde-chiaro); }
+.m2k06-riga + .m2k06-riga { margin-top: 8px; }
+.m2k06-tiro { display: grid; grid-template-columns: 23% 1fr; margin-top: 4px; } .m2k06-tiro span { display: flex; align-items: center; gap: 6px; font-weight: 700; font-variant-numeric: tabular-nums; } .m2k06-tiro span:first-child { justify-content: flex-end; border-right: 2px solid var(--testo); } .m2k06-tiro i { height: 20px; background: var(--verde); } .m2k06-tiro .p { background: var(--petrolio); }
+
+/* scheda 1: i distacchi */
+.m2k06-isto { margin-top: 14px; } .m2k06-isto .isto { height: 84px; margin-top: 12px; } .m2k06-isto .diversi { background: var(--petrolio); }
+[id^="s31-f06-"] .asse + .esito { margin-top: 14px; }
+
+/* scheda 2: la moneta */
+.m2k06-dieci { display: grid; grid-template-columns: repeat(10, minmax(0, 34px)); gap: 6px; margin-top: 8px; } .m2k06-dieci i { aspect-ratio: 1; border-radius: 50%; } .m2k06-dieci .su { background: var(--verde); } .m2k06-dieci .giu { background: var(--avviso); }
+.m2k06-colonne { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; align-items: end; margin-top: 14px; max-width: 560px; } .m2k06-colonne span { display: grid; gap: 3px; text-align: center; } .m2k06-colonne i { display: block; min-height: 2px; background: var(--spenta); border-radius: 3px 3px 0 0; } .m2k06-colonne .dentro-coda i { background: var(--petrolio); } .m2k06-colonne small { font-size: .875rem; color: var(--testo-2); font-variant-numeric: tabular-nums; }
+
+/* scheda 3: i 400 verdetti */
+.m2k06-quattrocento { display: grid; grid-template-columns: repeat(40, 1fr); gap: 3px; margin-top: 14px; } .m2k06-quattrocento i { aspect-ratio: 1; border-radius: 2px; background: var(--spenta); } .m2k06-quattrocento.svelata .su { background: var(--verde); } .m2k06-quattrocento.svelata .giu { background: var(--avviso); }
+
+/* scheda 4: i casi che servono */
+.m2k06-serve { display: grid; gap: 8px; margin-top: 6px; } .banco .m2k06-serve > div { background: var(--carta); border: 2px solid var(--bordo); border-radius: 12px; padding: 9px 12px; } .m2k06-serve > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: .9375rem; } .banco .m2k06-serve .basta { border-color: var(--verde); background: var(--verde-chiaro); }
+.m2k06-serve .traccia { flex: 1 0 100%; height: 14px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--spenta) 45%, transparent); } .m2k06-serve i { display: block; height: 100%; background: var(--petrolio); } .m2k06-serve .basta i { background: var(--verde); }
+
+/* scheda 5: la rete dei confronti e le cento scelte */
+.m2k06-affianca { display: grid; grid-template-columns: 260px 1fr; gap: 10px 24px; align-items: center; } .m2k06-rete { display: block; width: 100%; max-width: 260px; height: auto; } .m2k06-rete line { stroke: var(--petrolio); stroke-width: 1.6; } .m2k06-rete circle { fill: var(--verde); } .m2k06-rete text { fill: var(--su-verde); font-size: 15px; font-weight: 700; }
+.m2k06-cento .m2k06-quadri { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; max-width: 400px; margin-top: 12px; } .m2k06-cento i { width: auto; height: auto; aspect-ratio: 1; } .m2k06-cento .su { background: var(--verde); } .m2k06-cento .giu { background: var(--avviso); }
+
+/* specchietto per il telefono */
+.m2k06-ab { display: grid; grid-template-columns: 1.4rem repeat(8, 1fr); gap: 4px; align-items: center; max-width: 280px; } .m2k06-ab i { height: 20px; border-radius: 4px; background: var(--spenta); } .m2k06-ab .su { background: var(--verde); }
+
+@media (max-width: 720px) { .m2k06-affianca { grid-template-columns: 1fr; } .m2k06-quattrocento { grid-template-columns: repeat(25, 1fr); } }
+@media (max-width: 360px) {
+  [id^="s31-f06-"] .scheda .banco { padding: 12px 10px; } [id^="s31-f06-"] :is(.numeri, .manopole) { grid-template-columns: 1fr; } [id^="s31-f06-"] .manopole label { flex-wrap: wrap; }
+  .m2k06-colonne { gap: 2px; } .m2k06-colonne small { font-size: .8125rem; margin-inline: -2px; }
+  .m2k06-celle { grid-template-columns: 1fr 1fr; } .m2k06-cella { padding: 8px; }
+}

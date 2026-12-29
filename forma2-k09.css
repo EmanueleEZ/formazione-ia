@@ -1,0 +1,42 @@
+/* Stili propri della forma nuova della lezione 9 (chiave) del modulo 2, «Provare un agente». Usa i colori di stile.css. */
+[id^="s31-f09-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s31-f09-"] .completa > ul { padding-left: 22px; margin: 14px 0; max-width: 66ch; line-height: 1.68; } [id^="s31-f09-"] .completa > ul li { margin-top: 9px; } [id^="s31-f09-"] .completa > ul + p { margin-top: 18px; }
+[id^="s31-f09-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); } [id^="s31-f09-"] .numeri { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); } [id^="s31-f09-"] .manopole output { flex: none; white-space: nowrap; padding-left: 10px; } .riga.m2k09-prima { margin-top: 10px; } [id^="s31-f09-"] .scheda > .figura { margin: 14px 0 0; }
+[id^="s31-f09-"] .banco > .esito + .piccolo, [id^="s31-f09-"] .banco > .numeri + .piccolo { margin-top: 10px; }
+
+/* infografica: i cinque punti che si toccano */
+.m2k09-punto { cursor: pointer; outline: none; transition: opacity .15s; } .m2k09-scelto .m2k09-punto:not(.acceso) { opacity: .42; } .m2k09-punto:focus-visible { outline: 3px solid #1f6f8b; outline-offset: 2px; border-radius: 8px; }
+.m2k09-tappa { cursor: pointer; } .m2k09-tappa.m2k09-scelta { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); } .m2k09-dice { border-top: 1px solid var(--bordo); padding-top: 10px; }
+.m2k09-tappa .giri { grid-template-columns: repeat(8, minmax(0, 24px)); margin: 0; } .m2k09-tappa .giri i { height: 24px; }
+.m2k09-passi { display: grid; grid-template-columns: repeat(10, minmax(0, 22px)); gap: 4px; } .m2k09-passi i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--campo); background: var(--petrolio-tinta); display: grid; place-items: center; font: 700 1rem/1 system-ui, sans-serif; } .m2k09-passi .si { background: var(--verde); border-color: var(--verde); } .m2k09-passi .perso { background: var(--carta); border: 2px solid var(--testo); }
+.m2k09-frase { border: 1.5px dashed var(--campo); border-radius: 10px; padding: 6px 12px; } .m2k09-caselle { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; } .m2k09-caselle li { display: flex; gap: 9px; align-items: center; } .m2k09-caselle li::before { content: ""; width: 15px; height: 15px; flex: none; border: 2px solid var(--verde); border-radius: 3px; }
+
+/* scheda 1: i due agenti */
+.m2k09-due { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; } .m2k09-agente { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; } .m2k09-agente p { line-height: 1.4; } .m2k09-agente p b { font-size: 1.1875rem; }
+.m2k09-griglia { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; min-height: 206px; align-content: start; } .m2k09-griglia i { height: 17px; border-radius: 4px; border: 1.5px solid var(--campo); } .m2k09-griglia .si { background: var(--verde); border-color: var(--verde); }
+
+/* scheda 2: la catena dei passaggi, e il caso vero */
+.m2k09-colonne { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; align-items: end; height: 150px; margin-top: 12px; border-bottom: 2px solid var(--campo); } .m2k09-colonne i { border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--spenta) 45%, transparent); } .m2k09-colonne .si { background: var(--petrolio); } .m2k09-colonne .ultimo { background: var(--verde); }
+.m2k09-assi { display: flex; justify-content: space-between; margin-top: 4px; }
+.m2k09-vero { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; } .m2k09-vero p { line-height: 1.5; } .m2k09-vero .piccolo { margin-top: 4px; } .m2k09-18 { display: flex; gap: 8px; } .m2k09-18 span { display: grid; gap: 4px; } .m2k09-18 i { width: 18px; height: 18px; border-radius: 4px; background: var(--verde); }
+
+/* scheda 3: i ventiquattro tentativi e le quattro consegne */
+.m2k09-24 { display: grid; grid-template-columns: repeat(12, minmax(0, 36px)); gap: 6px; } .m2k09-24 i { aspect-ratio: 1; border-radius: 7px; background: var(--spenta); display: grid; place-items: center; font: 700 1.25rem/1 system-ui, sans-serif; } .m2k09-24 .manca { background: var(--avviso-tinta); border: 1.5px dashed var(--avviso); color: var(--avviso); }
+.m2k09-consegne { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; } .m2k09-consegne li { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; line-height: 1.5; } .m2k09-consegne .riga { margin-top: 10px; } .m2k09-consegne .bene, .m2k09-consegne .avviso { margin-top: 10px; padding: 9px 14px; }
+
+/* scheda 4: i quattro fogli dati al controllo */
+.m2k09-fogli { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; } .m2k09-fogli > div { background: var(--carta); border: 1.5px solid var(--verde); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; grid-template-rows: 2.7em auto auto auto; line-height: 1.35; } .m2k09-fogli > .male-c { border: 1.5px dashed var(--avviso); background: var(--avviso-tinta); }
+.m2k09-fogli b { font-size: .9375rem; } .m2k09-fogli p { font-weight: 700; font-size: 1.125rem; } .m2k09-fogli small { font-size: .875rem; color: var(--testo-2); } .m2k09-fogli .male-c > p, .m2k09-fogli .male-c > small { color: var(--avviso); }
+.m2k09-foglio { background: var(--carta); border: 1px solid var(--campo); border-radius: 4px; padding: 6px 10px 12px; display: grid; gap: 8px; } .m2k09-foglio small { border-bottom: 1px solid var(--bordo); padding-bottom: 3px; } .m2k09-foglio span { font-weight: 650; }
+
+/* scheda 5: cento prove, e le tre domande */
+.m2k09-cento { display: grid; grid-template-columns: repeat(25, minmax(0, 20px)); gap: 5px; margin-top: 14px; } .m2k09-cento i { aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--spenta) 55%, transparent); } .m2k09-cento .si { background: var(--avviso); } .m2k09-cento .poco { background: linear-gradient(90deg, var(--avviso) 35%, color-mix(in srgb, var(--spenta) 55%, transparent) 35%); }
+.m2k09-risposta { background: var(--carta); border-left: 5px solid var(--petrolio); border-radius: 0 10px 10px 0; padding: 10px 14px; margin-top: 12px; line-height: 1.55; }
+
+/* operativa per il telefono */
+.m2k09-voti { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; } .m2k09-voti span { display: flex; gap: 4px; } .m2k09-voti i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--campo); } .m2k09-voti .si { background: var(--verde); border-color: var(--verde); }
+
+@media (max-width: 720px) {
+  .m2k09-vero { grid-template-columns: 1fr; gap: 12px; } .m2k09-fogli { grid-template-columns: 1fr 1fr; } .m2k09-fogli > div { grid-template-rows: 3.7em auto auto auto; } .m2k09-24 { grid-template-columns: repeat(8, minmax(0, 36px)); } .m2k09-cento { grid-template-columns: repeat(20, 1fr); gap: 4px; }
+  .m2k09-due { gap: 8px; } .m2k09-agente { padding: 10px; } .m2k09-griglia { gap: 3px; min-height: 157px; } .m2k09-griglia i { height: 13px; border-radius: 3px; } .m2k09-colonne { gap: 2px; }
+}
+@media (max-width: 360px) { .m2k09-passi i { font-size: .6875rem; } .m2k09-fogli { grid-template-columns: 1fr; } .m2k09-fogli > div { grid-template-rows: auto; } }

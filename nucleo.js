@@ -38,10 +38,35 @@ const deposito = {
     if (JSON.stringify(this.dati[k]?.v) === JSON.stringify(v)) return;
     this.dati[k] = { v, t: Date.now() }; this.tieni(k); this.avvisa(k);
   },
-  /* unisce le risposte di un altro dispositivo: per ogni voce resta la più recente */
+  /* una voce di progetto conta se ha del testo: un campo vuoto non è una risposta */
+  pieno(x) { const v = x?.v; return typeof v === "string" ? v.trim() !== "" : !!(v && v.testo); },
+  /* le copie di un progetto messe da parte da un caricamento */
+  copie(s) { const v = this.dati[s + "-progaltra"]?.v; return Array.isArray(v?.copie) ? v.copie.map(c => ({ ...c })) : v?.campi ? [{ quando: v.quando, campi: v.campi }] : []; },
+  /* unisce le risposte di un altro dispositivo: per ogni voce resta la più recente.
+     I campi di un progetto sono una consegna sola, e per loro la decisione è una sola. Se il file concorda con ciò che c'è qui, si prendono le voci
+     che mancano. Se due risposte compilate divergono non si sa quale prosegua l'altra, e la data non lo dice: resta la copia di qui, quella del file
+     si aggiunge intera alle copie messe da parte, e sceglie chi studia. Niente viene sostituito né cancellato. */
   unisci(altri) {
-    let n = 0;
-    for (const [k, x] of Object.entries(altri)) if (/^s\d\d-[\w-]+$/.test(k) && x && typeof x.t === "number" && "v" in x) {
+    let n = 0; const fermi = new Set(), valida = (k, x) => /^s\d\d-[\w-]+$/.test(k) && x && typeof x.t === "number" && "v" in x, uguale = (p, q) => JSON.stringify(p) === JSON.stringify(q);
+    this.messeDaParte = [];
+    /* due consegne sono la stessa se hanno gli stessi campi compilati con gli stessi testi: non contano le date né l'ordine in cui i campi sono scritti */
+    const impronta = c => JSON.stringify(Object.keys(c || {}).filter(k => this.pieno(c[k])).sort().map(k => [k, c[k].v]));
+    for (const s of new Set(Object.keys(altri).map(k => /^(s\d\d)-prog(?:-|altra$)/.exec(k)?.[1]).filter(Boolean))) {
+      const P = s + "-prog-", K = s + "-progaltra", prendi = d => Object.fromEntries(Object.entries(d).filter(([k, x]) => k.startsWith(P) && valida(k, x) && this.pieno(x)));
+      const mia = prendi(this.dati), loro = prendi(altri), arrivate = [];
+      Object.keys(altri).filter(k => k.startsWith(P) || k === K).forEach(k => fermi.add(k));
+      /* le copie che l'altro dispositivo aveva già messo da parte arrivano con il file */
+      const v = altri[K]?.v; for (const c of Array.isArray(v?.copie) ? v.copie : v?.campi ? [v] : []) if (c && c.campi && typeof c.campi === "object") arrivate.push({ quando: c.quando, campi: c.campi });
+      if (Object.keys(loro).length) {
+        if (!Object.keys(loro).some(k => mia[k] && !uguale(mia[k].v, loro[k].v))) { for (const [k, x] of Object.entries(loro)) if (!mia[k]) { this.dati[k] = { v: x.v, t: x.t }; this.tieni(k); n++; } }
+        else { arrivate.push({ quando: new Date().toISOString(), campi: loro }); this.messeDaParte.push(s); }
+      }
+      /* deciso che cosa resta in pagina, da parte va una volta sola ogni consegna diversa da quella */
+      const attiva = impronta(prendi(this.dati)), prima = this.copie(s), viste = new Set([attiva]), dopo = [];
+      for (const c of [...prima, ...arrivate]) { const x = impronta(c.campi); if (x === "[]" || viste.has(x)) continue; viste.add(x); dopo.push(c); }
+      if (!uguale(prima, dopo)) { this.dati[K] = { v: dopo.length ? { copie: dopo } : null, t: Date.now() }; this.tieni(K); if (dopo.length > prima.length) n++; }
+    }
+    for (const [k, x] of Object.entries(altri)) if (valida(k, x) && !fermi.has(k)) {
       const mio = this.dati[k];
       /* una prova tiene l'elenco dei suoi tentativi: quelli dell'altro dispositivo si aggiungono ai miei, e per lo stesso tentativo resta la versione più recente */
       if (Array.isArray(x.v?.t) && Array.isArray(mio?.v?.t)) {
@@ -55,6 +80,39 @@ const deposito = {
   ascolta(k, f) { (this.ascolti[k] ??= []).push(f); },
   avvisa(k) { (this.ascolti[k] || []).forEach(f => f(this.leggi(k))); }
 };
+/* le altre copie di un progetto, messe da parte da un caricamento: ognuna si scarica, si scambia con quella in pagina, si elimina */
+function altraCopia(s) {
+  const K = s + "-progaltra", P = s + "-prog-", nodo = h("div", { "aria-live": "polite" });
+  const testo = campi => Object.keys(campi).sort().map(k => (/\d$/.test(k) ? "Campo " + k.slice(-1) : "Registrazione") + "\n" + (typeof campi[k].v === "string" ? campi[k].v : "[" + String(campi[k].v.quando).slice(0, 16).replace("T", " alle ") + " UTC]\n" + campi[k].v.testo)).join("\n\n");
+  const scarica = c => { const u = URL.createObjectURL(new Blob(["PROGETTO: UNA COPIA MESSA DA PARTE\n\n" + testo(c.campi)], { type: "text/plain;charset=utf-8" })), a = h("a", { href: u, download: "Formazione IA - copia del progetto.txt" }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); };
+  const salva = copie => deposito.scrivi(K, copie.length ? { copie } : null);
+  const scambia = i => {
+    const copie = deposito.copie(s), c = copie[i], mia = Object.fromEntries(Object.entries(deposito.dati).filter(([k, x]) => k.startsWith(P) && deposito.pieno(x)));
+    for (const k of Object.keys(deposito.dati).filter(k => k.startsWith(P))) { delete deposito.dati[k]; try { localStorage.removeItem(deposito.chiave(k)); } catch { /* senza memoria del browser non c'è niente da togliere */ } }
+    for (const [k, x] of Object.entries(c.campi)) { deposito.dati[k] = x; deposito.tieni(k); }
+    if (Object.keys(mia).length) copie[i] = { quando: new Date().toISOString(), campi: mia }; else copie.splice(i, 1);
+    salva(copie); location.reload();
+  };
+  const inizio = c => { const k = Object.keys(c.campi).sort().find(k => typeof c.campi[k].v === "string"), x = k ? c.campi[k].v.trim().replace(/\s+/g, " ") : ""; return x ? ": comincia con «" + x.slice(0, 60) + (x.length > 60 ? "…" : "") + "»" : ""; };
+  const mostra = () => {
+    const copie = deposito.copie(s).filter(c => c && c.campi && Object.keys(c.campi).length); if (!copie.length) { nodo.replaceChildren(); return; }
+    nodo.replaceChildren(h("div", { class: "avviso" },
+      h("p", null, h("b", null, copie.length === 1 ? "C'è un'altra copia di questo progetto. " : "Ci sono " + copie.length + " altre copie di questo progetto. "), (copie.length === 1 ? "È arrivata con le risposte caricate ed è diversa dalla tua. Non le ho unite" : "Sono arrivate con le risposte caricate e sono diverse dalla tua. Non le ho unite") + ", perché i campi di due esercizi si sarebbero mescolati: qui sotto resta la tua."),
+      copie.map((c, i) => { let certo = false; const via = h("button", { onclick: () => { if (!certo) { certo = true; via.textContent = "Conferma: elimina questa copia"; return; } const tutte = deposito.copie(s); tutte.splice(i, 1); salva(tutte); } }, "Elimina questa copia");
+        return h("div", { class: "copia-progetto" }, h("p", { class: "piccolo" }, "Copia del " + new Date(c.quando).toLocaleString("it", { dateStyle: "long", timeStyle: "short" }) + inizio(c)), h("div", { class: "riga" }, h("button", { onclick: () => scarica(c) }, "Scarica questa copia"), h("button", { onclick: () => scambia(i) }, "Passa a questa copia"), via)); }),
+      h("p", { class: "piccolo" }, "Passando a un'altra copia, quella che vedi ora viene messa da parte al suo posto.")));
+  };
+  deposito.ascolta(K, mostra); mostra(); return nodo;
+}
+/* risposte già scritte in un campo che la lezione, nella forma nuova, non mostra più: il campo originale torna in fondo alla lezione, con la sua domanda */
+function risposteDiPrima(articolo, prefisso, originale) {
+  const chiavi = Object.keys(deposito.dati).filter(k => k.startsWith(prefisso) && typeof deposito.dati[k].v === "string" && deposito.dati[k].v.trim() && !articolo.querySelector("[id='" + k + "']"));
+  if (!chiavi.length || typeof originale !== "function") return null;
+  const piatto = x => (Array.isArray(x) ? x.flatMap(piatto) : typeof x === "function" ? piatto(x()) : [x]), vecchi = h("div", null, piatto(originale()).filter(x => x instanceof Node));
+  const pezzi = chiavi.map(k => { const c = vecchi.querySelector("[id='" + k + "']")?.closest(".campo"); if (!c) return null; const p = c.parentElement; return p === vecchi || p.querySelectorAll(".campo").length > 1 ? c : p; }).filter(Boolean);
+  if (!pezzi.length) return null;
+  return h("div", { class: "banco risposte-di-prima" }, h("p", null, h("b", null, pezzi.length === 1 ? "Una tua risposta di prima. " : "Le tue risposte di prima. "), "L'avevi scritta quando questa domanda aveva un campo per rispondere: ora la domanda è diventata il caso a passi. Quello che hai scritto resta qui, e puoi ancora cambiarlo."), pezzi);
+}
 /* copia un testo negli appunti e lo dice sul pulsante */
 function copiatore(etichetta, leggiTesto, classe) {
   const b = h("button", { class: classe }, etichetta);
@@ -351,7 +409,7 @@ function trasferimento() {
   };
   file.addEventListener("change", async () => {
     const f = file.files[0]; file.value = ""; if (!f) return;
-    try { const x = JSON.parse(await f.text()); if (x.corso !== "formazione-ia" || typeof x.dati !== "object") throw 0; const n = deposito.unisci(x.dati); sessionStorage.setItem("esito-carico", n ? "Risposte caricate." : "Qui avevi già tutto."); location.reload(); }
+    try { const x = JSON.parse(await f.text()); if (x.corso !== "formazione-ia" || typeof x.dati !== "object") throw 0; const n = deposito.unisci(x.dati); sessionStorage.setItem("esito-carico", (n ? "Risposte caricate." : "Qui avevi già tutto.") + (deposito.messeDaParte.length ? " Un progetto nel file è diverso dal tuo: non li ho uniti. Trovi l'altra copia nella pagina del progetto." : "")); location.reload(); }
     catch { esito.textContent = "Questo file non contiene le risposte del corso."; }
   });
   try { esito.textContent = sessionStorage.getItem("esito-carico") || ""; sessionStorage.removeItem("esito-carico"); } catch { /* niente memoria di sessione */ }

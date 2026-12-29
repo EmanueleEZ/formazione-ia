@@ -1,4 +1,4 @@
-"use strict"; /* Bozza, non caricata da index.html: forma nuova della lezione «Dal testo ai numeri» (modulo 1, chiave 2).
+"use strict"; /* Forma nuova della lezione «Dal testo ai numeri» (modulo 1, chiave 2).
    Il testo completo è quello di modello-a.js: i suoi nodi vengono riusati, non copiati. I pezzi comuni vengono da forma-a.js (window.FORMA).
    I numeri d'ordine sono quelli del vocabolario di Qwen3; liste e posizioni sulla mappa sono d'esempio e dichiarate come tali nella pagina. */
 {
@@ -92,7 +92,7 @@
   }
 
   /* scheda 5: il caso dei mille caratteri, un tentativo alla volta */
-  const LIMITE = 1000, TENTATIVI = [["Prima risposta", 1140, "La piattaforma taglia i 140 caratteri in più."], ["Dopo «accorcia»", 870, "Ora ne mancano 130. Il modello produce token, e mentre scrive non ha un contatore."], ["Con uno strumento che conta", 1000, "L'assistente conta con uno strumento e corregge finché il numero torna."]];
+  const LIMITE = 1000, TENTATIVI = [["Prima risposta", 1140, "La piattaforma taglia i 140 caratteri in più."], ["Dopo «accorcia»", 870, "Ora ne mancano 130. Il modello produce token, e mentre scrive non ha un contatore."], ["Se può usare uno strumento", 1000, "Gli chiedi di contare con uno strumento e di correggere finché il numero torna. Se non può, chiedi tre versioni di lunghezza diversa e conti tu con un programma di scrittura."]];
   function mille() {
     const riga = h("div", { class: "k02-limite", role: "img" }, h("i"), h("u")), numeri = h("p", { class: "conta" }), esito = h("p", { class: "esito", "aria-live": "polite" });
     const bott = TENTATIVI.map(([t], i) => h("button", { onclick: () => mostra(i) }, t));
@@ -107,7 +107,7 @@
     const carta = (i, titolo, righe) => { const x = 28 + i * 272; return [F.scatola(x, 256, 260, 272), F.numero(x + 29, 286, i + 2), scritta(x + 54, 292, titolo, { "font-size": 15.5, "font-weight": 700 }), s("rect", { x: x + 14, y: 314, width: 232, height: 112, rx: 10, fill: C.tenue }), scritta(x + 16, 450, righe, { "font-size": 13.5, fill: C.due }, 1.45)]; };
     const pillola = (x, y, w, t, fill, testo = C.testo) => [s("rect", { x, y, width: w, height: 30, rx: 9, fill, stroke: C.bordo, "stroke-width": 1.5 }), scritta(x + w / 2, y + 20, t, { "font-size": 13.5, "font-weight": 700, "text-anchor": "middle", fill: testo })];
     const quasi = (y, n) => [s("rect", { x: 592, y, width: 192, height: 34, rx: 9, fill: C.carta, stroke: C.bordo, "stroke-width": 1.5 }), scritta(608, y + 22, "entro", { "font-size": 15 }), s("rect", { x: 652, y: y + 5, width: 34, height: 24, rx: 6, fill: C.petrolio }), scritta(669, y + 22, n, { "font-size": 15, "font-weight": 700, fill: "#fff", "text-anchor": "middle" }), scritta(696, y + 22, "giorni", { "font-size": 15 })];
-    const svg = F.tela(860, 552, "Quattro abitudini: stimare i token con un token e mezzo per parola; affidare i conti a uno strumento; spiegare le sigle la prima volta; controllare di persona due testi quasi uguali.",
+    const svg = F.tela(860, 552, "Quattro abitudini: stimare i token con un token e mezzo per parola; affidare i conti a uno strumento; spiegare le sigle la prima volta; non fidarsi della somiglianza fra due testi quasi uguali.",
       F.testata("Da portare via", "Quanto testo entra, e tre lavori da non dare per scontati"),
       F.scatola(28, 96, 804, 144), F.numero(57, 122, 1), scritta(82, 128, "Quanto testo entra? Conta un token e mezzo per parola", { "font-size": 16, "font-weight": 700 }),
       conto(52, 150, "300", "parole a pagina"), segno(222, "×"), conto(242, 130, "100", "pagine"), segno(392, "×"), conto(412, 160, "1,5", "token per parola"), segno(592, "="), conto(612, 196, "45.000", "token, circa", true),
@@ -148,7 +148,7 @@
       F.scheda(2, "Due modi di vedere un testo", "Tu vedi lettere, al modello arrivano numeri d'ordine. Scegli un testo e cambia sguardo.", dueSguardi(), [v[9], v[10]]),
       F.scheda(3, "Avvicina le parole", "Ogni token diventa un punto, e la sua posizione viene dai testi letti. Sposta il cursore e segui « Roma».", mappa(), [v[11], v[12], v[13], v[14]]),
       F.scheda(4, "Rimetti le parole in ordine", "Due frasi con le stesse parole dicono cose opposte. Aggiungi il posto e guarda che cosa cambia.", [sacchetto(), h("p", { class: "guida" }, "Nel modello in miniatura il posto sta in «inizio»: cambia frase e guarda «sedie». In «nome» c'è 1 per i sostantivi, in «numero» 1 per il plurale e −1 per il singolare."), v[23]], [v[15], v[16], v[17], v[18], v[19], v[20], v[21], v[22], v[24], v[25], v[26]])),
-    F.blocco("s30-f02-caso", F.scheda(5, "Il caso: mille caratteri, spazi inclusi", "Un ufficio stampa chiede un testo di 1.000 caratteri per una piattaforma che taglia il resto. Segui i tre tentativi.", mille(), [v[27]])),
+    F.blocco("s30-f02-caso", F.scheda(5, "Il caso: mille caratteri, spazi inclusi", "Un ufficio stampa chiede un testo di 1.000 caratteri per una piattaforma che taglia il resto. Segui i due tentativi e il rimedio.", mille(), [v[27]])),
     F.blocco("s30-f02-sintesi", operativa()),
     F.blocco("s30-f02-verifica", F.scheda(6, "Mettiti alla prova: 400 codici da controllare", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", caso()), v[29][0], v[29][1][0])]; }];
 }

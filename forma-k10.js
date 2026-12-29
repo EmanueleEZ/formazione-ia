@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html. Forma nuova di «Come impara» (modulo 1, chiave 10): percorso, infografica, schede, infografica operativa, caso a passi.
+/* Forma nuova di «Come impara» (modulo 1, chiave 10): percorso, infografica, schede, infografica operativa, caso a passi.
    Il testo completo è quello di modello-d.js: i suoi nodi vengono riusati, non copiati.
    I numeri dell'apprendista vengono da M1.impara, la stessa funzione dello strumento della lezione. */
 {
@@ -100,7 +100,7 @@
     const svg = s("svg", { viewBox: "0 0 264 226", width: 264, height: 226, role: "img", "aria-label": "«I gatti» e «i treni» passano dal parametro della -i. «Le sedie» e «il fiore» passano da quello della -e, e lì l'apprendista sbaglia. «La porta» e «la strada» passano da quello della -a. «Il tavolo» passa da quello della -o.", "font-family": "'Google Sans Flex', 'Segoe UI', system-ui, sans-serif", class: "k10-disegno" }, s("rect", { width: 264, height: 226, rx: 12, fill: C.tenue }),
       scritta(48, 26, "ha letto", { "font-size": 13.5, fill: C.due, "text-anchor": "middle" }), scritta(132, 26, "parametro", { "font-size": 13.5, fill: C.due, "text-anchor": "middle" }), scritta(216, 26, "non ha letto", { "font-size": 13.5, fill: C.due, "text-anchor": "middle" }),
       R.map(([v, a, b], i) => { const y = 58 + i * 46, male = v === "e"; return [filo(88, 110, y), b && filo(154, 176, y, male ? { stroke: C.campo, "stroke-dasharray": "5 4" } : null), chip(8, y, 80, a), chip(110, y, 44, "-" + v, { fill: C.verde, stroke: C.verde, colore: "#fff" }), b && chip(176, y, 80, b, male ? { stroke: C.campo, "stroke-dasharray": "5 4", "stroke-width": 2 } : { fill: C.chiaro, stroke: C.verde })]; }));
-    return h("figure", { class: "tavola-f" }, svg, h("figcaption", null, "Una correzione fatta su «i gatti» vale anche per «i treni», perché il parametro è lo stesso. Vale anche per «il fiore», tratteggiato: usa il parametro imparato su «le sedie», e lì sbaglia."));
+    return h("figure", { class: "tavola-f" }, svg, h("figcaption", null, "Una correzione fatta su «i gatti» vale anche per «i treni», perché il parametro è lo stesso. Succede lo stesso con «il fiore», tratteggiato: passa dal parametro imparato su «le sedie», e lì sbaglia."));
   }
 
   /* ---- scheda 3: l'apprendista accanto a un modello di lingua ---- */
@@ -136,9 +136,9 @@
       passa.textContent = uso ? "Manda un messaggio" : "Fagli rileggere le quattro frasi"; passa.disabled = uso ? messaggi === 8 : letture === MAX; nuova.hidden = !uso;
       disegno.replaceChildren(s("svg", { viewBox: "0 0 264 168", width: 264, height: 168, role: "img", "aria-label": "I quattro parametri: " + VOCALI.map(v => "-" + v + " " + seg(w[v])).join(", ") + ".", "font-family": "'Google Sans Flex', 'Segoe UI', system-ui, sans-serif", class: "k10-disegno" }, s("rect", { x: .5, y: .5, width: 263, height: 167, rx: 12, fill: C.carta, stroke: C.bordo }), scritta(46, 24, "«è»", { "font-size": 14, fill: C.due }), scritta(196, 24, "«sono»", { "font-size": 14, fill: C.due, "text-anchor": "end" }),
         VOCALI.map((v, i) => [manopola(46, 46 + i * 34, 150, 2.5, v, w[v], prima[v]), scritta(254, 51 + i * 34, seg(w[v]), { "font-size": 14, "font-weight": 700, "text-anchor": "end" })])));
-      sotto.replaceChildren(...(uso ? [h("p", { class: "piccolo", style: "margin-top:12px" }, "Il testo che ha davanti"), messaggi ? h("ol", { class: "pila" }, Array.from({ length: messaggi }, (_, i) => h("li", { class: i === messaggi - 1 ? "tua" : "" }, FRASI[i % 4]))) : h("p", { class: "piccolo k10-vuoto" }, "Ancora niente")] : []));
+      sotto.replaceChildren(...(uso ? [h("p", { class: "piccolo", style: "margin-top:12px" }, "Il testo che ha davanti"), messaggi ? h("ol", { class: "pila" }, Array.from({ length: messaggi }, (_, i) => h("li", { class: i === messaggi - 1 ? "tua" : "" }, FRASI[i % 4]))) : h("p", { class: "piccolo k10-vuoto" }, "Ancora nessun messaggio")] : []));
       esito.textContent = !uso ? (letture ? "Letture fatte: " + letture + " su " + MAX + ". A ogni lettura si misura l'errore e tutti e quattro i parametri si spostano." : "Fai passare le frasi e guarda i quattro parametri.")
-        : messaggi ? "Messaggi davanti al modello: " + messaggi + ". Parametri spostati: 0 su 4." : "Mandagli qualche messaggio e guarda i quattro parametri. In una conversazione nuova il testo riparte da zero.";
+        : messaggi ? "Messaggi davanti al modello: " + messaggi + ". Parametri spostati: 0 su 4." : "Mandagli qualche messaggio e guarda i quattro parametri. In una conversazione nuova i messaggi ripartono da zero.";
     };
     m(); return h("div", { class: "banco" }, h("div", { class: "riga", style: "margin-top:0;margin-bottom:12px" }, modi), disegno, sotto, esito, h("div", { class: "riga" }, passa, nuova), h("p", { class: "piccolo" }, "I parametri sono quelli dell'apprendista; i messaggi sono d'esempio."));
   }
@@ -176,7 +176,7 @@
     ["Prima ipotesi: gli esempi non gli mostrano come si tratta un turnista. Che cosa controlli?", [
       ["Quanti esempi ha in tutto", false, "Il totale non lo dice: possono essere molti, e nessuno di un turnista."],
       ["Se classifica bene le richieste di ferie normali", false, "Su quelle riesce, e lo sai già. Gli errori stanno sui turnisti."],
-      ["Se fra gli esempi ci sono turnisti, e con la risposta giusta", true, "Se ci sono, e con la risposta giusta, l'ipotesi cade e si passa alla seconda. Se mancano, o hanno la risposta sbagliata, hai trovato una causa possibile."]]],
+      ["Se fra gli esempi ci sono turnisti, e con la risposta giusta", true, "È la prima delle due verifiche. Se mancano, o hanno la risposta sbagliata, hai trovato una causa possibile; se ci sono, passi alla seconda."]]],
     ["Seconda ipotesi: nella richiesta manca l'informazione che distingue un turnista. Quale controllo la smentirebbe?", [
       ["Leggere le richieste sbagliate, e trovarci scritto che la persona fa i turni", true, "Se c'è scritto, l'ipotesi cade. Se manca, nessun numero di esempi basta, perché il modello non ha niente con cui distinguere i due casi: è la situazione di «fiore» e «sedie» viste dalla vocale finale."],
       ["Aggiungere altri turnisti fra gli esempi e riprovare", false, "Se nella richiesta non c'è scritto che la persona fa i turni, gli esempi in più non gli danno modo di riconoscerla. Prima si guarda se l'informazione c'è."],
@@ -193,5 +193,5 @@
       scheda(4, "Dopo tanti testi: come continua una frase", "Finito l'addestramento sui testi, il modello sa continuare una frase. Prova a prevedere come continua questa.", seguito(), [v[14], v[15], v[16]]),
       scheda(5, "Nell'addestramento e nell'uso", "In una conversazione si adatta, perché cambia il testo che ha davanti. Passa da un modo all'altro e guarda che cosa si muove.", dueModi(), [v[17], v[18], v[19]])),
     blocco("s30-f10-sintesi", operativa()),
-    blocco("s30-f10-verifica", scheda(6, "Mettiti alla prova: le richieste dei turnisti", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", casoAPassi(PASSI)), v[21][0], v[21][1][0])]; }];
+    blocco("s30-f10-verifica", scheda(6, "Mettiti alla prova: le richieste dei turnisti", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", casoAPassi(PASSI, "Contano due cose: gli esempi che ha letto e ciò che è in grado di rappresentare.")), v[21][0], v[21][1][0])]; }];
 }

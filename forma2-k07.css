@@ -1,0 +1,32 @@
+/* Stili propri della forma nuova della lezione 7 del modulo 2, «Il voto che si gonfia da solo». Usa i colori di stile.css. */
+[id^="s31-f07-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s31-f07-"] .completa > .scorre { margin-top: 14px; } [id^="s31-f07-"] .completa > ol { margin-top: 12px; } [id^="s31-f07-"] .completa > ol + p { margin-top: 15px; } [id^="s31-f07-"] .completa > .caso { margin-top: 18px; }
+[id^="s31-f07-"] .manopole { grid-template-columns: minmax(0, 1fr); } [id^="s31-f07-"] .manopole output { flex: none; white-space: nowrap; padding-left: 10px; }
+.m2k07-prima { margin-top: 0; } [id^="s31-f07-"] .banco > .piccolo + .riga { margin-top: 10px; }
+
+/* infografica: le parti spente mentre se ne guarda una, e la versione per il telefono */
+.m2k07-parte { transition: opacity .15s; } .m2k07-fioco { opacity: .25; }
+.m2k07-voti { display: grid; gap: 7px; } .m2k07-voto { display: grid; grid-template-columns: 5.2rem 1fr 2rem; gap: 8px; align-items: center; font-size: .9375rem; } .m2k07-voto b { text-align: right; font-variant-numeric: tabular-nums; }
+.m2k07-voto .traccia { display: flex; height: 22px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--spenta) 35%, transparent); } .m2k07-voto i { height: 100%; background: color-mix(in srgb, var(--petrolio) 50%, var(--carta)); } .m2k07-voto.fuori i { background: var(--verde); } .m2k07-voto.fuori { font-weight: 650; }
+.m2k07-voto i.finti, .chiave i.m2k07-q { background: repeating-linear-gradient(135deg, var(--petrolio-tinta) 0 5px, var(--campo) 5px 7.5px); }
+.m2k07-passi { display: grid; gap: 8px; margin-top: 14px; } .m2k07-tocca { cursor: pointer; gap: 6px; } .m2k07-tocca b { display: flex; gap: 8px; align-items: center; } .m2k07-tocca.scelta { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+.m2k07-coda { margin-top: 12px; }
+
+/* barre che vanno da un punto all'altro di una scala */
+.m2k07-tratti { margin-top: 14px; } .m2k07-tratto { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; align-items: baseline; font-size: .9375rem; line-height: 1.35; } .m2k07-tratto + .m2k07-tratto { margin-top: 10px; } .m2k07-tratto b { font-variant-numeric: tabular-nums; text-align: right; }
+.m2k07-tratto .traccia { grid-column: 1 / -1; position: relative; height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--spenta) 35%, transparent); } .m2k07-tratto .traccia i { position: absolute; top: 0; bottom: 0; min-width: 3px; border-radius: 5px; background: var(--petrolio); }
+.m2k07-tratto.gonfio .traccia i { background: repeating-linear-gradient(135deg, var(--petrolio-tinta) 0 5px, var(--campo) 5px 7.5px); } .m2k07-tratto.vero .traccia i { background: var(--verde); }
+.m2k07-domanda { margin-top: 20px; } .m2k07-scala { position: relative; height: 1.3em; margin-top: 6px; font-size: .875rem; line-height: 1.3; color: var(--testo-2); }
+
+.m2k07-scala span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .m2k07-scala span:first-child { transform: none; } .m2k07-scala span:last-child { transform: translateX(-100%); }
+
+/* i casi nel cassetto, e le urgenze trovate o perse */
+.m2k07-casi { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; } .m2k07-casi i, .chiave i.m2k07-trovata { width: 13px; height: 13px; border-radius: 3px; background: var(--petrolio); } .m2k07-casi i.persa, .chiave i.m2k07-persa { background: var(--avviso-tinta); border: 2px solid var(--avviso); }
+.m2k07-casi + .piccolo { margin-top: 12px; }
+.m2k07-mobile { background: var(--verde); border-radius: 12px; padding: 10px 14px 12px; margin-top: 12px; } .m2k07-mobile .m2k07-casi { min-height: 47px; align-content: flex-start; margin: 0; } .m2k07-mobile .m2k07-casi i { background: var(--verde-chiaro); } .m2k07-mobile .maniglia { display: block; width: 74px; height: 9px; border-radius: 5px; background: var(--su-verde); margin: 10px auto 0; }
+
+/* riconoscere la fuga */
+.m2k07-capo { font-size: .8125rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--verde); margin-top: 6px; } .m2k07-esempio { font-size: 1.125rem; line-height: 1.5; font-weight: 650; margin-top: 4px; max-width: 62ch; }
+.m2k07-tipi button { font-weight: 400; } .m2k07-tipi button:disabled { opacity: 1; cursor: default; } .m2k07-tipi button:disabled:not([aria-pressed=true]) { color: var(--testo-2); border-style: dashed; } .m2k07-tipi button.no { background: var(--avviso-tinta); border-color: var(--avviso); color: var(--avviso); } .m2k07-tipi button.si { background: var(--verde-chiaro); border-color: var(--verde); font-weight: 650; }
+
+/* operativa per il telefono */
+.m2k07-titolo { display: flex; gap: 8px; align-items: center; line-height: 1.3; } .m2k07-due { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-weight: 650; text-align: center; } .m2k07-due span { border-radius: 8px; padding: 6px; background: var(--petrolio-tinta); } .m2k07-due span + span { background: var(--verde); color: var(--su-verde); }

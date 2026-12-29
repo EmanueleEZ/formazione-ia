@@ -1,0 +1,41 @@
+/* Stili propri della forma nuova della lezione 10 del modulo 2, «Le prove fatte da altri». Usa i colori di stile.css. */
+[id^="s31-f10-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s31-f10-"] .completa > .scorre { margin-top: 14px; } [id^="s31-f10-"] .completa > .caso { margin-top: 18px; } [id^="s31-f10-"] .completa > :is(ul, ol) { max-width: 66ch; line-height: 1.68; padding-left: 26px; margin: 14px 0; } [id^="s31-f10-"] .completa > :is(ul, ol) li { margin-top: 9px; } [id^="s31-f10-"] .completa > :is(ul, ol) + p { margin-top: 18px; }
+[id^="s31-f10-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); } [id^="s31-f10-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; } .m2k10-prima { margin-top: 10px !important; } [id^="s31-f10-"] .esito + .piccolo { margin-top: 10px; }
+
+/* infografica: le righe che si toccano, e la versione per il telefono */
+.strato.acceso text.m2k10-n { font-weight: 400; } [id^="s31-f10-"] .strato:is(.acceso, :focus-visible) :is(g, pattern) rect:first-child { stroke: none; }
+.m2k10-tappe { display: grid; gap: 12px; } .m2k10-tappa { cursor: pointer; gap: 12px; } .m2k10-tappa.m2k10-scelta { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); } .m2k10-tappa svg { display: block; width: 100%; height: auto; background: #fff; border-radius: 6px; } .m2k10-dice { border-top: 1px solid var(--bordo); padding-top: 10px; }
+.m2k10-arrivo { display: grid; background: var(--verde); color: var(--su-verde); border-radius: 10px; padding: 10px 14px; } .m2k10-arrivo b { font-size: 1.375rem; line-height: 1.25; } .m2k10-arrivo span { font-size: .9375rem; } .m2k10-chiedi { display: flex; gap: 10px; align-items: center; }
+
+/* scheda 1: i modi di contare, sulla stessa scala */
+.m2k10-scala { display: grid; gap: 12px; margin-top: 16px; } .m2k10-modo { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; line-height: 1.4; } .m2k10-modo > span:first-child { font-size: .9375rem; } .m2k10-modo b { font-variant-numeric: tabular-nums; }
+.m2k10-modo .traccia { grid-column: 1 / -1; position: relative; height: 16px; margin-inline: 9px; border-radius: 8px; background: color-mix(in srgb, var(--spenta) 40%, transparent); } .m2k10-modo i { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--verde); } .m2k10-modo .punto { width: 18px; top: -1px; bottom: -1px; border-radius: 50%; transform: translateX(-50%); } .m2k10-modo.fuori i { background: var(--campo); }
+.m2k10-assi { display: flex; justify-content: space-between; font-size: .875rem; color: var(--testo-2); margin-inline: 9px; }
+
+/* scheda 2: la frazione, e i puntini */
+.m2k10-domanda { font-weight: 650; margin-top: 14px; line-height: 1.45; } .m2k10-conto { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
+.m2k10-frazione p { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; line-height: 1.35; padding-block: 6px; } .m2k10-frazione p:first-child { border-bottom: 3px solid var(--testo); } .m2k10-frazione b { font-size: 1.375rem; font-variant-numeric: tabular-nums; } .m2k10-frazione span, .m2k10-risultato span { font-size: .9375rem; color: var(--testo-2); }
+.m2k10-risultato { display: grid; line-height: 1.25; } .m2k10-risultato b { font-size: 1.625rem; letter-spacing: -.01em; }
+.m2k10-punti { display: grid; grid-template-columns: repeat(43, 1fr); gap: 3px; margin-top: 16px; align-items: center; } .m2k10-punti i { aspect-ratio: 1; border-radius: 50%; background: var(--spenta); } .m2k10-punti .si { background: var(--avviso); transform: scale(1.5); } .m2k10-punti.vuoti i { background: none; border: 1px dashed var(--campo); }
+
+/* scheda 3: i cinquecento problemi, le versioni, gli autori */
+.m2k10-test { display: grid; grid-template-columns: repeat(50, 1fr); gap: 3px; margin-top: 16px; } .m2k10-test i { aspect-ratio: 1; border-radius: 2px; background: var(--spenta); } .m2k10-test .visto { background: var(--petrolio); } .m2k10-test .si { background: var(--avviso); } .m2k10-test .ignoto { background: none; border: 1px dashed var(--campo); }
+.m2k10-versioni, .m2k10-autori { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; } .m2k10-versioni i { width: 19px; height: 19px; border-radius: 5px; border: 1.5px solid var(--campo); } .m2k10-versioni .si { background: var(--petrolio); border-color: var(--petrolio); } .m2k10-autori i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--campo); } .m2k10-autori .si { background: var(--petrolio); border-color: var(--petrolio); }
+
+/* scheda 4: tre programmi, cento testi ciascuno */
+.m2k10-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; } .m2k10-tre > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; } .m2k10-tre p { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; line-height: 1.35; } .m2k10-tre p b { font-size: 1.1875rem; } .m2k10-tre p span { font-size: .9375rem; color: var(--testo-2); }
+.m2k10-cento { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; } .m2k10-cento i { aspect-ratio: 1; border-radius: 3px; border: 1px solid var(--campo); } .m2k10-cento .si { background: var(--avviso); border-color: var(--avviso); }
+.m2k10-studio .chip { margin: 0; }
+
+/* scheda 5: le dodici domande */
+.m2k10-voci { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; } .m2k10-voce { display: grid; grid-template-columns: 22px 28px 1fr; gap: 10px; align-items: center; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 10px 12px; line-height: 1.4; cursor: pointer; } .m2k10-voce input { width: 22px; height: 22px; margin: 0; accent-color: var(--verde); }
+.m2k10-voci:not(.prime) .num { background: var(--verde-chiaro); color: var(--testo); } .m2k10-voce:has(:checked) { border-color: var(--verde); background: var(--verde-chiaro); } .m2k10-voci .m2k10-voce:has(:checked) .num { background: var(--verde); color: var(--su-verde); } .m2k10-altre { margin-top: 16px; } .m2k10-pronto { background: var(--verde-chiaro); border-radius: 10px; padding: 12px 16px; }
+
+/* operativa per il telefono */
+.m2k10-titolo { display: flex; gap: 10px; align-items: center; line-height: 1.3; } .m2k10-mini { display: grid; justify-items: center; font-weight: 650; } .m2k10-mini span { padding: 6px 0; width: 100%; text-align: center; background: var(--petrolio-tinta); border-radius: 0 0 10px 10px; } .m2k10-mini span:first-child { background: var(--verde-chiaro); border-bottom: 3px solid var(--testo); border-radius: 10px 10px 0 0; }
+.m2k10-quattro { padding-left: 22px; margin: 0; font-size: .9375rem; line-height: 1.5; display: grid; gap: 4px; } .m2k10-quattro li::marker { font-weight: 700; color: var(--verde); }
+
+@media (max-width: 720px) {
+  .m2k10-conto { grid-template-columns: 1fr; gap: 10px; } .m2k10-punti { gap: 2px; } .m2k10-test { grid-template-columns: repeat(25, 1fr); } .m2k10-tre { grid-template-columns: 1fr; gap: 8px; } .m2k10-tre .m2k10-cento { grid-template-columns: repeat(20, 1fr); } .m2k10-voci { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) { .m2k10-modo { grid-template-columns: 1fr; } }

@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html: forma nuova della lezione «Dove sta quello che sa» (chiave 5 del modulo 1).
+/* Forma nuova della lezione «Dove sta quello che sa» (chiave 5 del modulo 1).
    Il testo completo è quello di modello-c.js: i suoi nodi vengono riusati, non copiati. I pezzi comuni vengono da forma-a.js.
    I numeri delle prove e dei modelli sono quelli scritti nella lezione. */
 {
@@ -9,7 +9,7 @@
 
   /* infografica concettuale: il ricordo che si raccoglie su «Francia» e poi viene copiato alla fine della frase. Le quattro tappe si toccano */
   const TAPPE = [["Le parole", ["Nessuna contiene «Parigi»."], "Nessuna parola della frase contiene «Parigi». L'attenzione sposta informazioni che sono nel testo, quindi il nome deve arrivare da un'altra parte."],
-    ["Il ricordo", ["Il secondo blocco riconosce", "«capitale» e «Francia» insieme:", "il ricordo si raccoglie su «Francia»."], "Negli strati centrali il secondo blocco riconosce «capitale» e «Francia» insieme e aggiunge qualcosa che spinge verso «Parigi». Il ricordo si raccoglie sull'ultima parola del soggetto, «Francia», forse un pezzo alla volta."],
+    ["Il ricordo", ["Il secondo blocco riconosce", "«capitale» e «Francia» insieme:", "il ricordo si raccoglie su «Francia»."], "Secondo l'interpretazione più diffusa, negli strati centrali il secondo blocco riconosce «capitale» e «Francia» insieme e aggiunge qualcosa che spinge verso «Parigi». Il ricordo si raccoglie sull'ultima parola del soggetto, «Francia», forse un pezzo alla volta."],
     ["La copia", ["L'attenzione lo porta", "alla fine della frase."], "Più in alto l'attenzione copia il ricordo dove serve, alla fine della frase."],
     ["La risposta", ["Da lì la spinta verso «Parigi»."], "L'ultima posizione è quella da cui nasce la parola successiva. Ora ha con sé una spinta verso «Parigi»."]];
   function concettuale() {
@@ -31,7 +31,7 @@
       X.map((x, i) => s("line", { x1: x, y1: 526, x2: x, y2: 190, stroke: C.spenta, "stroke-width": 2.5 })), X.map((x, i) => Y.map(y => i === 3 && y > 330 && y < 420 ? null : blocco(x, y))),
       parti[1], parti[2], parti[3], parti[0], tappe,
       s("rect", { x: 578, y: 452, width: 24, height: 16, rx: 4, fill: C.spenta }), scritta(610, 465, "il secondo blocco di uno strato", { "font-size": 13, fill: C.due }),
-      s("rect", { x: 28, y: 584, width: 804, height: 68, rx: 14, fill: C.carta }), scritta(46, 611, "Un punto preciso in cui sta «Parigi» non lo abbiamo trovato: forse ogni strato aggiunge un pezzo.", { "font-size": 14.5, "font-weight": 700 }), scritta(46, 635, "Che il secondo blocco sia una memoria è l'interpretazione più diffusa: studi del 2020 e del 2022, su modelli piccoli.", { "font-size": 13, fill: C.due }));
+      s("rect", { x: 28, y: 584, width: 804, height: 68, rx: 14, fill: C.carta }), scritta(46, 611, "Un punto preciso in cui sta «Parigi» non lo abbiamo trovato: forse il ricordo si forma un pezzo alla volta.", { "font-size": 14.5, "font-weight": 700 }), scritta(46, 635, "Che il secondo blocco sia una memoria è l'interpretazione più diffusa: studi del 2020 e del 2022, su modelli piccoli.", { "font-size": 13, fill: C.due }));
     const passi = TAPPE.map(([t, righe], i) => h("div", { class: "info-passo k05-tappa", role: "button", tabindex: 0 }, h("span", { class: "num" }, String(i + 1)), h("b", null, t),
       i === 0 ? h("p", { class: "k05-parole" }, PAROLE.map((w, k) => h("span", { class: k === 1 || k === 3 ? "si" : "" }, w))) : i === 1 ? h("p", { class: "k05-parole" }, h("span", { class: "si" }, "capitale"), "+", h("span", { class: "si" }, "Francia")) : i === 2 ? h("p", { class: "k05-parole" }, h("span", { class: "si" }, "Francia"), "→", h("span", null, "è")) : h("p", { class: "fumetto" }, "«Parigi»"),
       h("p", { class: "piccolo" }, righe.join(" "))));
@@ -39,7 +39,7 @@
     dito(tappe, scegli); dito(passi, scegli);
     const stretto = h("div", { class: "info" }, h("div", { class: "info-capo" }, h("span", { class: "info-etichetta" }, "Il percorso di un ricordo"), h("b", null, "Da dove arriva «Parigi», se nel testo non c'è")),
       h("div", { class: "info-flusso" }, passi.flatMap((p, i) => i ? [h("div", { class: "freccia", "aria-hidden": "true" }), p] : [p])),
-      h("p", { class: "piccolo k05-coda" }, "Un punto preciso in cui sta «Parigi» non lo abbiamo trovato: forse ogni strato aggiunge un pezzo. Che il secondo blocco sia una memoria è l'interpretazione più diffusa: studi del 2020 e del 2022, su modelli piccoli."));
+      h("p", { class: "piccolo k05-coda" }, "Un punto preciso in cui sta «Parigi» non lo abbiamo trovato: forse il ricordo si forma un pezzo alla volta. Che il secondo blocco sia una memoria è l'interpretazione più diffusa: studi del 2020 e del 2022, su modelli piccoli."));
     return F.tavola(svg, stretto, "Il percorso di un ricordo", voce);
   }
 
@@ -95,7 +95,7 @@
     const mostra = () => { const [nome, tutti, usati, circa, q, n] = MODELLI[k], su = scelti(q, n); bott.forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
       numeri.replaceChildren(h("div", null, h("b", null, F.mila(tutti)), h("span", null, "miliardi di parametri posseduti")), h("div", null, h("b", null, circa + usati), h("span", null, "miliardi usati per ogni token"))); barra2.firstChild.style.width = 100 * usati / tutti + "%";
       griglia.replaceChildren(...Array.from({ length: n }, (_, i) => h("i", { class: su.has(i) ? "si" : "" }))); griglia.setAttribute("aria-label", q + " esperti accesi su " + n + ".");
-      esito.textContent = nome + ", token " + (giro + 1) + ": lavorano " + q + " esperti su " + n + ", gli altri restano fermi." + (k === 0 ? " Il nome dice 35 miliardi: il file ne contiene 57, perché conta anche la tabella per le espressioni fisse." : ""); };
+      esito.textContent = nome + ", token " + (giro + 1) + ": lavorano " + q + " esperti su " + n + ", gli altri restano fermi." + (k === 0 ? " Il nome dice 35 miliardi: il file ne contiene 57, con la tabella per le espressioni fisse e un componente che propone i token in anticipo." : ""); };
     const bott = MODELLI.map(([t], i) => h("button", { onclick: () => { k = i; giro = 0; mostra(); } }, t)), poi = h("button", { class: "primo", onclick: () => { giro++; mostra(); } }, "Token successivo"); mostra();
     return h("div", { class: "banco" }, h("div", { class: "riga k05-prima" }, bott), numeri, barra2, griglia, esito, h("div", { class: "riga" }, poi), h("p", { class: "piccolo" }, "Gli esperti accesi qui sono un esempio. Nel modello la scelta avviene token per token e strato per strato, su criteri che nessuno ha stabilito."));
   }

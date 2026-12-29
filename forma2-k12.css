@@ -1,0 +1,43 @@
+/* Stili propri della forma nuova della lezione 12 del modulo 2, «Una prova intera». Usa i colori di stile.css. */
+[id^="s31-f12-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s31-f12-"] .completa > .scorre { margin-top: 14px; } [id^="s31-f12-"] .completa > ul { max-width: 66ch; line-height: 1.68; padding-left: 22px; margin: 14px 0; } [id^="s31-f12-"] .completa > ul li { margin-top: 9px; } [id^="s31-f12-"] .completa > ul + p, [id^="s31-f12-"] .completa > .caso + p { margin-top: 18px; } [id^="s31-f12-"] .completa > .caso { margin-top: 14px; }
+[id^="s31-f12-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; } [id^="s31-f12-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); } [id^="s31-f12-"] .numeri { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+[id^="s31-f12-"] .banco > div + .piccolo, [id^="s31-f12-"] .barre + .piccolo { margin-top: 12px; } .riga.m2k12-prima { margin-top: 0; }
+
+/* infografica: la versione per il telefono, un passo per riga */
+.strato.acceso text.m2k12-n { font-weight: 400; }
+.m2k12-passi { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; } .m2k12-passo { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 10px; align-items: center; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 9px 12px; cursor: pointer; line-height: 1.3; } .m2k12-passo.m2k12-scelta { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+.m2k12-passo em { font-style: normal; font-weight: 700; white-space: nowrap; } .m2k12-passo small { grid-column: 2 / -1; font-size: .9375rem; line-height: 1.4; color: var(--testo-2); }
+.m2k12-barra { grid-column: 2 / -1; position: relative; height: 12px; border-radius: 4px; background: color-mix(in srgb, var(--spenta) 40%, transparent); } .m2k12-barra i { display: block; height: 100%; border-radius: 4px; } .m2k12-barra .l, .chiave i.m2k12-l { background: color-mix(in srgb, var(--petrolio) 50%, var(--carta)); } .m2k12-barra .c { background: var(--verde); } .m2k12-barra .i, .chiave i.m2k12-i { background: repeating-linear-gradient(135deg, var(--verde) 0 4px, var(--verde-chiaro) 4px 8px); }
+.m2k12-barra.chiede::after { content: ""; position: absolute; left: 90%; top: -3px; bottom: -3px; border-left: 3px solid var(--testo); } .m2k12-tacca { height: 16px; border-left: 3px solid var(--testo); }
+.m2k12-frase { margin-top: 12px; background: var(--verde); color: var(--su-verde); border-radius: 12px; padding: 12px 14px; font-weight: 650; line-height: 1.45; }
+
+/* scheda 1: i messaggi di una sera */
+.m2k12-sera > div + div { border-top: 1px solid var(--bordo); margin-top: 16px; padding-top: 14px; } .m2k12-sera p { line-height: 1.45; } .m2k12-sera .riga { margin-top: 10px; gap: 8px; } .m2k12-sera button { min-height: 42px; padding: 6px 14px; font-size: .9375rem; } .m2k12-sera .avviso, .m2k12-sera .bene { padding: 9px 14px; margin-top: 10px; }
+
+/* scheda 2: le ventiquattro giornate e le cause */
+.m2k12-conto { margin-top: 14px; } .m2k12-conto b { font-size: 1.75rem; letter-spacing: -.01em; }
+.m2k12-giorni { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 8px; max-width: 460px; } .m2k12-giorni i { aspect-ratio: 1; } .m2k12-giorni i, .m2k12-q { border-radius: 5px; border: 2px solid var(--verde); } .m2k12-q { width: 15px; height: 15px; display: inline-block; flex: none; }
+.m2k12-giorni .si, .m2k12-q.si { background: var(--verde); } .m2k12-giorni .su, .m2k12-q.su { background: linear-gradient(0deg, var(--verde) 50%, var(--verde-chiaro) 50%); } .m2k12-giorni .no, .m2k12-q.no { border: 2px dashed var(--avviso); } .m2k12-giorni .giu, .m2k12-q.giu { background: var(--avviso); border-color: var(--avviso); border-radius: 50%; }
+.m2k12-cause { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; } .m2k12-cause li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 10px 14px; line-height: 1.4; } .m2k12-cause b { font-size: 1.5rem; line-height: 1.1; text-align: center; } .m2k12-cause small { display: block; font-size: .9375rem; color: var(--testo-2); margin-top: 2px; }
+
+/* scheda 3: il requisito sulla forchetta, e la data calcolata */
+.m2k12-richiesto .traccia::after { content: ""; position: absolute; left: 90%; top: 0; bottom: -7px; border-left: 4px solid var(--verde); } .m2k12-c { border-color: var(--verde) !important; }
+.m2k12-catena { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; margin-top: 8px; } .m2k12-catena > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 11px 14px; display: grid; gap: 3px; align-content: start; line-height: 1.35; } .m2k12-catena small { font-size: .875rem; color: var(--testo-2); }
+.m2k12-catena .calcolo { background: var(--petrolio-tinta); } .m2k12-catena .cambia { background: var(--verde-chiaro); } .m2k12-catena .chiarire { border: 1.5px dashed var(--campo); } .m2k12-poi { display: grid; place-items: center; color: var(--verde); font: 700 1.375rem/1 system-ui, sans-serif; } .m2k12-poi::before { content: "\2192"; }
+
+/* scheda 4: il registro consegnato e i due giudizi */
+.m2k12-registro { display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px 10px; margin-top: 16px; } .m2k12-registro i { border-radius: 4px; background: var(--petrolio); opacity: .75; } .m2k12-registro .ferma { background: var(--spenta); opacity: 1; } .m2k12-registro .manca { background: none; border: 1.5px dashed var(--avviso); opacity: 1; } .m2k12-registro .storta { background: var(--avviso); opacity: 1; }
+.m2k12-giudizi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; } .m2k12-giudizi > div { display: grid; margin-top: 0; } .m2k12-giudizi small { font-size: .875rem; } .m2k12-giudizi b { font-size: 1.25rem; }
+
+/* scheda 5: le tre regole */
+.m2k12-regole { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; counter-reset: r; } .m2k12-regole li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 9px 14px; line-height: 1.4; } .m2k12-regole b { font-size: .875rem; border-radius: 999px; padding: 3px 12px; background: var(--tenue); white-space: nowrap; }
+.m2k12-regole .suona { background: var(--avviso-tinta); border-color: var(--avviso); } .m2k12-regole .suona b { background: var(--avviso); color: var(--carta); } .m2k12-regole .ferma { background: none; border-style: dashed; color: var(--testo-2); } .m2k12-regole .ferma b { background: none; padding-inline: 0; }
+.m2k12-segnale { margin-top: 10px; border-radius: 12px; padding: 10px 14px; font-weight: 650; background: var(--verde-chiaro); } .m2k12-segnale.suona { background: var(--avviso); color: var(--carta); }
+
+/* operativa per il telefono: le cinque prove del controllo */
+.m2k12-prove { list-style: none; padding: 0; margin: 0; display: grid; gap: 3px; font-size: .9375rem; } .m2k12-prove li::before { font-weight: 700; color: var(--verde); content: "\2713\00a0"; } .m2k12-prove .no::before { content: "\2715\00a0"; color: var(--testo-2); }
+
+@media (max-width: 720px) {
+  .m2k12-catena { grid-template-columns: 1fr; gap: 4px; } .m2k12-poi::before { content: "\2193"; } .m2k12-registro { gap: 4px 6px; }
+}
+@media (max-width: 360px) { .m2k12-giorni { grid-template-columns: repeat(8, 1fr); } .m2k12-giudizi { grid-template-columns: 1fr; } .m2k12-regole li { grid-template-columns: 1fr; } .m2k12-regole b { justify-self: start; } }

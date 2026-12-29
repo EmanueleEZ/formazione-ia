@@ -1,0 +1,40 @@
+/* Stili propri della forma nuova della lezione 4 del modulo 2, «Quanto conta la fortuna». Usa i colori di stile.css. */
+[id^="s31-f04-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s31-f04-"] .completa > .scorre { margin-top: 14px; }
+[id^="s31-f04-"] .completa > ul { max-width: 66ch; line-height: 1.68; padding-left: 22px; margin: 14px 0; } [id^="s31-f04-"] .completa > ul li { margin-top: 9px; } [id^="s31-f04-"] .completa > ul + p { margin-top: 18px; }
+[id^="s31-f04-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; } [id^="s31-f04-"] .numeri { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); } [id^="s31-f04-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.riga.m2k04-vicina { margin-top: 6px; } .banco .m2k04-stacco { margin-top: 14px; }
+
+/* infografica: colonne e forchette si toccano */
+.m2k04-tocca { cursor: pointer; outline: none; } .m2k04-tocca.acceso rect:first-child { stroke: #161a15; stroke-width: 3; } .m2k04-tocca:focus-visible rect:first-child { stroke: #161a15; stroke-width: 4; }
+.m2k04-riga { display: grid; grid-template-columns: 2.9rem 1fr 1.6rem; gap: 2px 8px; align-items: center; cursor: pointer; border-radius: 8px; padding: 5px 6px; } .m2k04-riga > b:nth-of-type(2) { text-align: right; } .m2k04-riga small { grid-column: 2 / -1; font-size: .875rem; color: var(--testo-2); line-height: 1.3; }
+.m2k04-pista { height: 16px; border-radius: 5px; background: color-mix(in srgb, var(--spenta) 40%, transparent); overflow: hidden; } .m2k04-pista i { display: block; height: 100%; min-width: 3px; background: var(--verde); } .m2k04-pista.strano i { background: var(--petrolio); } .m2k04-pista.via i { background: var(--campo); }
+.m2k04-striscia { cursor: pointer; border-radius: 8px; padding: 2px 6px 8px; } .m2k04-riga.acceso, .m2k04-striscia.acceso { background: var(--verde-chiaro); } .info .m2k04-striscia .fascia { margin-top: 2px; }
+
+/* scheda 1: il doppio e il quadruplo */
+.m2k04-tre { display: grid; gap: 14px; margin-top: 10px; } .m2k04-tre > div { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: .9375rem; line-height: 1.35; } .m2k04-tre .v { font-variant-numeric: tabular-nums; } .m2k04-tre .larga { grid-column: 1 / -1; font-size: .875rem; color: var(--testo-2); }
+.m2k04-tre .traccia { grid-column: 1 / -1; position: relative; height: 16px; border-radius: 8px; background: color-mix(in srgb, var(--spenta) 35%, transparent); overflow: hidden; } .m2k04-tre .traccia i { position: absolute; top: 0; bottom: 0; background: var(--petrolio); border-radius: 8px; }
+
+/* scheda 2: mille risposte */
+.m2k04-mille { display: grid; grid-template-columns: repeat(50, 1fr); gap: 2px; margin-top: 14px; } .m2k04-mille i { aspect-ratio: 1; border-radius: 2px; background: var(--spenta); } .m2k04-mille i.err, .chiave i.m2k04-err { background: var(--avviso); }
+
+/* scheda 3: quanti casi */
+.m2k04-scelte { display: grid; gap: 8px; margin-top: 10px; } .m2k04-scelte button { justify-content: flex-start; text-align: left; font-weight: 400; line-height: 1.4; min-height: 42px; padding: 7px 14px; } .m2k04-scelte button[aria-pressed=true] { font-weight: 650; }
+.m2k04-casi { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; margin-top: 12px; max-width: 520px; } .m2k04-casi i { aspect-ratio: 1; border-radius: 4px; background: var(--spenta); } .m2k04-casi i.si { background: var(--verde); } .m2k04-casi.fitti { grid-template-columns: repeat(50, 1fr); gap: 2px; } .m2k04-casi.fitti i { border-radius: 2px; } .m2k04-casi + .fascia, .m2k04-casi + .piccolo { margin-top: 14px; }
+
+/* scheda 4: ogni tessera è un caso, ogni riga della tessera un giro */
+.m2k04-tessera { display: grid; gap: 1.5px; border-radius: 4px; overflow: hidden; } .m2k04-tessera i { height: 8px; background: color-mix(in srgb, var(--spenta) 45%, transparent); } .m2k04-tessera i.si { background: var(--verde); } .m2k04-tessera i.no { background: var(--avviso); }
+.m2k04-giri { display: grid; grid-template-columns: repeat(22, 1fr); gap: 7px 4px; margin-top: 14px; } .chiave i.m2k04-vuota { background: color-mix(in srgb, var(--spenta) 45%, transparent); }
+.m2k04-due { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; } .m2k04-due > div { display: grid; gap: 6px; align-content: start; } .m2k04-due span { font-size: .9375rem; line-height: 1.4; } .m2k04-dieci { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; } .m2k04-due + .piccolo { margin-top: 12px; }
+
+/* scheda 5: cento forchette */
+.m2k04-grafico { display: grid; grid-template-columns: 3rem 1fr; gap: 8px; margin-top: 16px; } .m2k04-assi { display: flex; flex-direction: column; justify-content: space-between; font-size: .875rem; color: var(--testo-2); text-align: right; line-height: 1; }
+.m2k04-palco { background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 6px; } .m2k04-palco svg { display: block; width: 100%; height: 240px; } .m2k04-palco line { stroke-width: 3; } .m2k04-palco .si { stroke: var(--petrolio); } .m2k04-palco .no { stroke: var(--avviso); } .m2k04-palco .vero { stroke: var(--testo); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.chiave i.m2k04-linea { width: 20px; border-top: 3px dashed var(--testo); }
+
+/* operativa per il telefono */
+.m2k04-cartellino { display: grid; background: var(--verde-chiaro); border-radius: 8px; padding: 6px 10px; } .m2k04-cartellino small { font-size: .875rem; line-height: 1.3; } .m2k04-cartellino b { font-size: 1.1875rem; line-height: 1.25; } .m2k04-coda { font-size: .9375rem; line-height: 1.5; margin-top: 12px; }
+
+@media (max-width: 720px) {
+  .m2k04-mille { grid-template-columns: repeat(40, 1fr); gap: 1.5px; } .m2k04-casi { grid-template-columns: repeat(20, 1fr); } .m2k04-casi.fitti { grid-template-columns: repeat(40, 1fr); gap: 1.5px; }
+  .m2k04-giri { gap: 6px 2px; } .m2k04-due { grid-template-columns: 1fr; } .m2k04-palco svg { height: 200px; }
+}

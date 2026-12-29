@@ -1,0 +1,34 @@
+/* Stili propri della forma nuova della lezione 8 del modulo 2, «Quando a giudicare è un'altra IA». Usa i colori di stile.css. */
+[id^="s31-f08-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s31-f08-"] .completa > .scorre { margin-top: 14px; } [id^="s31-f08-"] .completa > ul { margin-top: 12px; } [id^="s31-f08-"] .completa > ul + p { margin-top: 15px; } [id^="s31-f08-"] .completa > .caso { margin-top: 18px; }
+[id^="s31-f08-"] .manopole { grid-template-columns: minmax(0, 1fr); } [id^="s31-f08-"] .manopole output { flex: none; white-space: nowrap; padding-left: 10px; } [id^="s31-f08-"] .banco > .piccolo + .riga { margin-top: 10px; } [id^="s31-f08-"] .banco > .piccolo + .manopole { margin-top: 16px; }
+
+/* i segni: tondo per le buone, quadrato pieno per le difettose evidenti, quadrato chiaro per quelle velate */
+.m2k08-segni { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; } .m2k08-segni i, .chiave i.m2k08-q { width: 13px; height: 13px; border-radius: 3px; }
+.m2k08-segni i.t0, .chiave i.m2k08-q.t0 { background: var(--verde); border-radius: 50%; } .m2k08-segni i.t1, .chiave i.m2k08-q.t1 { background: var(--petrolio); } .m2k08-segni i.t2, .chiave i.m2k08-q.t2 { background: var(--petrolio-tinta); border: 2px solid var(--petrolio); } .m2k08-segni i.vuoto { border: 1.5px solid var(--campo); } .m2k08-segni.ottanta i.vuoto { border-radius: 50%; }
+.m2k08-segni.ottanta, .m2k08-segni.cento { max-width: 336px; margin-top: 14px; } .m2k08-segni.cinque { margin-top: 14px; } .m2k08-segni.cinque i { width: 30px; height: 30px; border-radius: 6px; }
+
+/* infografica: le domande che si toccano, e la versione per il telefono */
+.m2k08-domanda { cursor: pointer; outline: none; } .m2k08-domanda:focus-visible rect:first-child { stroke: #1f6f8b; }
+.m2k08-tappa { display: flex; gap: 8px; align-items: center; font-weight: 650; margin-top: 14px; } .m2k08-tasti { display: grid; gap: 8px; margin-top: 8px; } .m2k08-tocca { cursor: pointer; gap: 2px; padding: 11px 14px; } .m2k08-tocca.scelta { background: var(--verde-chiaro); border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+.m2k08-esiti { display: grid; gap: 8px; margin-top: 8px; } .m2k08-esiti > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 11px 14px; } .m2k08-coda { margin-top: 12px; }
+
+/* scheda 1: la risposta da giudicare e i verdetti */
+.m2k08-lettera { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 14px 16px; margin-top: 10px; line-height: 1.55; white-space: pre-line; }
+.m2k08-verdetti { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; } .m2k08-verdetti li { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; border-radius: 10px; padding: 8px 14px; font-size: .9375rem; line-height: 1.4; border: 1.5px solid var(--verde); background: var(--carta); } .m2k08-verdetti b { white-space: nowrap; } .m2k08-verdetti .sbaglia { border: 1.5px dashed var(--avviso); background: var(--avviso-tinta); }
+[id^="s31-f08-prova"] .m2k08-lettera + .riga button:disabled { opacity: 1; } [id^="s31-f08-prova"] .m2k08-lettera + .riga button:disabled:not([aria-pressed=true]) { color: var(--testo-2); border-style: dashed; }
+.m2k08-piano { font-weight: 400; }
+
+/* scheda 3: il voto e la stima, su due aste collegate */
+.m2k08-riga { font-size: .9375rem; font-weight: 650; margin-top: 14px; } .m2k08-riga + .m2k08-asta { margin-top: 6px; } .m2k08-asta { position: relative; height: 20px; border-radius: 5px; background: color-mix(in srgb, var(--spenta) 45%, transparent); } .m2k08-asta i { position: absolute; top: 0; bottom: 0; background: var(--petrolio); border-radius: 4px; min-width: 3px; } .m2k08-asta.stima i { background: var(--verde); } .m2k08-asta u { position: absolute; top: -5px; bottom: -5px; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--testo); box-shadow: 0 0 0 2px var(--tenue); } .m2k08-asta + .m2k08-riga { margin-top: 6px; }
+.m2k08-asta + svg { display: block; width: 100%; height: 74px; overflow: visible; } .m2k08-asta + svg polygon { fill: var(--petrolio-tinta); } .m2k08-asta + svg line { stroke: var(--petrolio); stroke-width: 1.5; } .m2k08-asta + svg line.voto { stroke: var(--testo); stroke-width: 3; stroke-dasharray: 4 5; }
+.barra.m2k08-storto .traccia i { background: repeating-linear-gradient(135deg, var(--avviso) 0 5px, var(--avviso-tinta) 5px 8px); }
+
+/* scheda 5: a chi affidare il controllo */
+.m2k08-capo { font-size: .8125rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--verde); } .m2k08-esempio { font-size: 1.125rem; line-height: 1.5; font-weight: 650; margin-top: 4px; max-width: 62ch; }
+.m2k08-dove button { font-weight: 400; } .m2k08-dove button:disabled { opacity: 1; cursor: default; } .m2k08-dove button:disabled:not([aria-pressed=true]) { color: var(--testo-2); border-style: dashed; } .m2k08-dove button.no { background: var(--avviso-tinta); border-color: var(--avviso); color: var(--avviso); } .m2k08-dove button.si { background: var(--verde-chiaro); border-color: var(--verde); font-weight: 650; }
+
+/* operativa per il telefono */
+.m2k08-titolo { display: flex; gap: 8px; align-items: center; line-height: 1.3; }
+
+@media (min-width: 721px) { [id^="s31-f08-"] .manopole.tre { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .m2k08-verdetti li { flex-direction: column; gap: 2px; } }

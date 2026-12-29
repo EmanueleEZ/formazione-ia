@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html. Forma nuova di «Imparare dagli esempi che gli dai» (modulo 1, chiave 11): percorso, infografica, schede, infografica operativa, caso a passi.
+/* Forma nuova di «Imparare dagli esempi che gli dai» (modulo 1, chiave 11): percorso, infografica, schede, infografica operativa, caso a passi.
    Il testo completo è quello di modello-d.js: i suoi nodi vengono riusati, non copiati.
    I conteggi delle prove sono quelli della tabella e dei paragrafi della lezione (Claude Haiku 5.5, cinque risposte per casella, 28 dicembre 2026). */
 {
@@ -155,7 +155,7 @@
       ["Che se risponde sempre uguale, forse la categoria è giusta", false, "Anche risposte tutte uguali possono nascondere una regola ambigua. L'assenza di dubbi non è un segnale."],
       ["Che sul tipo nuovo gli esempi non dicono niente", true, "Riparte ogni volta dagli stessi dieci esempi, e sul tipo nuovo applica la regola più vicina fra quelle compatibili."]]],
     ["La tua ipotesi: manca un esempio del tipo nuovo. Quale prova può smentirla?", [
-      ["Aggiungerne uno con l'etichetta giusta, e ripetere più volte su altri tre reclami dello stesso tipo", true, "Se si corregge ogni volta, è un buon indizio che mancasse l'esempio. Se continua a sbagliare, l'ipotesi si indebolisce."],
+      ["Aggiungerne uno con l'etichetta giusta, e ripetere più volte su altri tre reclami dello stesso tipo", true, "Se si corregge ogni volta, è un buon indizio che mancasse l'esempio."],
       ["Aggiungerne uno, e riprovare una volta il reclamo di prima", false, "Una risposta sola su un reclamo solo dice poco. Servono altri reclami dello stesso tipo, e più ripetizioni."],
       ["Aggiungere altri dieci esempi dei tipi vecchi", false, "Su quelli funzionava già. Del tipo nuovo gli esempi continuerebbero a non dire niente."]]],
     ["Con l'esempio in più i tre reclami vanno ogni volta nella categoria giusta. Che cosa fai prima di fermarti?", [
@@ -171,8 +171,8 @@
       scheda(2, "Ricavare il compito dagli esempi", "In una classificazione il caso nuovo negli esempi non c'è, e copiare non basta. Spegni un gruppo di teste per volta.", dueGruppi(), [v[5], v[6]])),
     blocco("s30-f11-indagine",
       scheda(3, "L'indagine: cambia ciò che ha davanti", "Tre etichette inventate, di cui a Claude Haiku 5.5 non diciamo il significato. La consegna resta la stessa: cambia gli esempi e guarda le risposte.", prove(), [v[7], v[8], v[9], v[10], v[11], v[12], v[13], v[14], v[15]]),
-      scheda(4, "Gli esempi al confine, o la regola scritta", "Un esempio serve quando toglie di mezzo una regola che non volevi. Aggiungine uno e guarda quali restano in piedi.", inPiedi(), [v[16], v[17], v[19], v[20]]),
+      scheda(4, "Gli esempi al confine, o la regola scritta", "Quattro casi facili dicono poco; uno al confine, che mette in disaccordo due interpretazioni, dice molto. Aggiungine uno e guarda quali regole restano in piedi.", inPiedi(), [v[16], v[17], v[19], v[20]]),
       scheda(5, "Quanto dura", "Tre cose diverse si chiamano tutte «imparare». Apri una conversazione nuova e guarda quali valgono ancora.", durata(), [v[18]])),
     blocco("s30-f11-sintesi", operativa()),
-    blocco("s30-f11-verifica", scheda(6, "Mettiti alla prova: il reclamo di tipo nuovo", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", casoAPassi(PASSI)), v[22][0], v[22][1][0])]; }];
+    blocco("s30-f11-verifica", scheda(6, "Mettiti alla prova: il reclamo di tipo nuovo", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", casoAPassi(PASSI, "A ogni reclamo il modello riparte dagli stessi esempi: per un tipo nuovo l'esempio va aggiunto, e la prova ripetuta più volte.")), v[22][0], v[22][1][0])]; }];
 }

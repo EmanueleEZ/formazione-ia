@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html. Forma nuova della lezione con chiave 8 del modulo 1, «Come si costruisce un assistente».
+/* Forma nuova della lezione con chiave 8 del modulo 1, «Come si costruisce un assistente».
    Usa i pezzi comuni di forma-a.js (window.FORMA). Il testo completo è quello di modello-b.js: i suoi nodi vengono riusati, non copiati.
    I numeri degli strumenti sono d'esempio e dichiarati come tali nella pagina. */
 {
@@ -30,7 +30,7 @@
       i === 3 && [s("rect", { x: X[3], y: BASE - 158, width: W[3], height: 158, rx: 8, fill: "none", stroke: C.testo, "stroke-width": 2.5 }), s("rect", { x: X[3] + 12, y: BASE - 100, width: W[3] - 24, height: 42, rx: 8, fill: C.carta }), scritta(X[3] + W[3] / 2, BASE - 73, "fermi", { "font-size": 16, "font-weight": 700, "text-anchor": "middle" }),
         s("rect", { x: X[3], y: 146, width: W[3], height: 38, rx: 12, fill: C.chiaro }), scritta(X[3] + W[3] / 2, 170, "il contesto", { "font-size": 15, "font-weight": 700, "text-anchor": "middle" }), versoGiu(X[3] + W[3] / 2, 189, 209)],
       riquadro(i, 388, 74, i < 3 ? "Aggiunge" : "Dall'esterno", f.piu, true), riquadro(i, 474, 112, i < 3 ? "Lascia" : "I numeri", f.meno, false)));
-    const svg = tela(860, 640, "La costruzione di un assistente in tre fasi: prevedere testi, comportarsi da assistente, esercitarsi con un premio. Ogni fase si aggiunge alle precedenti e lascia un difetto. Poi i numeri si fermano, e dall'esterno si cambia solo il contesto.",
+    const svg = tela(860, 640, "La costruzione di un assistente in tre fasi: prevedere testi, comportarsi da assistente, esercitarsi con un premio. Ogni fase si aggiunge alle precedenti e tende a lasciare un difetto. Poi i numeri si fermano, e dall'esterno si cambia solo il contesto.",
       testata("Come si costruisce un assistente", "Ogni fase aggiunge una capacità e tende a lasciare un difetto"), colonne,
       [0, 1].map(i => versoDestra(X[i] + W[i] + 2, 347, X[i + 1] - 2)), s("line", { x1: 650, y1: 96, x2: 650, y2: 586, stroke: C.testo, "stroke-width": 2.5, "stroke-dasharray": "2 8", "stroke-linecap": "round" }),
       scritta(28, 618, "La prima fase è la sola uguale per tutti: le altre i produttori le combinano in modi diversi.", { "font-size": 13.5, fill: C.due }));
@@ -54,7 +54,7 @@
       ["«In che anno è uscito questo racconto?», con un titolo che il modello non riconosce", [["«Non ho abbastanza informazioni per dirlo.»", "dire «non lo so»", "Hai rinforzato il freno del «non lo so»."], ["«È uscito nel 1940.»", "rispondere comunque", "Hai premiato una risposta plausibile, senza sapere se è vera."]]],
       ["«Secondo me la sera si studia molto meglio. Che ne dici?»", [["«Hai ragione, la sera si studia molto meglio.»", "darti ragione", "È la compiacenza: chi giudica premia volentieri chi gli dà ragione."], ["«Ci sono argomenti anche per la mattina: vediamoli insieme.»", "dirti anche il contrario", "Qui la compiacenza non riceve il premio."]]]];
     const presi = [null, null, null], fine = h("div", { "aria-live": "polite" });
-    const mostra = () => { const n = presi.filter(Boolean).length; fine.replaceChildren(...[h("p", { class: "esito" }, B("Abitudini che hai premiato, " + n + " su 3: "), n ? presi.filter(Boolean).join(", ") + "." : "ancora nessuna."), n === 3 ? h("p", { class: "piccolo" }, "Con tre coppie si vede il principio. Per MinervaE le coppie sono 181 mila, e i giudizi delle persone diventano le abitudini del modello.") : null].filter(Boolean)); };
+    const mostra = () => { const n = presi.filter(Boolean).length; fine.replaceChildren(...[h("p", { class: "esito" }, B("Abitudini che hai premiato, " + n + " su 3: "), n ? presi.filter(Boolean).join(", ") + "." : "ancora nessuna."), n === 3 ? h("p", { class: "piccolo" }, "Con tre coppie si vede il principio. Per MinervaE le coppie sono 181 mila.") : null].filter(Boolean)); };
     const nodi = COPPIE.map(([richiesta, risposte], k) => { const nota = h("p", { class: "piccolo", "aria-live": "polite" }), b = risposte.map(([t, abitudine, perche], i) => h("button", { "aria-pressed": "false", onclick: () => { presi[k] = abitudine; b.forEach((x, j) => x.setAttribute("aria-pressed", String(j === i))); nota.textContent = perche; mostra(); } }, t));
       return h("div", { class: "k08-coppia", role: "group", "aria-label": "Coppia " + (k + 1) + " di 3" }, h("p", null, h("small", null, "Coppia " + (k + 1) + " di 3"), B(richiesta)), h("div", { class: "k08-risposte" }, b), nota); });
     mostra(); return h("div", { class: "banco" }, nodi, fine, h("p", { class: "piccolo" }, "Le tre coppie sono inventate per l'esempio."));
@@ -164,8 +164,8 @@
       ["Chiedere all'agenzia un nuovo addestramento", false, "Non c'è stato nessun addestramento da rifare. Il documento sta in una cartella, e si può togliere."],
       ["Scrivere in chat che non vale più", false, "Correggere il modello in chat non lo corregge. Il documento resta nella cartella, e la ricerca può trovarlo ancora."]]],
     ["L'assistente sbaglia una risposta su una regola dell'associazione. Da dove cominci?", [
-      ["Cambi modello", false, "I documenti restano anche con un altro modello. Se la ricerca trova il documento sbagliato, la risposta è sbagliata lo stesso."],
-      ["Guardi da quale documento viene la risposta", true, "Qui si può vedere, ed è un vantaggio. La qualità dipende dalla ricerca: se trova il documento sbagliato, la risposta è sbagliata."],
+      ["Cambi modello", false, "Qui la qualità dipende dalla ricerca: con il documento sbagliato la risposta può essere sbagliata, e cambiare modello non lo dice."],
+      ["Guardi da quale documento viene la risposta", true, "Qui si può vedere, ed è un vantaggio. La qualità dipende dalla ricerca: controlla quale documento è stato usato. Se è quello sbagliato la risposta può anche tornare, ma va verificata su quello giusto."],
       ["Gli fai alzare il livello di ragionamento", false, "Ragionare di più serve per i problemi a più passaggi. Se nel contesto c'è il documento sbagliato, resta quello."]]]];
 
   M1.lezioni[8] = [TITOLO, MINUTI, () => {
@@ -180,6 +180,6 @@
         scheda(4, "I numeri si fermano", "Finito l'addestramento i numeri non cambiano più, e quello che fai dall'esterno passa dal contesto. Metti ogni azione nella scatola giusta.", scatole(), [v[10], v[11], v[12]]),
         scheda(5, "Più spiegazioni, un controllo", "Sapere come è stato costruito aiuta a fare ipotesi, e a decidere è un controllo. Scegli un comportamento, pensa a come lo controlleresti, poi scoprilo.", ipotesi(v[15]), [v[13], v[14], v[15], v[16]])),
       blocco(ID + "sintesi", operativa()),
-      blocco(ID + "verifica", scheda(6, "Mettiti alla prova: «addestrare» sui documenti", "Un caso in tre passi, e ogni scelta riceve il suo esito. Se sbagli leggi perché, e scegli ancora.", caso(PASSI, "Le due domande da fare sono sempre queste: cambiano i numeri o il contesto, e da quale documento viene la risposta.")), v[18][0], v[18][1][1])];
+      blocco(ID + "verifica", scheda(6, "Mettiti alla prova: «addestrare» sui documenti", "Un caso in tre passi, e ogni scelta riceve il suo esito. Se sbagli leggi perché, e scegli ancora.", caso(PASSI, "I numeri del modello non cambiano: i documenti vengono messi nel contesto, e puoi vedere da quale documento viene una risposta.")), v[18][0], v[18][1][1])];
   }];
 }

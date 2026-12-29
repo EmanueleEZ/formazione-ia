@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html: forma nuova della lezione «Quanto sappiamo di quello che succede dentro» (chiave 9).
+/* Forma nuova della lezione «Quanto sappiamo di quello che succede dentro» (chiave 9).
    Il testo completo è quello di modello-c.js: i suoi nodi vengono riusati, non copiati, e i giudizi della tabella si leggono dalla tabella. I pezzi comuni vengono da forma-a.js (window.FORMA).
    Le parole, le caselle e la fascia di dieci numeri sono esempi, e la pagina lo dice. */
 {
@@ -85,7 +85,7 @@
     const righe = [...tabella.querySelectorAll("tbody tr")].map(r => [r.children[0].textContent, r.children[1].textContent]), corpo = h("div", { "aria-live": "polite" }), ripiani = h("div", { class: "k09-ripiani" }); let k = 0, uguali = 0;
     const riempi = () => ripiani.replaceChildren(...RIPIANI.map((t, r) => { const qui = ORDINE.slice(0, k).filter(i => POSTO[i] === r); return h("div", null, h("b", null, t), qui.length ? h("ul", null, qui.map(i => h("li", null, righe[i][0], h("small", null, righe[i][1])))) : h("p", { class: "piccolo" }, "Ancora vuoto.")); }));
     const mostra = () => { riempi();
-      if (k === ORDINE.length) { corpo.replaceChildren(h("p", { class: "bene" }, B("Lo scaffale è pieno. "), saltato ? "Sotto ogni affermazione trovi fin dove arriva la prova." : "Hai scelto lo stesso ripiano della lezione " + uguali + (uguali === 1 ? " volta" : " volte") + " su " + ORDINE.length + ". Sotto ogni affermazione trovi fin dove arriva la prova."), h("div", { class: "riga" }, h("button", { onclick: () => { k = 0; uguali = 0; saltato = false; mostra(); } }, "Ricomincia"))); return; }
+      if (k === ORDINE.length) { corpo.replaceChildren(h("p", { class: "bene" }, B("Lo scaffale è pieno. "), saltato ? "Sotto ogni affermazione trovi fin dove arriva la prova." : "Hai scelto lo stesso ripiano di questa pagina " + uguali + (uguali === 1 ? " volta" : " volte") + " su " + ORDINE.length + ". Sotto ogni affermazione trovi fin dove arriva la prova."), h("div", { class: "riga" }, h("button", { onclick: () => { k = 0; uguali = 0; saltato = false; mostra(); } }, "Ricomincia"))); return; }
       const i = ORDINE[k], esito = h("div"), bott = RIPIANI.map((t, r) => h("button", { "aria-pressed": "false", onclick: () => { const si = r === POSTO[i]; if (si) uguali++; bott.forEach((b, j) => { b.disabled = true; if (j === r) { b.setAttribute("aria-pressed", "true"); b.classList.add(si ? "si" : "no"); } });
         esito.append(h("p", { class: si ? "bene" : "avviso" }, B(si ? "Stesso ripiano. " : "Un altro ripiano: «" + RIPIANI[POSTO[i]] + "». "), "La lezione dice: «" + righe[i][1] + "»."), h("div", { class: "riga" }, h("button", { class: "primo", onclick: () => { k++; mostra(); } }, k === ORDINE.length - 1 ? "Guarda lo scaffale" : "La prossima"))); } }, t));
       corpo.replaceChildren(h("p", { class: "passo-capo" }, "Affermazione " + (k + 1) + " di " + ORDINE.length), h("p", { class: "quesito" }, righe[i][0]), h("div", { class: "opzioni" }, bott), esito, h("div", { class: "riga" }, h("button", { onclick: () => { saltato = true; k = ORDINE.length; mostra(); } }, "Mostra tutto lo scaffale"))); };
@@ -99,7 +99,7 @@
       { chi: "Chi vende ti dice", frase: ["«Il nostro sistema", "è spiegabile»"], domanda: ["La spiegazione", "è stata verificata", "intervenendo?"], si: "Sì, intervenendo", no: ["No, l'ha generata", "il modello stesso"],
         prova: ["Chiedi a chi vende se la spiegazione è stata verificata intervenendo, o se la genera il modello stesso. Poi prendi un caso: cambia i dati uno alla volta e guarda se cambia l'esito.",
           "Se cambiando il dato indicato dalla spiegazione cambia anche l'esito, e succede ogni volta che ripeti, quel dato ha pesato.",
-          "Se l'esito resta uguale, quel dato da solo non spiega la decisione. E un caso solo non dice niente sugli altri: chiedi su quali casi è stata fatta la prova, e che cosa non è stato misurato."],
+          "Se l'esito resta uguale, quel dato da solo non spiega la decisione. Chiedi su quali casi è stata fatta la prova, e che cosa non è stato misurato."],
         cosa: "«Spiegabile» può voler dire due cose. Qualcuno ha cambiato un pezzo e ha visto cambiare il comportamento, oppure il modello ha scritto una motivazione plausibile.",
         lezioni: [["s31", 10], ["s30", 9], ["s32", 10]],
         oltre: "Lo studio più citato del 2025 ha dato, secondo i suoi autori, una spiegazione soddisfacente in circa un quarto delle frasi provate. È una stima a occhio, su frasi scelte da loro, e anche nei casi riusciti hanno ricostruito solo una piccola parte di ciò che succede. Vale per quel metodo su quel modello." },
@@ -133,11 +133,11 @@
     ["Una banca usa un modello per valutare le richieste di prestito e, a chi viene respinto, manda la motivazione scritta dal modello stesso. Che cos'è quella motivazione?", [
       ["Il verbale di come è stata presa la decisione", false, "Il racconto di un modello dà affermazioni da controllare, e non è un verbale. Qui non è dimostrato che corrisponda a ciò che ha determinato la decisione."],
       ["Un testo plausibile, scritto dopo la decisione", true, "Non è dimostrato che corrisponda a ciò che ha determinato la decisione. Può essere coerente e falsa, e chi la riceve la contesterebbe su basi sbagliate."],
-      ["Una prova, se è coerente con i dati del cliente", false, "Una motivazione può essere coerente e falsa. La coerenza la rende convincente, e non dice che cosa ha pesato."]]],
+      ["Una prova, se è coerente con i dati del cliente", false, "Una motivazione può essere coerente e falsa. Non è dimostrato che corrisponda a ciò che ha determinato la decisione."]]],
     ["La banca vuole sapere che cosa ha pesato nella decisione. Che cosa fa?", [
       ["Chiede al modello una spiegazione più dettagliata", false, "Ottiene un altro racconto. Su 36 più 59 il modello descriveva il riporto, e dentro i ricercatori hanno visto altro."],
-      ["Fa leggere la motivazione a una persona esperta di prestiti", false, "Può dire se è convincente. Per sapere se corrisponde a ciò che ha determinato la decisione serve un intervento."],
-      ["Cambia i dati uno alla volta e guarda se cambia l'esito", true, "È un intervento: se un dato cambia e l'esito cambia, quel dato ha pesato. È il modo per passare da un'ipotesi a una prova."]]],
+      ["Fa leggere la motivazione a una persona esperta di prestiti", false, "Può dire se è convincente. Per sapere che cosa ha pesato bisogna cambiare i dati uno alla volta."],
+      ["Cambia i dati uno alla volta e guarda se cambia l'esito", true, "Se si vuole sapere che cosa ha pesato, si cambiano i dati uno alla volta e si guarda se cambia l'esito."]]],
     ["Come si imposta la valutazione, perché chi viene respinto riceva una motivazione che regge?", [
       ["Criteri dichiarati prima, che una persona può applicare e controllare; il modello al massimo prepara il materiale", true, "Così la strada si può rifare senza il modello. Resta la domanda se le norme permettano una decisione automatica di quel tipo, e quella va posta a chi se ne occupa."],
       ["Il modello decide, e una persona firma la motivazione", false, "La firma non cambia il testo: resta scritto dopo, e nessuno ha rifatto la strada senza il modello."],

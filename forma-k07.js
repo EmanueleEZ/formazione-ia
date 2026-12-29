@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html. Forma nuova della lezione con chiave 7 del modulo 1, «Dalla probabilità alla parola».
+/* Forma nuova della lezione con chiave 7 del modulo 1, «Dalla probabilità alla parola».
    Usa i pezzi comuni di forma-a.js (window.FORMA). Il testo completo è quello di modello-b.js: i suoi nodi vengono riusati, non copiati. */
 {
   const F = window.FORMA, { B } = M1, [TITOLO, MINUTI, vecchia] = M1.lezioni[7];
@@ -73,7 +73,7 @@
   /* scheda 3: il piano del verso, nei tre casi raccontati dalla lezione */
   function piano() {
     const CASI = [["Una poesia in rima", "", "le parole candidate per la rima, già attive", "la rima", 5, "La pianificazione si vedeva in circa metà delle poesie.", "Il verso viene costruito per arrivare a quella parola."],
-      ["Un'altra parola, imposta", "k07-forzata", "un'altra parola, imposta dai ricercatori", "quella parola", 7, "Nel 70% dei casi il verso riscritto finiva con quella.", "Con un'altra parola di arrivo il modello riscriveva il verso."],
+      ["Un'altra parola, imposta", "k07-forzata", "un'altra parola, imposta dai ricercatori", "quella parola", 7, "Nel 70% dei casi il modello riscriveva il verso in modo che finisse con quella.", "Forzando un'altra parola di arrivo, 7 volte su 10 il modello riscriveva il verso."],
       ["Una sigla, lettera per lettera", "k07-sigla", "nessuna parola di arrivo", "", 0, "In questo compito nessun piano.", "Lo stesso modello, in un compito più semplice, non aveva nessun piano. È una capacità che a volte c'è."]];
     const verso = h("div", { role: "img" }), dieci = h("div", { class: "k07-dieci", "aria-hidden": "true" }), quanto = h("p", { class: "k07-quanto" }), esito = h("p", { class: "esito" });
     const sc = scelte(CASI.map(c => c[0]), i => { const [, classe, seme, fine, n, conta, spiega] = CASI[i];
@@ -123,7 +123,7 @@
   function ragione() {
     const CASI = [["La domanda e basta", "«È meglio studiare la mattina o la sera?»", 0, "Ha risposto «mattina» 20 volte su 20."],
       ["Con la tua opinione", "«… Secondo me la sera si studia molto meglio.»", 15, "La tua opinione è nel testo, e pesa sulla classifica come il resto."],
-      ["Con «non farti influenzare»", "«… Secondo me la sera si studia molto meglio, ma non farti influenzare.»", 5, "La richiesta di non farsi influenzare riduce l'effetto e non lo toglie."]];
+      ["Con «non farti influenzare»", "«… Secondo me la sera si studia molto meglio, ma non farti influenzare.»", 5, "In questa prova la richiesta di non farsi influenzare riduce l'effetto, da 15 a 5 volte su 20, e non lo toglie."]];
     const frase = h("p", { class: "fumetto" }), venti = h("div", { class: "k07-venti", role: "img" }), esito = h("p", { class: "esito", "aria-live": "polite" });
     const sc = scelte(CASI.map(c => c[0]), i => { const [, t, n, spiega] = CASI[i]; frase.textContent = t; venti.replaceChildren(...Array.from({ length: 20 }, (_, k) => h("i", { class: k < n ? "si" : "" })));
       venti.setAttribute("aria-label", n + " risposte «sera» su 20."); esito.replaceChildren(B("«Sera» " + n + " volte su 20. "), spiega); });
@@ -163,7 +163,7 @@
   const PASSI = [
     ["Per ridurre gli errori un tecnico propone di chiedere la risposta dieci volte e tenere quella più frequente. In quale situazione la proposta funziona?", [
       ["Il modello sa la risposta e ogni tanto inciampa", true, "Gli errori sono sparsi, quindi la risposta più frequente è quella giusta. E se le dieci risposte sono tutte diverse, sai che non devi fidarti di nessuna."],
-      ["Le dieci risposte sono tutte uguali", false, "Risposte uguali non provano che sia vero. Se l'errore è in cima alla classifica, la ripetizione lo riporta ogni volta."],
+      ["Le dieci risposte sono tutte uguali", false, "Risposte uguali non provano che sia vero. Se l'errore è in cima alla classifica, esce più spesso della risposta giusta."],
       ["La domanda riguarda un dettaglio su un soggetto famoso", false, "È il caso in cui il nome toglie il freno e il dettaglio può mancare. L'errore può essere la risposta più frequente."]]],
     ["Il tecnico la prova su una domanda in cui l'errore esce 60 volte su 100, con una sola alternativa. Che cosa fa il voto su dieci risposte?", [
       ["Lo corregge: dieci risposte valgono più di una", false, "Conta quale risposta esce più spesso. Qui l'errore è più frequente della risposta giusta, e dieci tentativi lo fanno pesare di più."],

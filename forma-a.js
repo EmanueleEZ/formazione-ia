@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html. Forma nuova della lezione 1 del modulo 1: un'infografica in apertura, una scheda per concetto
+/* Forma nuova della lezione 1 del modulo 1: un'infografica in apertura, una scheda per concetto
    con qualcosa da muovere, il testo completo dietro un clic, uno specchietto in chiusura.
    Il testo completo è quello di modello-a.js: i suoi nodi vengono riusati, non copiati, così le correzioni restano in un posto solo.
    window.FORMA_LEZIONE sceglie la variante: "schede" (predefinita) oppure "arricchita" (la lezione di oggi, più infografica e specchietto).
@@ -43,7 +43,7 @@
       esito.replaceChildren("La tua frase: ", B(FRASE + " token su " + mila(tot)), " (" + quota(FRASE / tot) + " di ciò che il modello legge).");
       finestra.classList.toggle("piena", tot > FINESTRA); finestra.firstChild.style.width = Math.min(100, 100 * tot / FINESTRA) + "%";
       sotto.replaceChildren(tot > FINESTRA
-        ? h("p", { class: "avviso" }, "Non ci sta: il pacco chiede " + mila(tot) + " token e la finestra d'esempio ne tiene " + mila(FINESTRA) + ". L'applicazione deve togliere qualcosa: scarta gli scambi più vecchi o li sostituisce con un riassunto, oppure legge il documento a pezzi. Il modello lavora senza sapere che manca una parte.")
+        ? h("p", { class: "avviso" }, "Non ci sta: il pacco chiede " + mila(tot) + " token e la finestra d'esempio ne tiene " + mila(FINESTRA) + ". L'applicazione deve togliere qualcosa: scarta gli scambi più vecchi o li sostituisce con un riassunto. Il modello lavora senza sapere che manca una parte.")
         : h("p", { class: "piccolo" }, "Il pacco occupa " + mila(tot) + " token dei " + mila(FINESTRA) + " di una finestra d'esempio. Aggiungi pagine e scambi finché non ci sta più."));
     };
     [st.i, ms.i, pg.i, mem].forEach(x => x.addEventListener("input", m)); m();
@@ -65,7 +65,7 @@
       numeri.replaceChildren(h("div", null, h("b", null, mila(letti(n))), h("span", null, "token che il modello ha davanti a questo scambio")), h("div", null, h("b", null, tutti >= 1e6 ? dec(tutti / 1e6, 1) + " milioni" : mila(tutti)), h("span", null, "token passati davanti al modello dall'inizio")));
       const pieno = via ? "La finestra è piena: " + (via === 1 ? "il primo scambio è stato tolto o riassunto" : "i primi " + via + " scambi sono stati tolti o riassunti") : "";
       esito.textContent = n < 3 ? "Al terzo scambio scriverai un dato sbagliato. Vai avanti."
-        : via >= 3 ? pieno + ", e con loro il dato sbagliato e tutto ciò che avevi detto all'inizio. Il modello non sa che manca un pezzo."
+        : via >= 3 ? pieno + ", compreso quello con il dato sbagliato. Il modello lavora senza sapere che manca un pezzo."
         : (pieno ? pieno + ". " : "") + "Il dato sbagliato del terzo scambio è nel testo: il modello lo ha avuto davanti " + (n - 2) + (n === 3 ? " volta" : " volte") + ". Correggerlo più avanti aggiunge testo sopra l'errore, non lo toglie.";
     };
     c.i.addEventListener("input", m); m();
@@ -77,7 +77,7 @@
 
   /* scheda 3: il caso della primavera 2026, una data alla volta */
   function linea() {
-    const TAPPE = [["4 marzo", "Il livello di ragionamento predefinito viene abbassato, per ridurre le attese.", "Un'impostazione dell'applicazione.", "Meno ragionamento prima di ogni risposta."],
+    const TAPPE = [["4 marzo", "Il livello di ragionamento predefinito viene abbassato, per ridurre le attese.", "Un'impostazione dell'applicazione.", "Livello di ragionamento predefinito più basso."],
       ["26 marzo", "Un difetto comincia a cancellare a ogni turno il ragionamento precedente, nelle conversazioni riprese dopo un'ora.", "La conversazione fino a qui.", "Ecco lo «smemorato»."],
       ["16 aprile", "Alle istruzioni nascoste vengono aggiunte due frasi che chiedono risposte brevi.", "Le istruzioni dell'applicazione.", "Ecco lo «sbrigativo»."]];
     const pannello = h("dl", { class: "pannello", "aria-live": "polite" });
@@ -109,10 +109,10 @@
       ["Un assistente che per mesi ha scritto bene i verbali, da lunedì li scrive troppo corti. Il fornitore assicura che il modello è lo stesso. Qual è la prima cosa che ti procuri?", [
         ["Una conferma scritta che il modello non è cambiato", false, "Il fornitore l'ha già detto, e può essere vero: nel caso della primavera 2026 il modello era lo stesso e il risultato no. La domanda da fare è che cosa è cambiato intorno."],
         ["Un verbale di riferimento già fatto bene, da rifare più volte", true, "Senza un riferimento confronti impressioni. Con un verbale già fatto bene, ripetuto più volte, ogni prova che segue dà un risultato che si può leggere."],
-        ["Una richiesta nuova, che chiede verbali più lunghi", false, "Può allungare i verbali e lascia la causa dov'è: non sai che cosa è cambiato, e la prossima modifica ti sorprende allo stesso modo."]]],
+        ["Una richiesta nuova, che chiede verbali più lunghi", false, "Può allungare i verbali, ma non dice che cosa è cambiato da lunedì: senza un verbale di riferimento si confrontano impressioni."]]],
       ["Prima ipotesi: sono cambiate le istruzioni dell'applicazione. Quale prova la smentirebbe?", [
         ["Una conversazione nuova, con la memoria spenta e lo stesso materiale", false, "Questa prova toglie ciò che è tuo, memoria e conversazione, e lascia le istruzioni dell'applicazione dove sono. Serve per l'ipotesi successiva."],
-        ["La stessa richiesta ripetuta tre volte nella conversazione di lunedì", false, "Il pacco resta lo stesso, con le stesse istruzioni: vedi quanto cambia da una volta all'altra, e nessuna ipotesi viene messa alla prova."],
+        ["La stessa richiesta ripetuta tre volte nella conversazione di lunedì", false, "Le istruzioni e la memoria sono quelle di lunedì: vedi quanto cambia da una volta all'altra, e nessuna ipotesi viene messa alla prova."],
         ["La stessa richiesta e lo stesso verbale in un'altra applicazione, o per via diretta, con lo stesso modello", true, "Se anche lì i verbali escono corti, le istruzioni di quell'applicazione non c'entrano e l'ipotesi cade. Se lì escono giusti, resta in piedi."]]],
       ["Seconda ipotesi: è cambiato qualcosa di tuo, un appunto in memoria come «preferisce testi brevi» o un documento di esempio sostituito. Quale prova la smentirebbe?", [
         ["Una conversazione nuova, con la memoria spenta e lo stesso materiale", true, "Se il verbale resta corto anche così, memoria ed esempi non c'entrano e l'ipotesi cade. Restano altre strade: il livello di ragionamento, i verbali di partenza più scarni."],
@@ -216,7 +216,7 @@
     const svg = s("svg", { viewBox: "0 0 400 236", width: 400, height: 236, role: "img", "aria-label": "Alla prima domanda il pacco contiene la parte fissa e la domanda. Alla seconda anche il primo scambio. Alla terza i primi due.", "font-family": "'Google Sans Flex', 'Segoe UI', system-ui, sans-serif", class: "tavola piccola" },
       s("rect", { x: 0, y: 0, width: 400, height: 236, rx: 12, fill: C.tenue }), colonna(24, 1), versoDestra(128, 60, 148), colonna(152, 2), versoDestra(256, 60, 276), colonna(280, 3));
     return h("figure", { class: "tavola-f" }, svg, h("p", { class: "chiave" }, h("span", null, h("i", { class: "q" }), "istruzioni, strumenti, memoria"), h("span", null, h("i", { class: "q passato" }), "gli scambi già fatti"), h("span", null, h("i", { class: "q nuova" }), "la domanda nuova")),
-      h("figcaption", null, "A ogni domanda l'applicazione rimanda tutto dall'inizio. Il modello non ha ricordato: ha riletto."));
+      h("figcaption", null, "A ogni domanda l'applicazione rimanda la conversazione, di solito tutta dall'inizio. Il modello non ha ricordato: ha riletto."));
   }
 
   /* il percorso della lezione, in cima: cinque tappe che portano al punto */

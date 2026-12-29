@@ -1,5 +1,5 @@
 "use strict";
-/* Bozza, non caricata da index.html. La mappa che si tocca: un'infografica in cui ogni voce apre un pannello con la prova da fare,
+/* La mappa che si tocca: un'infografica in cui ogni voce apre un pannello con la prova da fare,
    che cos'è, la lezione che ne parla di più, le altre, un approfondimento.
    window.FORMA.creaMappa costruisce una mappa dai suoi dati: la usano questo file (lezione 1 e pagina iniziale), forma-k04.js e forma-k09.js.
    I testi riassumono passaggi delle lezioni dei tre moduli: se una lezione cambia, si ricontrolla la voce che la cita.

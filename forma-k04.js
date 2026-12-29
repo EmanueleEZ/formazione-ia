@@ -1,4 +1,4 @@
-"use strict"; /* Bozza, non caricata da index.html: forma nuova della lezione «Leggere un milione di token» (modulo 1, chiave 4).
+"use strict"; /* Forma nuova della lezione «Leggere un milione di token» (modulo 1, chiave 4).
    Il testo completo è quello di modello-a.js: i suoi nodi vengono riusati, non copiati. I pezzi comuni vengono da forma-a.js (window.FORMA).
    Le 24 fette dell'infografica sono un disegno d'esempio, dichiarato nella pagina; gli altri numeri sono della lezione o si calcolano dai suoi. */
 {
@@ -12,7 +12,7 @@
     ["Riassume il passato", ["Una tabella che occupa", "sempre lo stesso spazio:", "tiene il recente."], i => i >= FETTE - RECENTI, "È nella tabella", "L'ha perso"],
     ["Sceglie che cosa leggere", ["Un voto rapido a tutto il", "testo, poi legge i promossi:", "di solito 2.048 token."], i => SCELTE.includes(i), "L'ha scelto", "Non l'ha guardato"]];
   const racconto = i => { const r = MODI[2][2](i), c = MODI[3][2](i);
-    return r && c ? "Qui il dettaglio lo trovano tutti e quattro." : r ? "È recente, e la tabella lo conserva. La lettura scelta non l'ha guardato, e il modello non ha modo di accorgersene."
+    return r && c ? "Qui il dettaglio ce l'hanno davanti tutti e quattro." : r ? "È recente, e la tabella lo conserva. La lettura scelta non l'ha guardato, e il modello non ha modo di accorgersene."
       : c ? "È lontano, e la tabella l'ha perso. La lettura scelta lo ritrova, perché il voto rapido lo ha giudicato interessante." : "La tabella l'ha perso, perché è lontano. La lettura scelta non l'ha guardato, e il modello non ha modo di accorgersene."; };
   function concettuale() {
     const voce = h("p", { class: "voce-strato", "aria-live": "polite" }), X = i => 252 + i * 16.8, L = 14.3, celle = [], esiti = [], mini = []; let qui = 5;
@@ -147,15 +147,15 @@
         cosa: "Il documento è completo e leggibile, e un'edizione più recente lo ha sostituito. Un documento senza data va trattato come sospetto.",
         lezioni: [["s32", 8], ["s30", 4], ["s32", 3]],
         oltre: "Nella prova del centro corsi, con il regolamento precedente, le risposte giuste sono state 12 su 24: quelle in cui le due edizioni davano lo stesso risultato. Un modello più capace ha fatto lo stesso, 12 su 24. Se due edizioni restano nello stesso archivio, prima o poi arriverà quella sbagliata." },
-      { titolo: "La fonte non è stata guardata", sotto: "Il passaggio c'è, e il modello non l'ha usato.", figura: () => F.mappaPillola(706, 551, 252, "Non è stata guardata"),
+      { titolo: "La fonte non è stata usata", sotto: "Il passaggio c'è, e il modello non l'ha usato.", figura: () => F.mappaPillola(706, 551, 252, "Non è stata usata"),
         prova: ["Cerca le parole nel documento con la ricerca del lettore, provando anche le varianti. Se il passaggio c'è, incollalo da solo nella richiesta e rifai la domanda.",
-          "Se con il passaggio da solo risponde bene, e nel testo ricevuto quel passaggio c'era già, è probabile che non lo avesse scelto, o che il resto lo coprisse.",
+          "Se con il passaggio da solo risponde bene, e nel testo ricevuto quel passaggio c'era già, era lì e il resto lo copriva: rimetti il testo intorno un pezzo per volta.",
           "Isolare un passaggio cambia due cose insieme: lo fai arrivare, e togli tutto il resto. Per separarle rimetti il testo intorno un pezzo per volta."],
         cosa: "Il passaggio è nel documento e il modello non lo ha usato. Quando legge solo una scelta del testo, un passaggio non scelto riceve zero, e il modello non ha modo di accorgersi di non averlo guardato.",
         lezioni: [["s32", 8], ["s30", 4]],
         oltre: "Un'assenza è la risposta più fragile: il modello non distingue ciò che non c'è da ciò che non ha guardato. Dividi il testo in parti e chiedi un elenco, per esempio di tutti i fornitori citati. Un elenco si può confrontare con il testo, un'assenza no." }];
     return F.creaMappa({ uso: "k04", qui: "s30-l4", etichetta: "Da portare via", titolo: "Fare una domanda a un documento lungo", alto: 666, voci, coda: FASCIA, invito: [832, 44, "Ogni riquadro e ogni caso si apre: tocca.", "end"],
-      alt: "Come fare una domanda a un documento lungo: dichiarare la versione che vale, dividere il lavoro, aprire il punto da cui viene la risposta. Se la risposta non torna, tre casi: la fonte manca, è superata, non è stata guardata.",
+      alt: "Come fare una domanda a un documento lungo: dichiarare la versione che vale, dividere il lavoro, aprire il punto da cui viene la risposta. Se la risposta non torna, tre casi: la fonte manca, è superata, non è stata usata.",
       fondo: [scritta(28, 516, "La risposta non torna? Tre casi da distinguere", { "font-size": 16, "font-weight": 700 }), s("rect", { x: 28, y: 590, width: 804, height: 52, rx: 14, fill: C.verde }), scritta(430, 621, FASCIA, { "font-size": 15.5, "font-weight": 700, fill: "#fff", "text-anchor": "middle" })] });
   }
 
@@ -167,7 +167,7 @@
       ["Molto, se lo dice senza esitare", false, "La sicurezza è la stessa anche quando gli manca un pezzo: non può segnalare ciò che non ha davanti."]]],
     ["Vuoi controllare. Da dove cominci?", [
       ["Dalla ricerca per parole del lettore di documenti, provando anche varianti del nome", true, "Passa su tutto il testo, qualunque cosa il modello abbia scelto di leggere. Le varianti trovano il nome anche dove è scritto in un altro modo."],
-      ["Da una domanda al modello: «sei sicuro?»", false, "Se non ha guardato un passaggio non ha modo di accorgersene, e una conferma non aggiunge niente."],
+      ["Da una domanda al modello: «sei sicuro?»", false, "Se non ha guardato un passaggio, non ha modo di accorgersi di non averlo guardato."],
       ["Da un altro modello, che dichiara un contesto più lungo", false, "Il contesto dichiarato dice quanto testo accetta. Anche quello può saltare un passaggio o perdere i dettagli lontani."]]],
     ["La ricerca per parole non trova niente. Vuoi rifare la domanda al modello: come?", [
       ["La stessa domanda, sul verbale intero", false, "Se risponde di no hai un'altra assenza, fragile come la prima."],
