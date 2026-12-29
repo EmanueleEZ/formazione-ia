@@ -1,0 +1,50 @@
+/* Stili propri della forma nuova della lezione 4 del modulo 4, «Come è fatta una skill». Usa i colori di stile.css. */
+[id^="s33-f04-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s33-f04-"] .completa > .scorre { margin-top: 14px; } [id^="s33-f04-"] .completa > .caso { margin-top: 18px; } [id^="s33-f04-"] .banco > .piccolo { margin-top: 12px; } [id^="s33-f04-"] .banco .esito { font-weight: 400; }
+.m4k04-sopra { margin-top: 22px; font-weight: 700; } .m4k04-sopra + p { margin-top: 6px; }
+.m4k04-scelte { margin-top: 10px; gap: 8px; } .m4k04-scelte button { text-align: left; line-height: 1.3; min-height: 40px; padding: 6px 14px; font-size: .9375rem; } .m4k04-scelte button[aria-pressed=true] { background: var(--petrolio); border-color: var(--petrolio); color: var(--carta); } .banco > .m4k04-scelte:first-child { margin-top: 0; }
+.m4k04-cita { margin-top: 8px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px 12px 12px 3px; padding: 10px 14px; line-height: 1.5; font-size: .9375rem; overflow-wrap: anywhere; } .m4k04-che { margin-top: 10px; line-height: 1.55; }
+.m4k04-nota { margin-top: 12px; background: var(--carta); border-left: 5px solid var(--verde); border-radius: 0 10px 10px 0; padding: 11px 14px; line-height: 1.5; }
+.m4k04-etichetta { margin-top: 10px; font-size: .875rem; color: var(--testo-2); }
+
+/* i quadretti, uno per settimana o per gruppo */
+.m4k04-fila { display: flex; gap: 4px; } .m4k04-fila i { width: 18px; height: 18px; flex: none; border-radius: 4px; border: 1.5px solid var(--avviso); background: var(--avviso-tinta); } .m4k04-fila .si { background: var(--verde); border-color: var(--verde); }
+.m4k04-riga12 { display: grid; grid-template-columns: 9.5rem auto 1fr; gap: 4px 14px; align-items: center; margin-top: 8px; font-size: .9375rem; line-height: 1.35; } .m4k04-riga12 b { white-space: nowrap; }
+
+/* infografica */
+.strato.m4k04-parte.acceso rect:first-child, .strato.m4k04-parte:focus-visible rect:first-child { stroke: #161a15; stroke-width: 3; }
+.m4k04-passi { display: grid; gap: 8px; } .m4k04-passo { cursor: pointer; } .m4k04-passo.m4k04-scelto { box-shadow: 0 0 0 2px var(--verde); } .m4k04-passo small { font-size: .9375rem; color: var(--testo-2); line-height: 1.4; } .m4k04-capo { display: flex; gap: 10px; align-items: center; } .m4k04-dice { border-top: 1px solid var(--bordo); padding-top: 8px; }
+.m4k04-pila { display: grid; gap: 4px; } .m4k04-pila i { height: 14px; border-radius: 4px; border: 1.5px solid var(--verde); } .m4k04-pila .p0 { background: var(--verde); } .m4k04-pila .p1 { background: var(--verde-chiaro); } .m4k04-pila .p2 { background: var(--petrolio-tinta); border-color: var(--petrolio); } .m4k04-pila .via { background: none; border: 1.5px dashed var(--spenta); }
+.m4k04-bivio { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .m4k04-bivio span { border-radius: 8px; padding: 6px 10px; text-align: center; font-weight: 650; font-size: .9375rem; background: var(--verde); color: var(--su-verde); } .m4k04-bivio span + span { background: none; color: var(--testo-2); border: 1.5px dashed var(--campo); }
+
+/* scheda 1: la pagina della skill */
+.m4k04-foglio { background: var(--carta); border: 2px solid var(--verde); border-radius: 12px; padding: 12px; display: grid; gap: 5px; } .m4k04-foglio .testa { display: grid; gap: 5px; border-bottom: 1px dashed var(--campo); padding-bottom: 8px; margin-bottom: 3px; } .m4k04-titolo { margin: 8px 0 0 12px; }
+.m4k04-foglio button { justify-content: flex-start; text-align: left; font-weight: 400; font-size: .9375rem; line-height: 1.5; min-height: 0; padding: 7px 12px; border-color: transparent; background: none; } .m4k04-foglio button:hover { border-color: var(--verde); } .m4k04-foglio .casa { background: var(--verde-chiaro); } .m4k04-foglio button[aria-pressed=true] { background: var(--verde); color: var(--su-verde); }
+.m4k04-manca { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 8px 0 0; } .m4k04-manca li { border: 1.5px dashed var(--campo); border-radius: 999px; padding: 4px 14px; font-size: .9375rem; line-height: 1.4; color: var(--testo-2); }
+
+/* scheda 2: chi l'ha scritta */
+.m4k04-versione { margin-top: 12px; } .m4k04-pagina { background: var(--carta); border: 1px solid var(--bordo); border-left: 5px solid var(--petrolio); border-radius: 0 12px 12px 0; padding: 8px 14px; } .m4k04-pagina .m4k04-cita { margin: 0; border: 0; border-radius: 0; padding: 6px 0; } .m4k04-pagina .m4k04-cita + .m4k04-cita { border-top: 1px solid var(--bordo); } .m4k04-pagina.vuota { background: none; border: 1.5px dashed var(--campo); border-radius: 12px; color: var(--testo-2); padding: 14px; }
+.m4k04-correzioni { display: grid; gap: 8px; margin-top: 10px; } .m4k04-correzioni button { justify-content: flex-start; text-align: left; font-weight: 400; font-size: .9375rem; line-height: 1.45; padding: 9px 14px; border-radius: 14px 14px 14px 4px; } .m4k04-correzioni button[aria-pressed=true] { background: var(--petrolio-tinta); border-color: var(--petrolio); }
+.m4k04-uscita { margin-top: 12px; background: var(--verde-chiaro); border-radius: 10px; padding: 10px 14px; line-height: 1.5; } .m4k04-uscita small { display: block; font-size: .875rem; font-weight: 650; margin-bottom: 2px; }
+
+/* scheda 3: le parole, gli incarichi */
+.m4k04-comandi { display: flex; flex-wrap: wrap; gap: 12px 28px; } .m4k04-comandi small { font-size: .875rem; font-weight: 650; color: var(--testo-2); } .m4k04-comandi .m4k04-scelte { margin-top: 4px; }
+.m4k04-regola { margin-top: 12px; background: var(--carta); border-left: 5px solid var(--petrolio); border-radius: 0 10px 10px 0; padding: 11px 14px; line-height: 1.6; font-weight: 650; } .m4k04-regola mark { color: inherit; border-radius: 4px; padding: 1px 0; } .m4k04-regola .gen { background: var(--verde-chiaro); } .m4k04-regola .es { background: var(--petrolio-tinta); }
+.m4k04-parole { display: grid; gap: 7px; margin-top: 14px; } .m4k04-parole > div { display: grid; grid-template-columns: 9.5rem auto 1fr; gap: 4px 14px; align-items: center; font-size: .9375rem; line-height: 1.35; } .m4k04-parole .m4k04-fila { min-width: 194px; }
+.m4k04-mesi { display: flex; gap: 6px; margin-top: 12px; } .m4k04-mesi i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; border: 1.5px solid var(--campo); font-style: normal; font-weight: 650; font-size: .9375rem; color: var(--testo-2); } .m4k04-mesi .su { background: var(--petrolio); border-color: var(--petrolio); color: var(--carta); }
+.m4k04-tre { list-style: none; counter-reset: t; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0; margin: 10px 0 0; } .m4k04-tre li { counter-increment: t; background: var(--carta); border: 1px solid var(--bordo); border-top: 4px solid var(--verde); border-radius: 0 0 12px 12px; padding: 10px 14px 12px; display: grid; gap: 4px; align-content: start; line-height: 1.4; } .m4k04-tre b::before { content: counter(t) ". "; } .m4k04-tre span { font-size: .9375rem; line-height: 1.45; color: var(--testo-2); }
+
+/* scheda 4: duecento risposte in due campi */
+.m4k04-modulo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; } .m4k04-modulo > div { border: 1.5px dashed var(--campo); border-radius: 10px; padding: 9px 14px; display: grid; gap: 2px; align-content: start; font-size: .9375rem; line-height: 1.4; color: var(--testo-2); } .m4k04-modulo .su { background: var(--carta); border: 2px solid var(--petrolio); color: var(--testo); }
+.m4k04-duecento { display: grid; grid-template-columns: repeat(25, 1fr); gap: 4px; margin-top: 14px; } .m4k04-duecento i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--campo); } .m4k04-duecento .si { background: var(--verde); border-color: var(--verde); }
+.m4k04-formato { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0; margin: 8px 0 0; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; overflow: hidden; font-size: .9375rem; line-height: 1.45; } .m4k04-formato dt, .m4k04-formato dd { margin: 0; padding: 9px 14px; } .m4k04-formato dt { font-weight: 650; background: var(--petrolio-tinta); } .m4k04-formato dd { overflow-wrap: anywhere; } .m4k04-formato dt:not(:first-of-type), .m4k04-formato dd:not(:first-of-type) { border-top: 1px solid var(--bordo); }
+
+/* scheda 5: la pagina lunga, il prezzo */
+.m4k04-lunga { columns: 4; column-gap: 14px; margin-top: 14px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 14px; height: 176px; column-fill: auto; } .m4k04-lunga i { display: block; height: 5px; border-radius: 3px; background: var(--spenta); margin-bottom: 4px; break-inside: avoid; } .m4k04-lunga i:nth-child(3n) { width: 84%; } .m4k04-lunga i:nth-child(5n) { width: 70%; } .m4k04-lunga .utile { background: var(--verde); }
+.m4k04-prezzo { margin-top: 12px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 11px 14px; line-height: 1.5; } .m4k04-prezzo b { font-size: 1.125rem; white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .m4k04-riga12, .m4k04-parole > div { grid-template-columns: 1fr auto; } .m4k04-riga12 .m4k04-fila, .m4k04-parole .m4k04-fila { grid-column: 1 / -1; order: 1; min-width: 0; } .m4k04-riga12 .m4k04-fila i, .m4k04-parole .m4k04-fila i { flex: 0 1 22px; width: auto; min-width: 0; } .m4k04-riga12 { margin-top: 12px; }
+  .m4k04-tre { grid-template-columns: 1fr; } .m4k04-formato { grid-template-columns: 1fr; } .m4k04-formato dd:first-of-type { border-top: 0; } .m4k04-formato dt { padding: 6px 14px; } .m4k04-formato dd:not(:first-of-type) { border-top: 0; }
+  .m4k04-duecento { gap: 3px; } .m4k04-lunga { columns: 2; column-gap: 12px; height: 328px; } .m4k04-mesi { gap: 4px; } .m4k04-mesi i { width: auto; flex: 0 1 34px; } .m4k04-foglio { padding: 8px; } .m4k04-foglio button { padding: 7px 8px; } .m4k04-titolo { margin-left: 8px; }
+}
+@media (max-width: 400px) { .m4k04-modulo { grid-template-columns: 1fr; } .m4k04-duecento { grid-template-columns: repeat(20, 1fr); } }

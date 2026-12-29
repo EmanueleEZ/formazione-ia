@@ -1,0 +1,40 @@
+/* Stili propri della forma nuova della lezione 2 del modulo 4, «Chi decide il prossimo passo». Usa i colori di stile.css. */
+[id^="s33-f02-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s33-f02-"] .completa > .scorre { margin-top: 14px; } [id^="s33-f02-"] .completa > .caso { margin-top: 18px; } [id^="s33-f02-"] .banco > .piccolo { margin-top: 12px; } [id^="s33-f02-"] .banco > .piccolo:first-child { margin-top: 0; }
+.m4k02-scelte { margin-top: 10px; gap: 8px; } .m4k02-scelte button { text-align: left; line-height: 1.3; } .m4k02-scelte button[aria-pressed=true] { background: var(--verde); border-color: var(--verde); color: var(--su-verde); } .m4k02-scelte.piccole button { min-height: 36px; padding: 4px 12px; font-size: .9375rem; } .m4k02-scelte.piccole button[aria-pressed=true] { background: var(--petrolio); border-color: var(--petrolio); color: var(--carta); }
+.m4k02-sopra { margin-top: 14px; }
+
+/* pallini: una settimana ciascuno */
+.m4k02-punti { display: grid; grid-template-columns: repeat(12, minmax(0, 17px)); gap: 4px; } .m4k02-punti i, .m4k02-p { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--verde); background: var(--verde); } .m4k02-punti .r, .m4k02-p.r { background: color-mix(in srgb, var(--petrolio) 45%, var(--carta)); border-color: transparent; } .m4k02-punti .m, .m4k02-p.m { background: var(--carta); border: 1.5px dashed var(--testo); } .m4k02-p { width: 13px; display: inline-block; }
+
+/* infografica */
+.strato.acceso text.m4k02-n { font-weight: 400; }
+.m4k02-strade { display: grid; gap: 8px; } .m4k02-strade > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; line-height: 1.4; } .m4k02-legenda { margin-top: 12px; }
+.m4k02-righe { display: grid; gap: 10px; margin-top: 12px; } .m4k02-riga { cursor: pointer; } .m4k02-riga.m4k02-scelta { box-shadow: 0 0 0 2px var(--verde); } .m4k02-dice { border-top: 1px solid var(--bordo); padding-top: 8px; }
+.m4k02-lato { display: grid; gap: 4px; border-top: 1px solid var(--bordo); padding-top: 8px; } .m4k02-lato > b { line-height: 1.3; } .m4k02-lato small, .m4k02-tre small, .m4k02-due small, .m4k02-conto small { font-size: .875rem; font-weight: 650; color: var(--testo-2); }
+
+/* scheda 1: le mail e il foglio */
+.m4k02-buste { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; } .m4k02-buste button { min-height: 34px; padding: 4px 10px; font-size: .875rem; font-weight: 500; border-radius: 8px; line-height: 1.25; text-align: left; } .m4k02-buste button[aria-pressed=true] { background: var(--petrolio); border-color: var(--petrolio); color: var(--carta); }
+.m4k02-mail, .m4k02-lettera { background: var(--petrolio-tinta); border-radius: 10px; padding: 10px 14px; line-height: 1.5; margin-top: 10px; } .m4k02-mail { display: grid; gap: 6px; min-height: 106px; align-content: start; }
+.m4k02-foglio { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 3px; } .m4k02-foglio li { display: grid; grid-template-columns: 1.3fr 1.4fr 7.4rem; gap: 2px 12px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 8px; padding: 5px 12px; font-size: .9375rem; line-height: 1.35; } .m4k02-foglio b { font-weight: 650; } .m4k02-foglio .chiama { font-weight: 650; color: var(--petrolio); }
+.m4k02-dodici { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; } .m4k02-dodici li { display: grid; gap: 1px; text-align: center; background: var(--avviso-tinta); color: var(--avviso); border: 1.5px dashed var(--avviso); border-radius: 8px; padding: 5px 3px; line-height: 1.3; } .m4k02-dodici span { font-size: .875rem; font-weight: 650; } .m4k02-dodici small { font-size: .8125rem; } .m4k02-dodici .salva { background: var(--verde-chiaro); border: 1.5px solid var(--verde); color: var(--testo); } .m4k02-dodici .questa { outline: 2.5px solid var(--testo); outline-offset: 1px; }
+
+/* scheda 2: i tre fogli a confronto */
+.m4k02-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; } .m4k02-tre > div { display: grid; gap: 5px; align-content: start; } .m4k02-esito { display: grid; gap: 1px; background: var(--verde-chiaro); border: 1.5px solid var(--verde); border-radius: 10px; padding: 7px 11px; line-height: 1.35; font-size: .9375rem; } .m4k02-esito.chiama { background: var(--petrolio-tinta); border-color: var(--petrolio); } .m4k02-esito.manca { background: var(--avviso-tinta); border: 1.5px dashed var(--avviso); color: var(--avviso); }
+.m4k02-conto { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; } .m4k02-conto > div { display: grid; gap: 5px; align-content: start; } .m4k02-conto b { line-height: 1.3; }
+
+/* scheda 3: la frase, la casella e il dubbio */
+.m4k02-due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; } .m4k02-due > div { display: grid; gap: 8px; align-content: start; background: var(--carta); border: 1.5px solid var(--bordo); border-radius: 12px; padding: 12px 14px; } .m4k02-due > .chiama { border-color: var(--avviso); }
+.m4k02-campo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; background: var(--tenue); border-radius: 8px; padding: 7px 11px; line-height: 1.4; } .m4k02-campo span { color: var(--testo-2); }
+
+/* scheda 4: le barre dello studio */
+.m4k02-barre { display: grid; gap: 12px; margin-top: 14px; } .m4k02-barre p { display: flex; justify-content: space-between; gap: 12px; line-height: 1.35; } .m4k02-barre p b { flex: none; white-space: nowrap; padding-right: 1px; } .m4k02-barra { height: 20px; margin-top: 4px; border-radius: 6px; background: color-mix(in srgb, var(--spenta) 45%, transparent); } .m4k02-barra i { display: block; height: 100%; border-radius: 6px; background: var(--petrolio); } .m4k02-barra.guida i { background: var(--verde); }
+
+/* scheda 5: a chi va ogni pezzo */
+.m4k02-pezzo { font-size: 1.125rem; font-weight: 650; line-height: 1.4; margin-top: 8px; } .m4k02-a { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .m4k02-a button { justify-content: flex-start; text-align: left; line-height: 1.3; font-weight: 500; } .m4k02-a button:disabled { opacity: 1; } .m4k02-a .no { background: var(--avviso-tinta); border-color: var(--avviso); color: var(--avviso); } .m4k02-a .si { background: var(--verde-chiaro); border-color: var(--verde); font-weight: 650; }
+.m4k02-pezzi { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 4px; } .m4k02-pezzi li { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2px 12px; align-items: center; border: 1px dashed var(--campo); border-radius: 8px; padding: 6px 12px; font-size: .9375rem; line-height: 1.35; } .m4k02-pezzi .fatto { background: var(--carta); border: 1px solid var(--verde); } .m4k02-pezzi .qui { border: 1.5px solid var(--testo); }
+[id^="s33-f02-"] .spunta + .piccolo { margin: 2px 0 0 37px; }
+
+@media (max-width: 720px) {
+  .m4k02-tre, .m4k02-due, .m4k02-conto, .m4k02-a { grid-template-columns: 1fr; } .m4k02-pezzi li { grid-template-columns: 1fr; } .m4k02-foglio li { grid-template-columns: 1fr auto; } .m4k02-foglio li > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .m4k02-dodici { grid-template-columns: 1fr 1fr; } .m4k02-dodici li { grid-template-columns: 1.6rem 1fr; align-items: center; text-align: left; padding: 5px 8px; }
+}
+@media (max-width: 380px) { .m4k02-foglio li { grid-template-columns: 1fr; } .m4k02-foglio li > :nth-child(2) { grid-row: auto; } .m4k02-dodici li { grid-template-columns: 1fr; text-align: center; padding: 4px 3px; } .m4k02-dodici span { font-size: .8125rem; } }

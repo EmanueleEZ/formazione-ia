@@ -1,0 +1,44 @@
+/* Stili propri della forma nuova della lezione 1 del modulo 4, «Che cosa succede quando lavora da solo». Usa i colori di stile.css. */
+[id^="s33-f01-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s33-f01-"] .completa > .scorre { margin-top: 14px; } [id^="s33-f01-"] .completa > .caso { margin-top: 18px; }
+[id^="s33-f01-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); } [id^="s33-f01-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; } [id^="s33-f01-"] .banco > .piccolo { margin-top: 12px; } [id^="s33-f01-"] .banco > .piccolo:first-child { margin-top: 0; }
+.m4k01-scelte { margin-top: 10px; gap: 8px; } .m4k01-scelte button { text-align: left; line-height: 1.3; } .m4k01-scelte button[aria-pressed=true] { background: var(--verde); border-color: var(--verde); color: var(--su-verde); opacity: 1; } .m4k01-sopra { margin-top: 12px; }
+
+/* infografica */
+.strato.acceso text.m4k01-n { font-weight: 400; }
+.m4k01-giri { display: grid; } .m4k01-giro { cursor: pointer; } .m4k01-giro.m4k01-scelto { box-shadow: 0 0 0 2px var(--verde); } .m4k01-dice { border-top: 1px solid var(--bordo); padding-top: 8px; } .m4k01-capo { display: flex; gap: 10px; align-items: center; }
+.m4k01-letto { display: flex; height: 16px; } .m4k01-letto i { background: color-mix(in srgb, var(--petrolio) 45%, var(--carta)); } .m4k01-letto .nuovo { background: var(--petrolio); }
+.m4k01-torna { text-align: center; font-size: .875rem; color: var(--testo-2); padding: 6px 0; } .m4k01-torna::before { content: "\2193\00a0"; color: var(--verde); font-weight: 700; }
+
+/* scheda 1: la registrazione */
+.m4k01-momento { font-size: .8125rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--verde); }
+.m4k01-tacche { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 14px 0 12px; } .m4k01-tacche i { height: 7px; border-radius: 4px; background: var(--spenta); } .m4k01-tacche .fatta { background: color-mix(in srgb, var(--verde) 45%, var(--carta)); } .m4k01-tacche .qui { background: var(--verde); }
+.m4k01-due { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; margin-top: 8px; } .m4k01-due > div { display: grid; gap: 8px; align-content: start; background: var(--carta); border: 1.5px solid var(--bordo); border-radius: 12px; padding: 12px 14px; min-height: 150px; } .m4k01-due > .acceso { border-color: var(--verde); box-shadow: 0 0 0 1px var(--verde); } .m4k01-due p { line-height: 1.45; }
+.m4k01-due small, .m4k01-pila small, .m4k01-conti small { font-size: .875rem; font-weight: 650; color: var(--testo-2); }
+.m4k01-chiamata { display: grid; gap: 1px; background: var(--verde-chiaro); border-radius: 10px; padding: 8px 12px; overflow-wrap: anywhere; } .m4k01-cita { background: var(--verde-chiaro); border-radius: 10px; padding: 8px 12px; }
+.m4k01-file { display: flex; flex-wrap: wrap; gap: 5px; } .m4k01-file button { min-height: 32px; padding: 3px 9px; font-size: .8125rem; font-weight: 500; border-radius: 8px; line-height: 1.25; text-align: left; } .m4k01-file button[aria-pressed=true] { background: var(--verde); border-color: var(--verde); color: var(--su-verde); }
+.m4k01-mail { background: var(--petrolio-tinta); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; } .m4k01-mail p { font-size: .9375rem; } .m4k01-mail b { font-size: .875rem; }
+.m4k01-pila { margin-top: 12px; } .m4k01-pila ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; } .m4k01-pila li { background: color-mix(in srgb, var(--petrolio) 22%, var(--carta)); border-radius: 8px; padding: 5px 11px; font-size: .9375rem; line-height: 1.35; } .m4k01-pila .nuovo { background: var(--petrolio); color: var(--carta); font-weight: 650; }
+
+/* scheda 2: una pagina in più a ogni giro */
+.m4k01-scala { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; align-items: end; height: 130px; margin-top: 14px; border-bottom: 2px solid var(--bordo); } .m4k01-scala i { background: var(--petrolio); border-radius: 3px 3px 0 0; }
+
+/* scheda 3: i pesi all'avvio */
+.m4k01-pesi { display: grid; gap: 6px; margin-top: 10px; } .m4k01-peso { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; text-align: left; font-weight: 400; line-height: 1.35; padding: 9px 12px; justify-items: stretch; align-items: baseline; } .m4k01-peso b { font-variant-numeric: tabular-nums; } .m4k01-peso i { grid-column: 1 / -1; display: flex; height: 14px; border-radius: 4px; overflow: hidden; } .m4k01-peso em { background: color-mix(in srgb, var(--petrolio) 45%, var(--carta)); } .m4k01-peso .in-piu { background: var(--petrolio); }
+.m4k01-peso[aria-pressed=true] { border-color: var(--verde); box-shadow: 0 0 0 1px var(--verde); }
+
+/* scheda 4: il foglio e i conti */
+.m4k01-foglio { display: grid; gap: 4px; margin-top: 12px; } .m4k01-foglio button { display: grid; grid-template-columns: 1.7fr 1.35fr 1fr 7.4rem; gap: 2px 12px; align-items: center; text-align: left; font-weight: 400; font-size: .9375rem; line-height: 1.3; min-height: 40px; padding: 6px 12px; border-color: var(--bordo); } .m4k01-foglio b { font-weight: 650; }
+.m4k01-foglio button[aria-pressed=true] { background: var(--petrolio-tinta); border-color: var(--petrolio); } .m4k01-foglio button.presa { background: var(--avviso-tinta); border-color: var(--avviso); } .m4k01-foglio .chiama { font-weight: 650; }
+.m4k01-conta { margin-top: 16px; } .m4k01-conta .manopole { margin-top: 10px; }
+.m4k01-conti { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 6px; align-items: center; margin-top: 12px; } .m4k01-conti small { text-align: center; line-height: 1.3; } .m4k01-conti strong { background: var(--carta); border: 1.5px solid var(--bordo); border-radius: 10px; text-align: center; font-size: 1.375rem; padding: 6px 0; } .m4k01-conti .no { background: var(--avviso-tinta); border-color: var(--avviso); color: var(--avviso); }
+.m4k01-intero { margin-top: 12px; } .m4k01-intero p { margin-top: 6px; font-size: .9375rem; line-height: 1.5; }
+
+/* scheda 5: il documento e l'originale */
+.m4k01-fogli { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; align-items: start; } .m4k01-doc { background: var(--carta); border: 1.5px solid var(--bordo); border-radius: 10px; padding: 12px 14px; } .m4k01-doc[hidden] { display: none; } .m4k01-doc.primo { border-style: dashed; border-color: var(--campo); } .m4k01-doc > b { font-size: .9375rem; } .m4k01-doc > div { display: grid; gap: 4px; margin-top: 10px; align-content: start; } .m4k01-doc i { height: 4px; border-radius: 2px; background: var(--campo); }
+
+@media (max-width: 720px) {
+  .m4k01-due { grid-template-columns: 1fr; } .m4k01-due > div { min-height: 0; }
+  .m4k01-conti { grid-template-columns: 1fr 1fr 1fr; } .m4k01-conti > span { display: none; } .m4k01-conti > b { grid-column: 1 / -1; margin-top: 4px; }
+  .m4k01-foglio button { grid-template-columns: 1fr auto; } .m4k01-foglio button > :nth-child(3) { text-align: right; order: 3; } .m4k01-foglio button > :nth-child(2) { order: 2; } .m4k01-foglio button > :nth-child(4) { text-align: right; order: 1; }
+}
+@media (max-width: 380px) { .m4k01-fogli { gap: 6px; } .m4k01-doc { padding: 10px; } .m4k01-foglio button { grid-template-columns: 1fr; } .m4k01-foglio button > :nth-child(n) { text-align: left; order: 0; } }
