@@ -149,7 +149,7 @@
         oltre: "Nella prova del centro corsi, con il regolamento precedente, le risposte giuste sono state 12 su 24: quelle in cui le due edizioni davano lo stesso risultato. Un modello più capace ha fatto lo stesso, 12 su 24. Se due edizioni restano nello stesso archivio, prima o poi arriverà quella sbagliata." },
       { titolo: "La fonte non è stata usata", sotto: "Il passaggio c'è, e il modello non l'ha usato.", figura: () => F.mappaPillola(706, 551, 252, "Non è stata usata"),
         prova: ["Cerca le parole nel documento con la ricerca del lettore, provando anche le varianti. Se il passaggio c'è, incollalo da solo nella richiesta e rifai la domanda.",
-          "Se con il passaggio da solo risponde bene, e nel testo ricevuto quel passaggio c'era già, era lì e il resto lo copriva: rimetti il testo intorno un pezzo per volta.",
+          "Se con il passaggio da solo risponde bene, e nel testo ricevuto quel passaggio c'era già, il resto potrebbe averlo coperto: ripeti più volte, con e senza il testo intorno.",
           "Isolare un passaggio cambia due cose insieme: lo fai arrivare, e togli tutto il resto. Per separarle rimetti il testo intorno un pezzo per volta."],
         cosa: "Il passaggio è nel documento e il modello non lo ha usato. Quando legge solo una scelta del testo, un passaggio non scelto riceve zero, e il modello non ha modo di accorgersi di non averlo guardato.",
         lezioni: [["s32", 8], ["s30", 4]],

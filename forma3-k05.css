@@ -1,0 +1,51 @@
+/* Stili propri della forma nuova della lezione 5 del modulo 3, «Cambiare una cosa alla volta». Usa i colori di stile.css. */
+[id^="s32-f05-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s32-f05-"] .completa > .scorre { margin-top: 14px; } [id^="s32-f05-"] .completa > .piccolo { margin-top: 10px; } [id^="s32-f05-"] .completa > .caso { margin-top: 14px; } [id^="s32-f05-"] .completa > .caso + p { margin-top: 18px; }
+[id^="s32-f05-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; } [id^="s32-f05-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); margin-top: 10px; }
+[id^="s32-f05-"] .scheda > h3 { margin: 18px 0 6px; } [id^="s32-f05-"] .scheda > h3 + p { max-width: 66ch; line-height: 1.6; }
+.m3k05-scelte { margin-top: 10px; gap: 8px; } .m3k05-scelte button { min-height: 42px; padding: 7px 14px; } .m3k05-seconda { margin-top: 16px; } .m3k05-spazio { margin-top: 16px !important; } .m3k05-voce { margin-top: 14px; } .m3k05-voce:first-child { margin-top: 0; }
+[id^="s32-f05-"] .banco > .piccolo + .riga { margin-top: 10px; } [id^="s32-f05-"] .banco > .riga + .piccolo { margin-top: 14px; } [id^="s32-f05-"] .banco > .esito + .piccolo { margin-top: 8px; }
+
+/* infografica */
+.strato.acceso text.m3k05-t { font-weight: 400; }
+.m3k05-prove { display: grid; gap: 8px; margin-top: 12px; } .m3k05-prova { cursor: pointer; } .m3k05-prova.trovata { background: var(--verde-chiaro); border-color: var(--verde); } .m3k05-prova.m3k05-scelta { box-shadow: 0 0 0 2px var(--verde); }
+.m3k05-capo { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; line-height: 1.3; } .m3k05-capo strong { flex: none; font-size: 1.375rem; line-height: 1; }
+.m3k05-pezzi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; } .m3k05-pezzi i { height: 16px; border-radius: 4px; background: var(--spenta); } .m3k05-pezzi .cambiato { background: var(--verde); } .m3k05-pezzi .tolto { background: none; border: 2px dashed var(--verde); }
+.m3k05-pezzi .guasto, .m3k05-chiave i.q.guasto { background: repeating-linear-gradient(135deg, var(--petrolio) 0 4px, var(--carta) 4px 7px); border: 1px solid var(--petrolio); } .m3k05-dice { border-top: 1px solid var(--bordo); padding-top: 8px; font-size: .9375rem; }
+
+.m3k05-chiave i.q { flex: none; }
+
+/* le 24 risposte */
+.m3k05-fila { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; } .m3k05-fila i { height: 14px; border-radius: 4px; background: var(--verde); }
+.m3k05-fila .no, .m3k05-chiave i.q.sbagliata { background: none; border: 2px solid var(--avviso); } .m3k05-fila .chiede, .m3k05-chiave i.q.chiede { background: var(--petrolio); }
+.m3k05-prova .m3k05-fila .no { border: 1.5px solid var(--campo); }
+
+[id^="s32-f05-"] .indagine details + .piccolo { margin-top: 14px; }
+
+/* scheda 1 */
+.m3k05-conto { margin-top: 14px; font-size: 1.0625rem; } .m3k05-conto b { font-size: 2.25rem; line-height: 1; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.m3k05-matrice { display: grid; gap: 10px; margin-top: 12px; } .m3k05-matrice > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 8px 12px 10px; font-size: .9375rem; line-height: 1.35; } .m3k05-matrice .m3k05-fila { grid-column: 1 / -1; } .m3k05-matrice b { font-variant-numeric: tabular-nums; white-space: nowrap; } .m3k05-matrice .tutte { border: 2px solid var(--verde); background: var(--verde-chiaro); }
+
+/* scheda 2 */
+.m3k05-esiti { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .m3k05-esiti li { display: flex; gap: 8px; align-items: center; border: 1px dashed var(--campo); border-radius: 10px; padding: 8px 10px; color: var(--testo-2); line-height: 1.25; } .m3k05-esiti .num { width: 24px; height: 24px; font-size: .8125rem; background: var(--testo-2); color: var(--carta); }
+.m3k05-esiti .scelto { border: 2px solid var(--verde); background: var(--verde-chiaro); color: var(--testo); font-weight: 650; } .m3k05-esiti .scelto .num { background: var(--verde); color: var(--su-verde); }
+
+/* scheda 3 */
+.m3k05-regole { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; margin: 12px 0; } .m3k05-regole i { font-style: normal; font-weight: 650; font-size: .9375rem; text-align: center; border-radius: 8px; padding: 8px 0; border: 1.5px solid transparent; }
+.m3k05-regole .prima { background: var(--verde-chiaro); border-color: var(--verde); } .m3k05-regole .seconda { background: var(--petrolio-tinta); border-color: var(--petrolio); } .m3k05-regole .fuori { color: var(--testo-2); border: 1.5px dashed var(--bordo); font-weight: 400; } .m3k05-regole .trovata { background: var(--verde); color: var(--su-verde); }
+.m3k05-due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; } .m3k05-meta { background: var(--carta); border: 1.5px solid var(--verde); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; font-size: .9375rem; align-content: start; } .m3k05-meta.seconda { border-color: var(--petrolio); }
+.m3k05-sei { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 190px; } .m3k05-sei i { max-width: 22px; border-radius: 50%; aspect-ratio: 1; } .m3k05-sei .si { background: var(--verde); } .m3k05-sei .no { border: 3px solid var(--avviso); }
+.m3k05-cento { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; margin-top: 12px; } .m3k05-cento i { height: 13px; border-radius: 3px; background: var(--spenta); } .m3k05-cento .no { background: var(--avviso); } .m3k05-cento + .m3k05-chiave i.q.sbagliata { background: var(--avviso); }
+
+/* scheda 4 */
+.m3k05-frase { margin-top: 8px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 9px 12px; line-height: 1.45; } .m3k05-frase.cambiata { border: 2px solid var(--petrolio); }
+.m3k05-quattro { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 14px; font-size: .9375rem; line-height: 1.3; } .m3k05-quattro > div { display: grid; background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; text-align: center; padding: 8px 4px 10px; } .m3k05-quattro span { color: var(--testo-2); } .m3k05-quattro b { font-size: 1.5rem; line-height: 1.2; } .m3k05-quattro .ignota { color: var(--testo-2); font-weight: 400; } .m3k05-quattro .errori { background: var(--avviso-tinta); } .m3k05-quattro .errori b { color: var(--avviso); } .m3k05-quattro .qui { outline: 3px solid var(--verde); outline-offset: -1px; }
+
+/* operativa per il telefono: la riga del foglio */
+.m3k05-riga { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .9375rem; line-height: 1.4; } .m3k05-riga dt { color: var(--testo-2); } .m3k05-riga dd { font-weight: 650; }
+
+@media (max-width: 720px) {
+  .m3k05-regole { grid-template-columns: repeat(8, 1fr); } .m3k05-cento { grid-template-columns: repeat(20, 1fr); }
+  .m3k05-matrice .m3k05-fila { gap: 2px; }
+}
+@media (max-width: 480px) { .m3k05-esiti { grid-template-columns: 1fr; } [id^="s32-f05-"] .indagine .tabella { font-size: .8125rem; } [id^="s32-f05-"] .indagine .tabella th, [id^="s32-f05-"] .indagine .tabella td { padding: 7px 4px 7px 0; } [id^="s32-f05-"] .indagine .tabella tr > :last-child { padding-right: 0; } }
+@media (max-width: 360px) { .m3k05-fila .no, .m3k05-prova .m3k05-fila .no { border-width: 1px; } [id^="s32-f05-"] .indagine .tabella { font-size: .75rem; } [id^="s32-f05-"] .indagine .tabella tr > :first-child { hyphens: manual; overflow-wrap: normal; } .m3k05-quattro { font-size: .8125rem; } .m3k05-riga { grid-template-columns: 1fr; gap: 0; } .m3k05-riga dd { margin-bottom: 6px; } }

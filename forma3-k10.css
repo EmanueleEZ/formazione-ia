@@ -1,0 +1,36 @@
+/* Stili propri della forma nuova della lezione 10 del modulo 3, «Perché hai sbagliato?». Usa i colori di stile.css. */
+[id^="s32-f10-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s32-f10-"] .completa > .scorre { margin-top: 14px; } [id^="s32-f10-"] .completa > ul { max-width: 66ch; line-height: 1.68; padding-left: 22px; margin: 14px 0; } [id^="s32-f10-"] .completa > ul li { margin-top: 9px; } [id^="s32-f10-"] .completa > ul + p { margin-top: 18px; }
+[id^="s32-f10-"] .banco > .piccolo { margin-top: 12px; } .m3k10-scelte { margin-top: 10px; gap: 8px; } .m3k10-scelte button, .m3k10-domande button { text-align: left; line-height: 1.3; }
+.m3k10-scelte button[aria-pressed=true], .m3k10-domande button[aria-pressed=true] { background: var(--verde); border-color: var(--verde); color: var(--su-verde); }
+
+/* infografica */
+.strato.acceso text.m3k10-n { font-weight: 400; }
+.m3k10-parti { display: grid; gap: 10px; } .m3k10-parte { cursor: pointer; } .m3k10-parte.m3k10-scelta { box-shadow: 0 0 0 2px var(--verde); } .m3k10-parte small { display: block; font-size: .875rem; color: var(--testo-2); } .m3k10-dice { border-top: 1px solid var(--bordo); padding-top: 8px; }
+.m3k10-pila { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; } .m3k10-pila li { background: var(--tenue); border-radius: 8px; padding: 5px 10px; font-size: .9375rem; } .m3k10-pila li:nth-child(4) { background: var(--verde-chiaro); } .m3k10-pila li:nth-child(5), .m3k10-serve { background: var(--verde); color: var(--su-verde); } .m3k10-serve { border-radius: 10px; padding: 8px 12px; font-weight: 650; } .m3k10-vuoto { border: 1.5px dashed var(--campo); border-radius: 10px; padding: 8px 10px; font-size: .9375rem; color: var(--testo-2); }
+
+/* scheda 1: un quadretto per errore */
+.m3k10-errori { display: grid; grid-template-columns: repeat(14, minmax(0, 32px)); gap: 5px; margin-top: 16px; } .m3k10-errori i { aspect-ratio: 1; border-radius: 6px; } .m3k10-legenda i { width: 18px; height: 18px; border-radius: 5px; flex: none; }
+i.vera { background: var(--verde); } i.boh { background: color-mix(in srgb, var(--petrolio) 45%, var(--carta)); } i.altra { background: var(--avviso-tinta); border: 2px solid var(--avviso); }
+.m3k10-legenda { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 5px; } .m3k10-legenda li { display: grid; grid-template-columns: 18px 5.2rem 1fr; gap: 10px; align-items: center; line-height: 1.35; } .m3k10-legenda b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m3k10-parla { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin-top: 14px; background: var(--carta); border: 1px solid var(--bordo); border-left: 5px solid var(--petrolio); border-radius: 0 10px 10px 0; padding: 10px 14px; }
+
+/* scheda 2: due calendari */
+.m3k10-due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; } .m3k10-due > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; } .m3k10-due p { margin-top: 8px; } .m3k10-due .piccolo { margin-top: 2px; }
+.m3k10-giorni { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-top: 10px; } .m3k10-giorni i { font-style: normal; font-size: .875rem; font-weight: 650; text-align: center; padding: 6px 0; border-radius: 6px; border: 1.5px solid var(--bordo); color: var(--testo-2); } .m3k10-giorni .festa { border-style: dashed; border-color: var(--campo); } .m3k10-giorni .si { background: var(--verde); border-color: var(--verde); color: var(--su-verde); } .m3k10-giorni .si.festa { border-color: var(--su-verde); }
+.m3k10-importo { display: grid; border-radius: 10px; padding: 8px 12px; line-height: 1.35; } .m3k10-importo span { font-size: .9375rem; } .m3k10-importo.ok { background: var(--verde-chiaro); } .m3k10-importo.ko { background: var(--avviso-tinta); color: var(--avviso); } .chiave i.m3k10-tratteggio { border: 1.5px dashed var(--campo); background: none; }
+
+/* scheda 3: quante volte */
+.m3k10-misura { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin-top: 16px; } .m3k10-misura > b { font-size: 1.5rem; line-height: 1.2; } .m3k10-tondi { display: flex; flex-wrap: wrap; gap: 5px; } .m3k10-tondi i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--campo); background: var(--carta); } .m3k10-tondi .si { background: var(--testo-2); border-color: var(--testo-2); } .m3k10-tondi .forse { background: var(--spenta); border-color: var(--testo-2); } .m3k10-testo { margin-top: 12px; }
+
+/* scheda 4: l'elenco delle origini */
+.m3k10-origini { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; } .m3k10-origini li { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6px 14px; align-items: center; background: var(--carta); border: 1px solid var(--bordo); border-left: 6px solid var(--spenta); border-radius: 10px; padding: 9px 12px; line-height: 1.4; } .m3k10-origini small { display: block; font-size: .9375rem; color: var(--testo-2); } .m3k10-origini button { justify-self: end; min-height: 40px; padding: 5px 14px; } .m3k10-origini p { font-size: .9375rem; }
+.m3k10-origini .ok { border-left-color: var(--verde); } .m3k10-origini .tua { border-left-color: var(--petrolio); } .m3k10-origini .falsa { border-left-color: var(--avviso); background: var(--avviso-tinta); } .m3k10-origini .falsa p { color: var(--avviso); font-weight: 650; }
+
+/* scheda 5: le domande e l'ordine di fiducia */
+.m3k10-domande { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .m3k10-domande button { justify-content: flex-start; }
+.m3k10-scala { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; } .m3k10-scala li { display: flex; gap: 10px; align-items: center; border: 1.5px dashed var(--campo); border-radius: 10px; padding: 7px 12px; line-height: 1.4; } .m3k10-scala .si { border: 1.5px solid var(--verde); background: var(--carta); } .m3k10-scala li:not(.si) .num { background: var(--spenta); color: var(--testo); }
+
+@media (max-width: 720px) {
+  .m3k10-due, .m3k10-domande, .m3k10-origini li { grid-template-columns: 1fr; } .m3k10-origini button { justify-self: start; } .m3k10-errori { grid-template-columns: repeat(10, minmax(0, 32px)); } .m3k10-misura { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 380px) { .m3k10-legenda li { grid-template-columns: 18px 5rem 1fr; gap: 7px; } .m3k10-due > div { padding-inline: 10px; } .m3k10-giorni { gap: 2px; } .m3k10-giorni i { font-size: .75rem; border-width: 1px; } }

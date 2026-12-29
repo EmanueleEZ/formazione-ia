@@ -1,0 +1,30 @@
+/* Stili propri della forma nuova della lezione 11 del modulo 3, «Scegliere il rimedio e dimostrarlo». Usa i colori di stile.css. */
+[id^="s32-f11-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s32-f11-"] .completa > .scorre { margin-top: 14px; } [id^="s32-f11-"] .completa > ul { max-width: 66ch; line-height: 1.68; padding-left: 22px; margin: 14px 0; } [id^="s32-f11-"] .completa > ul li { margin-top: 9px; } [id^="s32-f11-"] .completa > ul + p { margin-top: 18px; }
+[id^="s32-f11-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); } [id^="s32-f11-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; }
+[id^="s32-f11-"] .banco .piccolo { margin-top: 12px; } [id^="s32-f11-"] .banco > .piccolo:first-child { margin-top: 0; } [id^="s32-f11-"] .banco + .banco { margin-top: 12px; }
+[id^="s32-f11-"] .banco .m3k11-stacco { margin-top: 14px; } [id^="s32-f11-"] .banco > .m3k11-prima { margin-top: 0; } .m3k11-titolo { font-weight: 650; margin-top: 18px; } .banco > .m3k11-titolo:first-child { margin-top: 0; }
+
+/* infografica: il testo fine non cambia peso quando un rimedio è scelto; versione per il telefono */
+.strato.acceso text.m3k11-n { font-weight: 400; }
+.m3k11-rimedi { display: grid; gap: 8px; margin-top: 12px; } .m3k11-rimedio { grid-template-columns: auto 1fr; gap: 12px; align-items: center; cursor: pointer; padding: 10px 12px; } .m3k11-rimedio > div { display: grid; gap: 2px; } .m3k11-rimedio.resta { background: var(--petrolio-tinta); } .m3k11-rimedio.m3k11-scelta { box-shadow: 0 0 0 2px var(--verde); }
+.m3k11-nota { margin-top: 10px; } .m3k11-poi { margin-top: 18px; }
+
+/* scheda 1: le risposte come punti, e le aste su 48 */
+.m3k11-due { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 10px; } .m3k11-gruppo { margin-top: 8px; } .m3k11-gruppo p, .m3k11-asta p { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: .9375rem; } .m3k11-gruppo p b, .m3k11-asta p b { flex: none; white-space: nowrap; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.m3k11-punti { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 6px; max-width: 330px; } .m3k11-punti i { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--campo); } .m3k11-punti .si { background: var(--verde); border: 2px solid var(--verde); } .m3k11-gruppo p { max-width: 330px; }
+.m3k11-esito { display: grid; gap: 10px; margin-top: 16px; } .m3k11-esito .esito { margin-top: 0; } .m3k11-asta > div { height: 20px; border-radius: 6px; background: color-mix(in srgb, var(--spenta) 55%, transparent); overflow: hidden; margin-top: 4px; } .m3k11-asta i { display: block; height: 100%; background: var(--petrolio); } .m3k11-asta + .m3k11-asta i { background: var(--verde); }
+
+/* scheda 2: la frase e i venti pezzi */
+.m3k11-frase { font-size: 1.1875rem; font-weight: 650; line-height: 1.6; margin-top: 16px; } .m3k11-frase mark { border-radius: 6px; padding: 1px 6px; color: inherit; } .m3k11-frase mark.no { background: var(--avviso-tinta); color: var(--avviso); outline: 1.5px dashed var(--avviso); } .m3k11-frase mark.si { background: var(--verde-chiaro); }
+.m3k11-pezzi { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-top: 12px; } .m3k11-pezzi i { height: 22px; border-radius: 5px; background: var(--spenta); } .m3k11-pezzi .si { background: var(--verde); } .m3k11-pezzi .no { background: var(--avviso-tinta); border: 2px dashed var(--avviso); }
+
+/* scheda 3: le quattro prove */
+.m3k11-carte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; } .m3k11-carte button { display: grid; justify-items: start; align-content: start; justify-content: stretch; gap: 4px; text-align: left; padding: 14px; min-height: 150px; font-weight: 400; } .m3k11-carte span { font-size: .9375rem; line-height: 1.4; } .m3k11-carte em { font-style: normal; font-size: .9375rem; line-height: 1.4; color: var(--avviso); margin-top: 6px; } .m3k11-carte strong { font-size: 1.375rem; margin-top: 4px; } .m3k11-carte small { font-size: .875rem; line-height: 1.4; color: var(--testo-2); }
+
+/* scheda 4: i tre strati */
+.m3k11-pila { display: grid; gap: 4px; margin-top: 14px; } .m3k11-pila > div { display: flex; justify-content: space-between; gap: 12px; align-items: center; border-radius: 10px; padding: 12px 16px; background: var(--carta); border: 1.5px solid var(--bordo); line-height: 1.35; } .m3k11-pila b, .m3k11-pila span { min-width: min-content; } .m3k11-pila span { text-align: right; } .m3k11-pila .via { border-style: dashed; border-color: var(--campo); background: none; color: var(--testo-2); } .m3k11-pila .si { background: var(--verde); border-color: var(--verde); color: var(--su-verde); } .m3k11-pila .cela { background: var(--spenta); border-color: var(--spenta); } .m3k11-pila .no { background: var(--avviso-tinta); border-color: var(--avviso); color: var(--avviso); }
+
+@media (max-width: 720px) {
+  .m3k11-due, .m3k11-carte { grid-template-columns: 1fr; } .m3k11-carte button { min-height: 0; } .m3k11-pezzi { grid-template-columns: repeat(10, 1fr); }
+  [id^="s32-f11-"] .linea { grid-template-columns: 1fr; } [id^="s32-f11-"] .linea::before { display: none; }
+}

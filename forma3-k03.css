@@ -1,0 +1,38 @@
+/* Stili propri della forma nuova della lezione 3 del modulo 3, «La mappa». Usa i colori di stile.css. */
+[id^="s32-f03-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s32-f03-"] .completa > .scorre { margin-top: 14px; } [id^="s32-f03-"] .completa > ol { max-width: 66ch; line-height: 1.68; padding-left: 22px; margin: 14px 0; } [id^="s32-f03-"] .completa > ol li { margin-top: 9px; } [id^="s32-f03-"] .completa > .caso { margin: 14px 0 18px; }
+[id^="s32-f03-"] .banco .piccolo + .riga { margin-top: 8px; } .m3k03-spazio { margin-top: 16px; } [id^="s32-f03-"] .banco > div + .piccolo { margin-top: 14px; }
+
+/* infografica: la scritta che non diventa grassa quando il posto è acceso, e la versione per il telefono */
+.strato.acceso text.m3k03-n { font-weight: 400; }
+.m3k03-posti { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; } .m3k03-posti button { justify-content: space-between; text-align: left; gap: 6px; padding: 6px 7px 6px 9px; font-size: .8125rem; line-height: 1.25; font-weight: 650; } .m3k03-posti .m3k03-largo { grid-column: 1 / -1; order: 1; } .m3k03-ordine { display: inline-flex; gap: 4px; flex: none; } .m3k03-posti .num, .m3k03-gruppi .num { width: 22px; height: 22px; font-size: .8125rem; }
+.m3k03-fondo { font-weight: 650; line-height: 1.45; margin-top: 12px; } .m3k03-sotto { font-weight: 700; margin-top: 16px; line-height: 1.35; } .m3k03-gruppi { display: grid; gap: 6px; margin-top: 8px; } .m3k03-gruppi button { justify-content: flex-start; text-align: left; gap: 10px; font-size: .9375rem; line-height: 1.3; min-height: 42px; padding: 6px 10px; }
+.info .m3k03-acceso { background: var(--verde-chiaro); border-color: var(--verde); box-shadow: 0 0 0 1px var(--verde); } .info .voce-strato { background: var(--carta); }
+
+/* scheda 1: la frase e i nove posti */
+.m3k03-frase { font-size: 1.1875rem; line-height: 1.45; font-weight: 650; margin-top: 4px; min-height: 2.9em; } .m3k03-nove { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; } .m3k03-nove button { line-height: 1.25; } .m3k03-nove button:disabled { opacity: 1; } .m3k03-nove .no { border-style: dashed; color: var(--testo-2); text-decoration: line-through; } .m3k03-nove .si { background: var(--verde); border-color: var(--verde); color: var(--su-verde); }
+
+/* scheda 2: i sei guasti che finiscono in tre cifre */
+.m3k03-imbuto { display: grid; grid-template-columns: 1fr clamp(34px, 14%, 110px) clamp(74px, 18%, 120px); margin-top: 12px; } .m3k03-imbuto > button:not(.m3k03-cifra) { grid-column: 1; margin: 3px 0; justify-content: flex-start; text-align: left; font-weight: 400; line-height: 1.3; font-size: .9375rem; }
+.m3k03-imbuto svg { grid-column: 2; width: 100%; height: 0; min-height: 100%; display: block; } .m3k03-imbuto path { fill: var(--spenta); opacity: .45; } .m3k03-imbuto path.acceso { fill: var(--verde); opacity: 1; }
+.m3k03-cifra { grid-column: 3; align-self: center; display: grid; justify-items: center; align-content: center; padding: 6px 4px; min-height: 74px; } .m3k03-cifra b { font-size: 1.375rem; line-height: 1.1; font-variant-numeric: tabular-nums; } .m3k03-cifra span { font-size: .875rem; font-weight: 400; } .m3k03-fuori { opacity: .7; }
+.m3k03-due { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; } .m3k03-due > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; } .m3k03-due > div:first-child { border-left: 5px solid var(--avviso); } .m3k03-due small, .m3k03-pacco small { font-size: .8125rem; font-weight: 700; letter-spacing: .03em; color: var(--testo-2); } .m3k03-testo { white-space: pre-line; font-size: .9375rem; line-height: 1.5; }
+
+/* scheda 3: che cosa arriva al modello, e che cosa vede il controllo */
+.m3k03-comandi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .m3k03-pacco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; } .m3k03-pacco > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; line-height: 1.4; } .m3k03-pacco .m3k03-buio { border: 1.5px dashed var(--campo); background: none; color: var(--testo-2); } .m3k03-pacco .m3k03-nascosto { background: var(--avviso-tinta); border-color: var(--avviso); } .m3k03-pacco .m3k03-nascosto small, .m3k03-nascosto { color: var(--avviso); }
+.m3k03-cita { font-size: 1.1875rem; line-height: 1.45; font-weight: 650; margin-top: 8px; } .m3k03-dodici { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 8px; max-width: 520px; } .m3k03-dodici i { height: 30px; border-radius: 6px; background: var(--verde); position: relative; } .m3k03-dodici .m3k03-segnata::after { content: ""; position: absolute; right: -3px; top: -4px; width: 13px; height: 13px; border-radius: 50%; background: var(--avviso); border: 2px solid var(--tenue); }
+.m3k03-risposta { background: var(--carta); border: 1px solid var(--bordo); border-left: 5px solid var(--verde); border-radius: 0 12px 12px 0; padding: 12px 16px; margin-top: 12px; line-height: 1.5; display: grid; gap: 6px; }
+
+/* scheda 4: ventiquattro risposte per modello */
+.m3k03-modello { margin-top: 16px; } .m3k03-venti { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; margin: 6px 0; } .m3k03-venti i { height: 26px; border-radius: 4px; background: var(--verde); } .m3k03-venti .no { background: var(--avviso); border-radius: 50%; } .m3k03-venti .ferma, .chiave i.m3k03-ferma { background: repeating-linear-gradient(135deg, var(--petrolio) 0 4px, var(--petrolio-tinta) 4px 7px); }
+
+/* scheda 5: i gruppi da mettere in ordine */
+.m3k03-ordina { display: grid; gap: 8px; margin-top: 10px; } .m3k03-ordina button { justify-content: flex-start; text-align: left; gap: 12px; font-weight: 400; line-height: 1.3; } .m3k03-ordina button:disabled { opacity: 1; background: var(--verde-chiaro); border-color: var(--verde); } .m3k03-vuoto { background: none; border: 1.5px dashed var(--campo); }
+.m3k03-esatto { padding-left: 24px; margin-top: 8px; display: grid; gap: 7px; line-height: 1.45; }
+
+/* operativa per il telefono: l'elenco da spuntare */
+.m3k03-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: .9375rem; } .m3k03-lista li { display: grid; padding-left: 26px; position: relative; line-height: 1.35; } .m3k03-lista li::before { content: ""; position: absolute; left: 0; top: 2px; width: 14px; height: 14px; border: 1.8px solid var(--verde); border-radius: 3px; } .m3k03-lista span { color: var(--testo-2); }
+
+@media (max-width: 720px) {
+  .m3k03-nove { grid-template-columns: 1fr 1fr; gap: 6px; } .m3k03-nove button { padding: 6px 8px; font-size: .9375rem; } .m3k03-due, .m3k03-comandi, .m3k03-pacco { grid-template-columns: 1fr; } .m3k03-venti { grid-template-columns: repeat(12, 1fr); } .m3k03-venti i, .m3k03-dodici i { height: 19px; } .m3k03-dodici .m3k03-segnata::after { width: 10px; height: 10px; } .m3k03-imbuto > button:not(.m3k03-cifra) { padding: 6px 9px; font-size: .875rem; } .m3k03-cifra b { font-size: 1.1875rem; }
+}
+@media (max-width: 360px) { .m3k03-posti, .m3k03-nove { grid-template-columns: 1fr; } .m3k03-imbuto { grid-template-columns: 1fr 20px 62px; } .m3k03-imbuto > button:not(.m3k03-cifra) { padding: 6px 7px; font-size: .8125rem; } .m3k03-cifra b { font-size: 1.0625rem; } }

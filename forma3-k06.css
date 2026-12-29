@@ -1,0 +1,41 @@
+/* Stili propri della forma nuova della lezione 6 del modulo 3, «Quando la causa è nelle istruzioni». Usa i colori di stile.css. */
+[id^="s32-f06-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s32-f06-"] .completa > .scorre { margin-top: 14px; } [id^="s32-f06-"] .completa > .caso { margin-top: 14px; } [id^="s32-f06-"] .completa > .caso + p { margin-top: 18px; }
+[id^="s32-f06-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; } [id^="s32-f06-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); margin-top: 10px; } [id^="s32-f06-"] .numeri { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.m3k06-scelte { margin-top: 10px; gap: 8px; } .m3k06-scelte button { min-height: 42px; padding: 7px 14px; line-height: 1.3; } [id^="s32-f06-"] .banco > .esito + .piccolo, [id^="s32-f06-"] .banco > div + .piccolo { margin-top: 10px; } [id^="s32-f06-"] .banco > p + .piccolo { margin-top: 6px; } [id^="s32-f06-"] .chiave i.q { flex: none; }
+
+/* infografica */
+.strato.acceso text.m3k06-n { font-weight: 400; }
+.m3k06-cause { display: grid; gap: 8px; } .m3k06-causa { cursor: pointer; } .m3k06-causa.m3k06-scelta { box-shadow: 0 0 0 2px var(--verde); } .m3k06-capo { display: flex; gap: 14px; align-items: center; } .m3k06-capo svg { background: #fff; border-radius: 8px; }
+.m3k06-rimedio { background: var(--verde-chiaro); border-radius: 10px; padding: 8px 12px; } .m3k06-dice { border-top: 1px solid var(--bordo); padding-top: 8px; font-size: .9375rem; } .m3k06-ordine { margin-top: 12px; }
+
+/* scheda 1: il testo scritto e quello che arriva */
+.m3k06-due { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; } .m3k06-foglio { background: var(--carta); border: 1.5px solid var(--campo); border-radius: 10px; padding: 12px; display: grid; gap: 6px; margin-top: 6px; align-content: start; min-height: 214px; } .m3k06-foglio.modello { border: 2px solid var(--petrolio); }
+.m3k06-foglio i { font-style: normal; height: 10px; border-radius: 5px; background: var(--spenta); } .m3k06-foglio i:nth-child(3n) { width: 82%; } .m3k06-foglio i.via { background: none; border: 1.5px dashed var(--bordo); }
+.m3k06-foglio i.regola:not(.via), .m3k06-foglio i.riassunto { width: 100%; height: auto; border-radius: 7px; padding: 3px 10px; font-size: .875rem; font-weight: 650; line-height: 1.4; } .m3k06-foglio i.regola:not(.via) { background: var(--verde); color: var(--su-verde); } .m3k06-foglio i.riassunto { background: var(--petrolio-tinta); padding: 14px 10px; text-align: center; font-weight: 400; }
+.m3k06-segno { display: inline-block; background: var(--verde-chiaro); border-radius: 999px; padding: 1px 12px; margin-right: 4px; } .m3k06-segno.no { background: var(--avviso-tinta); color: var(--avviso); } .m3k06-fumetto { margin-top: 8px; justify-self: start; }
+
+.m3k06-due.fogli { align-items: end; } .m3k06-unito { white-space: nowrap; }
+
+/* scheda 2: cento risposte, e il calendario delle disdette */
+.m3k06-cento { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin-top: 6px; } .m3k06-cento i { aspect-ratio: 1; border-radius: 3px; background: var(--spenta); } .m3k06-cento .no { background: var(--avviso); } .m3k06-cento .forse { background: repeating-linear-gradient(135deg, var(--avviso) 0 3px, var(--avviso-tinta) 3px 6px); }
+.m3k06-cifra { margin-top: 8px; line-height: 1.4; } .m3k06-cifra b { font-size: 1.25rem; } .m3k06-attesa { border: 1.5px dashed var(--campo); border-radius: 10px; padding: 24px 14px; margin-top: 6px; color: var(--testo-2); text-align: center; }
+.m3k06-mese { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 12px; max-width: 460px; text-align: center; font-size: .9375rem; } .m3k06-mese span { color: var(--testo-2); font-size: .875rem; } .m3k06-mese i { font-style: normal; border-radius: 7px; padding: 4px 0; color: var(--testo-2); font-variant-numeric: tabular-nums; border: 1.5px solid transparent; }
+.m3k06-mese .contato { background: var(--petrolio-tinta); color: var(--testo); border-color: var(--petrolio); } .m3k06-mese .salta { border: 1.5px dashed var(--campo); } .m3k06-mese .disdetta { background: var(--petrolio); color: var(--carta); font-weight: 700; } .m3k06-mese .inizio { background: var(--verde); color: var(--su-verde); font-weight: 700; }
+.chiave i.q.m3k06-qd { background: var(--petrolio); } .chiave i.q.m3k06-qc { background: var(--petrolio-tinta); border: 1.5px solid var(--petrolio); } .chiave i.q.m3k06-qs { background: none; border: 1.5px dashed var(--campo); } .chiave i.q.m3k06-qi { background: var(--verde); }
+
+/* scheda 3: le regole una per una */
+.m3k06-voci { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-top: 14px; } .m3k06-voci i { height: 18px; border-radius: 5px; background: var(--spenta); } .m3k06-voci .si { background: var(--verde); } .m3k06-voci .saltata { background: var(--avviso-tinta); border: 3px solid var(--avviso); }
+.m3k06-prove { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; } .m3k06-prove li { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; } .m3k06-prove .piccolo:not(:empty) { margin-top: 10px; } .m3k06-prove .piccolo b { color: var(--testo); }
+
+/* scheda 4: che cosa hanno misurato gli studi */
+.m3k06-misure { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; } .m3k06-misure li { display: grid; grid-template-columns: 28px 11rem 1fr; gap: 12px; align-items: center; background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 9px 12px; line-height: 1.4; } .m3k06-misure .dubbio { background: none; border: 2px dashed var(--campo); color: var(--testo); }
+
+/* scheda 5: la pila delle istruzioni */
+.m3k06-pila { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 5px; max-width: 460px; } .m3k06-pila li { border-radius: 9px; padding: 8px 14px; line-height: 1.4; background: var(--avviso-tinta); border: 1.5px solid var(--avviso); } .m3k06-pila .base { background: var(--carta); border-color: var(--bordo); color: var(--testo-2); } .m3k06-pila .invece { background: var(--verde-chiaro); border-color: var(--verde); } .m3k06-pila .tolto { background: none; border-style: dashed; border-color: var(--campo); color: var(--testo-2); }
+
+/* operativa per il telefono: le tre mosse in ordine */
+.m3k06-mosse { list-style: none; counter-reset: m; padding: 0; margin: 0; display: grid; gap: 4px; } .m3k06-mosse li { counter-increment: m; background: var(--tenue); border-radius: 8px; padding: 5px 12px; font-weight: 650; } .m3k06-mosse li::before { content: counter(m) "\00aa\00a0\00a0"; color: var(--testo-2); font-weight: 400; } .m3k06-mosse li:first-child { background: var(--verde); color: var(--su-verde); } .m3k06-mosse li:first-child::before { color: inherit; }
+
+@media (max-width: 720px) {
+  .m3k06-due { grid-template-columns: 1fr; } .m3k06-due.fogli { grid-template-columns: 1fr 1fr; gap: 8px; } .m3k06-foglio { padding: 9px; } .m3k06-voci { grid-template-columns: repeat(10, 1fr); } .m3k06-misure li { grid-template-columns: 28px 1fr; gap: 2px 12px; } .m3k06-misure li > span:last-child { grid-column: 2; }
+}

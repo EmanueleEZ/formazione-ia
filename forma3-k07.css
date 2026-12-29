@@ -1,0 +1,37 @@
+/* Stili propri della forma nuova della lezione 7 del modulo 3, «Quando la causa è in ciò che è già stato detto». Usa i colori di stile.css. */
+[id^="s32-f07-"] .completa > h3:first-of-type { margin-top: 8px; } [id^="s32-f07-"] .completa > .scorre { margin-top: 14px; } [id^="s32-f07-"] .completa > .scorre + p { margin-top: 18px; }
+[id^="s32-f07-"] .manopole output { white-space: nowrap; padding-left: 10px; flex: none; } [id^="s32-f07-"] .manopole { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); } [id^="s32-f07-"] .banco .pannello { margin-top: 12px; }
+.m3k07-prima { margin-top: 10px; } .m3k07-prima + p.piccolo, .m3k07-passa + .piccolo, .m3k07-prima ~ .barre + .piccolo, .m3k07-punti + .esito, [id^="s32-f07-"] .esito + .piccolo { margin-top: 12px; } [id^="s32-f07-"] .banco > div > .piccolo { margin-top: 12px; } [id^="s32-f07-"] .barre + .piccolo, [id^="s32-f07-"] .riga + .piccolo, [id^="s32-f07-"] .chiave + .piccolo { margin-top: 12px; }
+
+/* infografica: ciò che non c'entra si attenua, e la versione per il telefono */
+.m3k07-parte { cursor: pointer; outline: none; transition: opacity .15s; } .m3k07-parte.fioca { opacity: .38; } .m3k07-parte.acceso > rect:first-child { stroke: #0e4823; stroke-width: 3; } .m3k07-parte:focus-visible > rect:first-child { stroke: #1f6f8b; stroke-width: 4; }
+.m3k07-tappe { display: grid; gap: 10px; } .m3k07-tappe .freccia { height: 20px; } .m3k07-tappa { cursor: pointer; } .m3k07-tappa.scelta { box-shadow: 0 0 0 2px var(--verde); } .m3k07-capo { display: flex; gap: 10px; align-items: center; } .m3k07-capo b { font-size: 1.0625rem; line-height: 1.3; }
+.m3k07-tappa.p2 { border-left: 8px solid var(--petrolio); } .m3k07-tappa.p3 { border-left: 8px solid var(--verde); } .m3k07-tappa.p4 { border-left: 8px solid var(--petrolio); } .m3k07-poi { font-weight: 650; margin-top: 4px; } .m3k07-dice { border-top: 1px solid var(--bordo); padding-top: 8px; font-size: .9375rem; }
+.m3k07-bolle { display: grid; gap: 5px; } .m3k07-bolle span { border-radius: 10px; padding: 5px 12px; font-size: .9375rem; line-height: 1.35; } .m3k07-bolle .tua { justify-self: end; background: var(--verde-chiaro); font-weight: 650; } .m3k07-bolle .sua { justify-self: start; border: 1.5px dashed var(--campo); } .m3k07-bolle.insieme { border: 2px solid var(--verde); border-radius: 12px; padding: 7px; justify-self: end; }
+
+/* scheda 1: la conversazione sui dolci e che cosa entra nel conto */
+.m3k07-chat { display: grid; gap: 8px; margin-top: 12px; } .m3k07-chat p { max-width: 86%; border-radius: 14px; padding: 9px 14px; line-height: 1.45; } .m3k07-chat small { display: block; font-size: .8125rem; font-weight: 650; opacity: .85; }
+.m3k07-chat .tu { justify-self: end; background: var(--verde-chiaro); border-bottom-right-radius: 4px; } .m3k07-chat .lui { justify-self: start; background: var(--carta); border: 1px solid var(--bordo); border-bottom-left-radius: 4px; }
+.m3k07-conto, .m3k07-passa { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; margin-top: 12px; } .m3k07-conto > b, .m3k07-passa > b { font-size: .9375rem; } .m3k07-conto > div, .m3k07-passa > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.m3k07-conto span, .m3k07-passa span { border-radius: 10px; padding: 4px 12px; font-size: .9375rem; line-height: 1.4; } .m3k07-conto .falso, .m3k07-passa .falso { border: 1.5px dashed var(--avviso); background: var(--avviso-tinta); color: var(--avviso); } .m3k07-conto .vero, .m3k07-passa .vero { border: 1.5px solid var(--verde); background: var(--verde-chiaro); }
+.m3k07-conto .risposta { border: 1.5px solid var(--avviso); color: var(--avviso); font-weight: 650; } .m3k07-conto .giusta { background: var(--verde); color: var(--su-verde); font-weight: 650; border: 1.5px solid var(--verde); }
+.chiave i.m3k07-qf { background: var(--avviso-tinta); border: 1.5px dashed var(--avviso); }
+
+/* punti che si contano: le risposte giuste di una serie, e cento risposte */
+.m3k07-punti { display: flex; flex-wrap: wrap; gap: 5px; } .m3k07-punti i { width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--avviso); background: none; } .m3k07-punti .si { background: var(--verde); border-color: var(--verde); } .pannello + .m3k07-punti { margin-top: 14px; }
+.m3k07-file { display: grid; gap: 10px; margin-top: 12px; } .m3k07-file > div { display: grid; grid-template-columns: minmax(0, 1fr) auto 4.6rem; gap: 6px 14px; align-items: center; font-size: .9375rem; line-height: 1.4; } .m3k07-file b { text-align: right; }
+.m3k07-cento { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; margin-top: 14px; } .m3k07-cento i { aspect-ratio: 1; border-radius: 3px; background: var(--spenta); } .m3k07-cento .si { background: var(--verde); } .m3k07-cento .stima { background: color-mix(in srgb, var(--petrolio) 55%, var(--carta)); }
+.m3k07-storia { margin-top: 12px; line-height: 1.5; } .m3k07-frase { margin-top: 12px; background: var(--verde-chiaro); border-radius: 14px 14px 4px 14px; padding: 9px 14px; font-weight: 650; justify-self: start; width: fit-content; max-width: 100%; } .m3k07-frase + .manopole, .m3k07-frase[hidden] + .manopole { margin-top: 14px; }
+
+/* scheda 3: il messaggio da portare di là */
+.m3k07-tieni { display: grid; gap: 4px; margin-top: 6px; } .m3k07-tieni .spunta { font-weight: 400; margin-top: 4px; line-height: 1.4; } .m3k07-messaggio { background: var(--verde-chiaro); border-radius: 14px 14px 4px 14px; padding: 12px 16px; margin-top: 14px; display: grid; gap: 3px; line-height: 1.45; } .m3k07-messaggio small { font-size: .8125rem; font-weight: 650; }
+
+/* scheda 4: le cinque voci della memoria */
+.m3k07-voci { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 7px; } .m3k07-voci li { display: grid; grid-template-columns: minmax(0, 1fr) 6.2rem; gap: 0 12px; align-items: center; background: var(--carta); border: 1px solid var(--bordo); border-left: 6px solid var(--petrolio); border-radius: 10px; padding: 8px 10px 8px 12px; } .m3k07-voci b { line-height: 1.35; } .m3k07-voci button { grid-column: 2; grid-row: 1 / span 2; } .m3k07-voci small { grid-column: 1; font-size: .875rem; line-height: 1.4; color: var(--testo-2); }
+.m3k07-voci button { min-height: 40px; padding: 4px 8px; } .m3k07-voci .spenta { background: none; border-left-color: var(--spenta); border-style: dashed; } .m3k07-voci .spenta b { color: var(--testo-2); font-weight: 400; }
+
+@media (max-width: 720px) {
+  .m3k07-voci li { gap: 6px 10px; } .m3k07-voci button { grid-row: 1; } .m3k07-voci small { grid-column: 1 / -1; }
+  .m3k07-chat p { max-width: 94%; } .m3k07-file > div { grid-template-columns: 1fr auto; } .m3k07-file span { grid-column: 1 / -1; } .m3k07-punti i { width: 14px; height: 14px; } .m3k07-punti { gap: 4px; } .m3k07-cento { grid-template-columns: repeat(20, 1fr); gap: 2px; }
+}
+@media (max-width: 360px) { .m3k07-voci li { grid-template-columns: 1fr; } .m3k07-voci button, .m3k07-voci small { grid-column: 1; grid-row: auto; } .m3k07-voci button { order: 3; } }
