@@ -180,18 +180,19 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["Casi nuovi, decidendo prima quanti e con quale requisito, e una prova sola", true, "È una delle due strade. L'altra è un gradino di autonomia più basso, per cui 45 su 50 basta, per esempio «propone e decide una persona», e intanto si raccolgono casi."],
       ["Farlo partire al gradino «filtra», e raccogliere casi mentre lavora", false, "Raccogliere casi mentre lavora va bene, a un gradino più basso. «Filtra» decide che cosa una persona non vedrà, e prima vuole i casi mancati misurati su molti esempi rari."]]]];
 
-  M2.lezioni[11] = [TITOLO, MINUTI, () => {
+  M2.lezioni[11] = [TITOLO, MINUTI + 20, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
     return [v[0], F.rotta([["Guarda", "s31-f11-guarda"], ["Apri il cassetto", "s31-f11-prova"], ["In uso", "s31-f11-uso"], ["Porta via", "s31-f11-sintesi"], ["Mettiti alla prova", "s31-f11-verifica"]]),
       F.blocco("s31-f11-guarda", concettuale()),
       F.blocco("s31-f11-prova",
         F.scheda(1, "Prima i requisiti, poi il cassetto", "Il requisito è il risultato minimo che la prova deve dare perché lo strumento si usi, e si scrive prima. Scrivi i tuoi, poi apri.", requisiti(), v.slice(1, 11)),
-        F.scheda(2, "Due errori che non si somigliano", "Nei casi di lavoro il criterio aveva perso due urgenze, e il punteggio può recuperarle. Abbassa il cursore, e guarda quante segnalazioni in più si devono rileggere.", rilettura(), v.slice(11, 15))),
+        M2.aggiunte.requisito(2), M2.aggiunte.sfiora(3),
+        F.scheda(4, "Due errori che non si somigliano", "Nei casi di lavoro il criterio aveva perso due urgenze, e il punteggio può recuperarle. Abbassa il cursore, e guarda quante segnalazioni in più si devono rileggere.", rilettura(), v.slice(11, 15))),
       F.blocco("s31-f11-uso",
-        F.scheda(3, "Anche chi controlla si prova", "«Tanto c'è un controllo umano» è spesso la parte meno provata del sistema. Guarda quali errori si trovano, poi conta quanti ne ferma il controllo.", [trovati(), timbro()], v.slice(15, 19)),
-        F.scheda(4, "Un gradino alla volta", "Una prova può bastare per un gradino di autonomia e non per il successivo. Tocca i gradini, poi prova a cercare un errore in una coda che nessuno legge.", [gradini(v[21]), pesca()], v.slice(19, 26)),
-        F.scheda(5, "La decisione ha un limite e una data", "Cambiano il mondo, il modello, le istruzioni, e la prova invecchia. La decisione dice anche che cosa fa fermare, e quando si riguarda.", [scadenze(), uscite()], v.slice(26, 35))),
+        F.scheda(5, "Anche chi controlla si prova", "«Tanto c'è un controllo umano» è spesso la parte meno provata del sistema. Guarda quali errori si trovano, poi conta quanti ne ferma il controllo.", [trovati(), timbro()], v.slice(15, 19)),
+        F.scheda(6, "Un gradino alla volta", "Una prova può bastare per un gradino di autonomia e non per il successivo. Tocca i gradini, poi prova a cercare un errore in una coda che nessuno legge.", [gradini(v[21]), pesca()], v.slice(19, 26)),
+        F.scheda(7, "La decisione ha un limite e una data", "Cambiano il mondo, il modello, le istruzioni, e la prova invecchia. La decisione dice anche che cosa fa fermare, e quando si riguarda.", [scadenze(), uscite()], v.slice(26, 35))),
       F.blocco("s31-f11-sintesi", operativa()),
-      F.blocco("s31-f11-verifica", F.scheda(6, "Mettiti alla prova: 45 su 50", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Prima si leggono gli errori. Il requisito resta quello scritto, e per decidere servono casi nuovi o un gradino più basso.")), v[36][0], v[36][1][0])];
+      F.blocco("s31-f11-verifica", F.scheda(8, "Mettiti alla prova: 45 su 50", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Prima si leggono gli errori. Il requisito resta quello scritto, e per decidere servono casi nuovi o un gradino più basso.")), v[36][0], v[36][1][0])];
   }];
 }

@@ -190,8 +190,9 @@
       scheda(2, "Quattro parametri, e parole mai lette", "Ora le frasi lette sono quattro. Muovi il cursore e segui «i treni» e «il fiore», che non ha mai letto; poi aggiungi «il mare è».", [v[7], condivisi()], [v[4], v[5], v[6], v[8], v[9]])),
     blocco("s30-f10-vero",
       scheda(3, "L'apprendista e un modello vero", "Cambiano le dimensioni, il principio è lo stesso. Tocca i due nomi e confronta voce per voce.", confronto(), [v[10], v[11], v[12], v[13]]),
-      scheda(4, "Dopo tanti testi: come continua una frase", "Finito l'addestramento sui testi, il modello sa continuare una frase. Prova a prevedere come continua questa.", seguito(), [v[14], v[15], v[16]]),
-      scheda(5, "Nell'addestramento e nell'uso", "In una conversazione si adatta, perché cambia il testo che ha davanti. Passa da un modo all'altro e guarda che cosa si muove.", dueModi(), [v[17], v[18], v[19]])),
+      scheda(4, "Da «prevede la parola dopo» a tradurre e riassumere", "Per prevedere bene certi testi bisogna saper fare la cosa di cui parlano.", M1.schede.capacita()), /* in modello-f.js */
+      scheda(5, "Dopo tanti testi: come continua una frase", "Finito l'addestramento sui testi, il modello sa continuare una frase. Prova a prevedere come continua questa.", seguito(), [v[14], v[15], v[16]]),
+      scheda(6, "Nell'addestramento e nell'uso", "In una conversazione si adatta, perché cambia il testo che ha davanti. Passa da un modo all'altro e guarda che cosa si muove.", dueModi(), [v[17], v[18], v[19]])),
     blocco("s30-f10-sintesi", operativa()),
-    blocco("s30-f10-verifica", scheda(6, "Mettiti alla prova: le richieste dei turnisti", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", casoAPassi(PASSI, "Contano due cose: gli esempi che ha letto e ciò che è in grado di rappresentare.")), v[21][0], v[21][1][0])]; }];
+    blocco("s30-f10-verifica", scheda(7, "Mettiti alla prova: le richieste dei turnisti", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", casoAPassi(PASSI, "Contano due cose: gli esempi che ha letto e ciò che è in grado di rappresentare.")), v[21][0], v[21][1][0])]; }];
 }

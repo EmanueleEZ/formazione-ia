@@ -158,7 +158,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M2.lezioni[7] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s31-f07-guarda"], ["Prova", "s31-f07-prova"], ["Le fughe", "s31-f07-fughe"], ["Porta via", "s31-f07-sintesi"], ["Mettiti alla prova", "s31-f07-verifica"]]),
+    return [h("p", { class: "apertura" }, "I casi con cui correggi uno strumento non possono anche dirti quanto vale: a ogni ritocco le istruzioni si adattano a quelli. Per questo se ne tiene da parte un gruppo che nessuno guarda fino alla fine, e qui lo chiamiamo cassetto. La lezione spiega come si riempie, come si tiene chiuso e che cosa succede quando non lo si fa."), v[0], F.rotta([["Guarda", "s31-f07-guarda"], ["Prova", "s31-f07-prova"], ["Le fughe", "s31-f07-fughe"], ["Porta via", "s31-f07-sintesi"], ["Mettiti alla prova", "s31-f07-verifica"]]),
       F.blocco("s31-f07-guarda", concettuale()),
       F.blocco("s31-f07-prova",
         F.scheda(1, "Basta scegliere", "Otto versioni della domanda per lo sportello, tutte provate sui 110 casi difficili. Scegli la migliore su 16 casi, poi premi «Fallo duecento volte» e confronta le due barre.", v[5], [v[1], v[2], v[3], v[4], v[6]]),

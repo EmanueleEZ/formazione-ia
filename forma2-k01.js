@@ -167,7 +167,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["Quale decisione deve prendere, e quale risultato la cambierebbe", true, "È il pezzo che manca più spesso. Va scritto prima: dopo aver visto il numero, quasi ogni numero sembra sufficiente."]]]];
 
   M2.lezioni[1] = [TITOLO, MINUTI, () => { const v = vecchia().map(x => typeof x === "function" ? x() : x), difetti = righe(v[17]); return [
-    v[0], F.rotta([["Guarda", "s31-f01-guarda"], ["Com'è fatta una prova", "s31-f01-prova"], ["I due numeri", "s31-f01-numeri"], ["Porta via", "s31-f01-sintesi"], ["Mettiti alla prova", "s31-f01-verifica"]]),
+    h("p", { class: "apertura" }, "Una prova serve a sapere quanto ti puoi fidare di uno strumento prima di affidargli un lavoro. Gli dai alcuni casi di cui conosci già la risposta giusta, confronti, conti: il risultato è un voto. Questa lezione mostra i pezzi di una prova e spiega di che cosa parla quel voto."), v[0], F.rotta([["Guarda", "s31-f01-guarda"], ["Com'è fatta una prova", "s31-f01-prova"], ["I due numeri", "s31-f01-numeri"], ["Porta via", "s31-f01-sintesi"], ["Mettiti alla prova", "s31-f01-verifica"]]),
     F.blocco("s31-f01-guarda", concettuale(difetti)),
     F.blocco("s31-f01-prova",
       F.scheda(1, "Il lavoro dello sportello", "Un Comune vuole dividere le segnalazioni in due gruppi: le urgenti alla squadra reperibile, le ordinarie in coda. Decidi tu, poi guarda che cosa ha risposto l'assistente.", smista(), [v[1], v[2], v[3], v[4], v[5]]),

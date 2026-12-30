@@ -119,7 +119,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["Gli fai chiedere conferma per ogni fotografia", false, "Sarebbero 800 domande. Alla cinquantesima domanda uguale si risponde senza guardare."],
       ["Fai la copia, in un altro posto, e la apri per vedere che ci sia", true, "Prima della copia ogni errore resta. Dopo, si torna indietro."]]],
     ["Rinominare. Dove metti la fermata?", [
-      ["Ti fai dare l'elenco con il nome vecchio e quello nuovo, ne guardi venti righe, poi lo applica", true, "È una fermata di scelta, perché il criterio dei nomi lo decidi tu. Con l'elenco, rinominare si può annullare."],
+      ["Ti fai dare l'elenco con il nome vecchio e quello nuovo, ne guardi venti righe, poi lo applica", true, "È una fermata di scelta, perché il criterio dei nomi lo decidi tu. Con l'elenco, rinominare si può annullare. Quell'elenco si chiama anteprima delle modifiche, e la lezione 12 dice fino a quando vale."],
       ["Da nessuna parte: rinominare non rovina niente", false, "Si può annullare se c'è l'elenco dei nomi vecchi. E il criterio dei nomi lo decidi tu."],
       ["Glielo vieti", false, "È una parte del lavoro che gli hai chiesto, e con l'elenco si torna indietro."]]],
     ["Restano i doppioni. Come fai?", [
@@ -129,16 +129,19 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M4.lezioni[10] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s33-f10-guarda"], ["Che cosa lo ferma", "s33-f10-ferma"], ["Prima dell'azione", "s33-f10-prima"], ["Porta via", "s33-f10-sintesi"], ["Mettiti alla prova", "s33-f10-verifica"]]),
+    return [M4.apertura(10), v[0], F.rotta([["Guarda", "s33-f10-guarda"], ["Che cosa lo ferma", "s33-f10-ferma"], ["Prima dell'azione", "s33-f10-prima"], ["Da fuori", "s33-f10-fuori"], ["Porta via", "s33-f10-sintesi"], ["Mettiti alla prova", "s33-f10-verifica"]]),
       F.blocco("s33-f10-guarda", concettuale()),
       F.blocco("s33-f10-ferma",
         F.scheda(1, "Una richiesta e un blocco", "Una scuola ha telefonato, gli alunni saranno 31. Le mail ricevute sono la prova di ciò che i gruppi hanno scritto: scegli la richiesta e la difesa, e guarda le mail.", museo(), v.slice(1, 9)),
-        F.scheda(2, "Dove cede ogni gradino", "Azioni vietate, fatte in modi diversi. Poi un blocco vero che non ha tenuto.", scala(), [v.slice(10, 14), v[9]])),
+        F.scheda(2, "Dove cede ogni gradino", "Azioni vietate, fatte in modi diversi. Poi un blocco vero che non ha tenuto.", scala(), [v.slice(10, 14), v[9]]),
+        M4.daVicino(3)),
       F.blocco("s33-f10-prima",
-        F.scheda(3, "Prima, non dopo", "Nel 2026 un agente ha cancellato i dati di un'azienda in nove secondi. Quattro difese, e ognuna da sola poteva cambiare la fine.", prima(), v.slice(14, 18)),
-        F.scheda(4, "La conferma si consuma", "Un agente fa dodici domande, e tu rispondi. Poi guarda che cosa succede in una prova con tante persone, dopo cinquanta conferme.", conferma(), v.slice(18, 24)),
-        F.scheda(5, "Prova la fermata", "Finché non l'hai provato, non sai se un blocco tiene. La prova costa cinque minuti: progettala.", provala(), v.slice(24, 27))),
+        F.scheda(4, "Prima, non dopo", "Nel 2026 un agente ha cancellato i dati di un'azienda in nove secondi. Quattro difese, e ognuna da sola poteva cambiare la fine.", prima(), v.slice(14, 18)),
+        F.scheda(5, "La conferma si consuma", "Un agente fa dodici domande, e tu rispondi. Poi guarda che cosa succede in una prova con tante persone, dopo cinquanta conferme.", conferma(), v.slice(18, 24)),
+        F.scheda(6, "Prova la fermata", "Finché non l'hai provato, non sai se un blocco tiene. La prova costa cinque minuti: progettala.", provala(), v.slice(24, 27)),
+        M4.dueSensi(7)),
+      F.blocco("s33-f10-fuori", M4.ordini(8), M4.connettori(9)),
       F.blocco("s33-f10-sintesi", operativa()),
-      F.blocco("s33-f10-verifica", F.scheda(6, "Mettiti alla prova: ottocento fotografie", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Se puoi, gli dai la copia e tieni gli originali dove non arriva: a quel punto le fermate servono a lavorare bene, e il danno non è più possibile.")), v[28][0], v[28][1][0])];
+      F.blocco("s33-f10-verifica", F.scheda(10, "Mettiti alla prova: ottocento fotografie", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Se puoi, gli dai la copia e tieni gli originali dove non arriva: a quel punto le fermate servono a lavorare bene, e il danno non è più possibile.")), v[28][0], v[28][1][0])];
   }];
 }

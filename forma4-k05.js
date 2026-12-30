@@ -146,7 +146,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M4.lezioni[5] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x), D = M4.dati.attivazione;
-    return [v[0], F.rotta([["Guarda", "s33-f05-guarda"], ["Prova le descrizioni", "s33-f05-prove"], ["Cerca il guasto", "s33-f05-guasti"], ["Porta via", "s33-f05-sintesi"], ["Mettiti alla prova", "s33-f05-verifica"]]),
+    return [M4.apertura(5), v[0], F.rotta([["Guarda", "s33-f05-guarda"], ["Prova le descrizioni", "s33-f05-prove"], ["Cerca il guasto", "s33-f05-guasti"], ["Porta via", "s33-f05-sintesi"], ["Mettiti alla prova", "s33-f05-verifica"]]),
       F.blocco("s33-f05-guarda", concettuale()),
       F.blocco("s33-f05-prove",
         F.scheda(1, "Quattro descrizioni, venti richieste", "Il modello decide se aprire la skill leggendo solo nome e descrizione. Scegline una e guarda quando parte.", quattro(D), [...v.slice(1, 9), ...v.slice(26, 29)]),

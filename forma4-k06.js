@@ -134,7 +134,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M4.lezioni[6] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s33-f06-guarda"], ["Conta e leggi", "s33-f06-conta"], ["Rifai", "s33-f06-rifai"], ["Porta via", "s33-f06-sintesi"], ["Mettiti alla prova", "s33-f06-verifica"]]),
+    return [M4.apertura(6), v[0], F.rotta([["Guarda", "s33-f06-guarda"], ["Conta e leggi", "s33-f06-conta"], ["Rifai", "s33-f06-rifai"], ["Porta via", "s33-f06-sintesi"], ["Mettiti alla prova", "s33-f06-verifica"]]),
       F.blocco("s33-f06-guarda", concettuale(v[5])),
       F.blocco("s33-f06-conta",
         F.scheda(1, "Dodici settimane, due conti", "Decisioni giuste o fogli da usare: due conti sullo stesso risultato possono raccontare due storie.", dodici(), v.slice(1, 11)),

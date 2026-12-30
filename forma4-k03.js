@@ -123,7 +123,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M4.lezioni[3] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s33-f03-guarda"], ["Pesa e difendi", "s33-f03-prove"], ["Scegli il posto", "s33-f03-posto"], ["Porta via", "s33-f03-sintesi"], ["Mettiti alla prova", "s33-f03-verifica"]]),
+    return [M4.apertura(3), v[0], F.rotta([["Guarda", "s33-f03-guarda"], ["Pesa e difendi", "s33-f03-prove"], ["Scegli il posto", "s33-f03-posto"], ["Porta via", "s33-f03-sintesi"], ["Mettiti alla prova", "s33-f03-verifica"]]),
       F.blocco("s33-f03-guarda", concettuale(v[4])),
       F.blocco("s33-f03-prove",
         F.scheda(1, "Le stesse regole in tre posti", "Le regole del museo, incollate nel messaggio, nelle istruzioni permanenti o in una skill. Bastano dodici settimane per dire che un posto è migliore? Guarda.", [trePosti(M4.dati.settimana), sorteggio()], v.slice(1, 7)),

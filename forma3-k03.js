@@ -168,18 +168,19 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["I documenti: gli sarà arrivata una bozza precedente", false, "Con una bozza il testo ricevuto sarebbe diverso dal contratto. Qui è quello giusto, e contiene tutti e due i numeri."],
       ["Il modello: ha dimenticato il rinnovo", false, "Non lo sai ancora: 24 è la durata scritta nel testo. Prima del modello viene la richiesta, che costa meno controllare."]]]];
 
-  M3.lezioni[3] = [TITOLO, MINUTI, () => {
+  M3.lezioni[3] = [TITOLO, MINUTI + 10, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x), posti = righe(v[2]), gruppi = [...v[23].querySelectorAll("li")].map(l => [l.querySelector("b").textContent, l.textContent.slice(l.querySelector("b").textContent.length).trim()]);
     return [v[0], F.rotta([["Guarda la mappa", "s32-f03-guarda"], ["Lo stesso sintomo", "s32-f03-prova"], ["Che cosa sfugge", "s32-f03-sfugge"], ["Porta via", "s32-f03-sintesi"], ["Mettiti alla prova", "s32-f03-verifica"]]),
       F.blocco("s32-f03-guarda", concettuale(posti, gruppi)),
       F.blocco("s32-f03-prova",
         F.scheda(1, "Nove posti", "Lo stesso sintomo può nascere in posti molto diversi. Leggi che cosa può andare storto, e di' in quale dei nove posti sei.", abbina(posti), v.slice(1, 4)),
-        F.scheda(2, "Un sintomo, sei origini", "In tutti e sei l'assistente dà a qualcuno un importo sbagliato, con un ragionamento ordinato e un conto corretto. Qui vedi un esempio per guasto.", imbuto(), v.slice(4, 9))),
+        F.scheda(2, "Un sintomo, sei origini", "In tutti e sei l'assistente dà a qualcuno un importo sbagliato, con un ragionamento ordinato e un conto corretto. Qui vedi un esempio per guasto.", imbuto(), v.slice(4, 9)),
+        M3.aggiunte?.registro(3)), /* aggiunta del 30 dicembre 2026, in causa-h.js */
       F.blocco("s32-f03-sfugge",
-        F.scheda(3, "Il pezzo che non avevamo messo noi", "Il programma intorno e il metro ci sono capitati tutti e due, costruendo questa lezione. Cambia che cosa guarda il controllo, poi vedi che cosa fare quando non puoi guardare.", [dataNascosta(), osserva(v[15])], v.slice(9, 17)),
-        F.scheda(4, "Giusta, sbagliata, si ferma", "Un sistema che si ferma e chiede non sta sbagliando. Conta le stesse risposte in due modi, e guarda come cambia il giudizio sul modello più capace.", esiti(), v.slice(17, 21)),
-        F.scheda(5, "In che ordine si guarda", "Nove posti sono tanti: conviene partire da ciò che costa meno controllare. Al modello si arriva per ultimo, e anche lì «il modello» è ancora un'etichetta larga.", [ordina(gruppi), quattro(v[27], v[28].textContent)], v.slice(21, 29))),
+        F.scheda(4, "Il pezzo che non avevamo messo noi", "Il programma intorno e il metro ci sono capitati tutti e due, costruendo questa lezione. Cambia che cosa guarda il controllo, poi vedi che cosa fare quando non puoi guardare.", [dataNascosta(), osserva(v[15])], v.slice(9, 17)),
+        F.scheda(5, "Giusta, sbagliata, si ferma", "Un sistema che si ferma e chiede non sta sbagliando. Conta le stesse risposte in due modi, e guarda come cambia il giudizio sul modello più capace.", esiti(), v.slice(17, 21)),
+        F.scheda(6, "In che ordine si guarda", "Nove posti sono tanti: conviene partire da ciò che costa meno controllare. Al modello si arriva per ultimo, e anche lì «il modello» è ancora un'etichetta larga.", [ordina(gruppi), quattro(v[27], v[28].textContent)], v.slice(21, 29))),
       F.blocco("s32-f03-sintesi", operativa(posti)),
-      F.blocco("s32-f03-verifica", F.scheda(6, "Mettiti alla prova: 24 mesi o 36", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Si comincia dal testo ricevuto, perché una ricerca di parola divide in due l'elenco dei posti.")), v[30][0], v[30][1][1])];
+      F.blocco("s32-f03-verifica", F.scheda(7, "Mettiti alla prova: 24 mesi o 36", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Si comincia dal testo ricevuto, perché una ricerca di parola divide in due l'elenco dei posti.")), v[30][0], v[30][1][1])];
   }];
 }

@@ -168,7 +168,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M4.lezioni[4] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s33-f04-guarda"], ["Che cosa ci va", "s33-f04-dentro"], ["Come si scrive", "s33-f04-scrivi"], ["Porta via", "s33-f04-sintesi"], ["Mettiti alla prova", "s33-f04-verifica"]]),
+    return [M4.apertura(4), v[0], F.rotta([["Guarda", "s33-f04-guarda"], ["Che cosa ci va", "s33-f04-dentro"], ["Come si scrive", "s33-f04-scrivi"], ["Porta via", "s33-f04-sintesi"], ["Mettiti alla prova", "s33-f04-verifica"]]),
       F.blocco("s33-f04-guarda", concettuale()),
       F.blocco("s33-f04-dentro",
         F.scheda(1, "Una skill vera, riga per riga", "È quella del museo, usata nelle prove: circa duecento parole. Tocca una riga per sapere a che cosa serve.", skillVera(v[8]), v.slice(1, 10)),

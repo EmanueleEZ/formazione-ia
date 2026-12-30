@@ -175,11 +175,12 @@
       blocco(ID + "fasi",
         scheda(1, "Quale risposta è la migliore?", "Nella seconda fase il modello riceve coppie di risposte, con l'indicazione di quale sia la migliore. Fai tu il giudice, e guarda che cosa hai premiato.", [giudice(), unoCento()], [v[1], v[2], v[3], v[4]]),
         scheda(2, "Il premio rinforza la strada che riesce", "Nella terza fase il modello tenta molte volte problemi di cui si può verificare il risultato. Sposta il cursore, poi rendi aggirabile il controllo.", [premio(), aggirati()], [v[5], v[6], v[8]]),
-        scheda(3, "Perché scrive prima di rispondere", "Per ogni token il modello ha un numero di passaggi fissato. Dagli un problema più lungo, poi fagli scrivere i risultati intermedi.", foglio(), [v[7], v[9]])),
+        scheda(3, "Come arriva a usare un calendario", "Un modello che scrive testo può trovarti un'ora libera. Lo fa chiedendo a un programma.", M1.schede.calendario()), /* in modello-f.js */
+        scheda(4, "Perché scrive prima di rispondere", "Per ogni token il modello ha un numero di passaggi fissato. Dagli un problema più lungo, poi fagli scrivere i risultati intermedi.", foglio(), [v[7], v[9]])),
       blocco(ID + "dopo",
-        scheda(4, "I numeri si fermano", "Finito l'addestramento i numeri non cambiano più, e quello che fai dall'esterno passa dal contesto. Metti ogni azione nella scatola giusta.", scatole(), [v[10], v[11], v[12]]),
-        scheda(5, "Più spiegazioni, un controllo", "Sapere come è stato costruito aiuta a fare ipotesi, e a decidere è un controllo. Scegli un comportamento, pensa a come lo controlleresti, poi scoprilo.", ipotesi(v[15]), [v[13], v[14], v[15], v[16]])),
+        scheda(5, "I numeri si fermano", "Finito l'addestramento i numeri non cambiano più, e quello che fai dall'esterno passa dal contesto. Metti ogni azione nella scatola giusta.", scatole(), [v[10], v[11], v[12]]),
+        scheda(6, "Più spiegazioni, un controllo", "Sapere come è stato costruito aiuta a fare ipotesi, e a decidere è un controllo. Scegli un comportamento, pensa a come lo controlleresti, poi scoprilo.", ipotesi(v[15]), [v[13], v[14], v[15], v[16]])),
       blocco(ID + "sintesi", operativa()),
-      blocco(ID + "verifica", scheda(6, "Mettiti alla prova: «addestrare» sui documenti", "Un caso in tre passi, e ogni scelta riceve il suo esito. Se sbagli leggi perché, e scegli ancora.", caso(PASSI, "I numeri del modello non cambiano: i documenti vengono messi nel contesto, e puoi vedere da quale documento viene una risposta.")), v[18][0], v[18][1][1])];
+      blocco(ID + "verifica", scheda(7, "Mettiti alla prova: «addestrare» sui documenti", "Un caso in tre passi, e ogni scelta riceve il suo esito. Se sbagli leggi perché, e scegli ancora.", caso(PASSI, "I numeri del modello non cambiano: i documenti vengono messi nel contesto, e puoi vedere da quale documento viene una risposta.")), v[18][0], v[18][1][1])];
   }];
 }

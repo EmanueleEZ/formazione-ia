@@ -181,11 +181,14 @@
       blocco(ID + "prova",
         scheda(1, "Dai voti alla classifica", "Ogni parola possibile riceve un voto, e i voti diventano percentuali. Cambia frase, poi salta il secondo blocco e guarda chi passa in testa.", v[3], [v[1], v[2], v[4], v[5]]),
         scheda(2, "La temperatura", "Queste percentuali sono di un modello vero. Sposta la temperatura e guarda le barre, poi estrai venti volte e conta.", v[8], [v[6], v[7], v[9], v[10], v[11], v[12], v[13]]),
-        scheda(3, "Una parola alla volta, a volte con un piano", "Il testo esce un token alla volta, eppure in una poesia in rima la parola d'arrivo può essere già attiva a inizio verso. Tocca i tre casi.", piano(), [v[14], v[15], v[16], v[24], v[25]])),
+        scheda(3, "Una parola, un testo intero, una decisione", "Da una classifica per volta esce una frase intera. Seguine una dall'inizio, poi guarda quanto cambia la risposta secondo la domanda che fai alla classifica.", M1.schede.albero()), /* in modello-f.js */
+        scheda(4, "Una parola alla volta, a volte con un piano", "Il testo esce un token alla volta, eppure in una poesia in rima la parola d'arrivo può essere già attiva a inizio verso. Tocca i tre casi.", piano(), [v[14], v[15], v[16], v[24], v[25]])),
       blocco(ID + "sbaglia",
-        scheda(4, "Il freno, e che cosa lo toglie", "Un freno porta il modello a dire che non ha abbastanza informazioni, e un nome familiare lo toglie. Tocca i tre casi, poi guarda dove cadono le invenzioni della nostra prova.", [freno(), titoli()], [v[17], v[18], v[19], v[20], v[21]]),
-        scheda(5, "La tua opinione dentro la domanda", "Nella classifica pesa anche ciò che hai scritto tu. Fai la stessa domanda in tre modi e conta le risposte.", ragione(), [v[22], v[23]])),
+        scheda(5, "Il freno, e che cosa lo toglie", "Un freno porta il modello a dire che non ha abbastanza informazioni, e un nome familiare lo toglie. Tocca i tre casi, poi guarda dove cadono le invenzioni della nostra prova.", [freno(), titoli()], [v[17], v[18], v[19], v[20], v[21]]),
+        scheda(6, "Perché le invenzioni restano", "L'addestramento corregge molti errori, e questo resta. Le ragioni sono due, e i tipi di invenzione quattro.", M1.schede.perche()),
+        scheda(7, "Quanto vale «ne sono sicuro»", "L'assistente può scrivere quanto è sicuro. È un numero da mettere alla prova prima di usarlo.", M1.schede.sicurezza()),
+        scheda(8, "La tua opinione dentro la domanda", "Nella classifica pesa anche ciò che hai scritto tu. Fai la stessa domanda in tre modi e conta le risposte.", ragione(), [v[22], v[23]])),
       blocco(ID + "sintesi", operativa()),
-      blocco(ID + "verifica", scheda(6, "Mettiti alla prova: dieci risposte e un voto", "Un caso in tre passi, e ogni scelta riceve il suo esito. Se sbagli leggi perché, e scegli ancora.", caso(PASSI, "Il voto aiuta quando gli errori sono sparsi. Quando l'errore è la risposta più frequente, serve un controllo di natura diversa.")), v[27][0], v[27][1][0])];
+      blocco(ID + "verifica", scheda(9, "Mettiti alla prova: dieci risposte e un voto", "Un caso in tre passi, e ogni scelta riceve il suo esito. Se sbagli leggi perché, e scegli ancora.", caso(PASSI, "Il voto aiuta quando gli errori sono sparsi. Quando l'errore è la risposta più frequente, serve un controllo di natura diversa.")), v[27][0], v[27][1][0])];
   }];
 }

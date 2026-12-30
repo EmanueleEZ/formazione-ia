@@ -149,11 +149,11 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
     ["Che cosa cambi per prima cosa?", [
       ["Tolgo l'invio dagli strumenti e gli lascio solo la preparazione della bozza", true, "La bozza la prepara lui, il pulsante lo premi tu."],
       ["Riscrivo la frase più in evidenza, all'inizio delle istruzioni", false, "Resta una delle cose che il modello legge, non un controllo."],
-      ["Metto il permesso su «chiedi ogni volta»", false, "È l'alternativa, con un limite da conoscere: dopo la cinquantesima richiesta rischi di dire sì senza leggere. Ne parla la lezione 10."]]]];
+      ["Metto il permesso su «chiedi ogni volta»", false, "È l'alternativa, con un limite da conoscere: dopo la cinquantesima richiesta rischi di dire sì senza leggere. Ne parla la lezione 11."]]]];
 
   M4.lezioni[1] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x), S = M4.dati.settimana;
-    return [v[0], F.rotta([["Guarda", "s33-f01-guarda"], ["Al rallentatore", "s33-f01-giro"], ["Controlla il foglio", "s33-f01-controllo"], ["Porta via", "s33-f01-sintesi"], ["Mettiti alla prova", "s33-f01-verifica"]]),
+    return [M4.apertura(1), v[0], F.rotta([["Guarda", "s33-f01-guarda"], ["Al rallentatore", "s33-f01-giro"], ["Controlla il foglio", "s33-f01-controllo"], ["Porta via", "s33-f01-sintesi"], ["Mettiti alla prova", "s33-f01-verifica"]]),
       F.blocco("s33-f01-guarda", concettuale(S.letti)),
       F.blocco("s33-f01-giro",
         F.scheda(1, "La registrazione, un passo alla volta", "Un museo, una settimana di richieste, un foglio da preparare. Premi «Avanti» e segui chi chiede, chi esegue e che cosa si aggiunge al testo.", registrazione(S), v.slice(1, 11)),

@@ -2,13 +2,14 @@
 /* Modulo 1, «Come funziona un modello»: testi l3, l5, l6 e l9.
    Misure rifatte il 26 dicembre 2026 su Qwen3-1.7B-Base; valori in dati/misure-modello.json. */
 {
-  const { P, B, I, H, UL, OL, ax, it, tab, caso, pratica, fig, controllo } = M1, D = M1.dati;
+  const { P, B, I, H, UL, OL, ax, it, tab, caso, pratica, fig, controllo, apre } = M1, D = M1.dati;
   const BIO = "https://transformer-circuits.pub/2025/attribution-graphs/biology.html";
   const pc = x => Math.round(x * 100) + "%";
 
   M1.lezioni[3] = ["L'attenzione: come le parole si parlano", 40, () => {
     return [
-    h("p", { class: "apertura" }, "Le parole arrivano al modello una per una, ognuna con il suo punto di partenza. Il lavoro vero comincia quando si scambiano informazioni. È il meccanismo che ha reso possibili i modelli di oggi, ed è anche quello in cui nascono molti dei loro errori."),
+    apre(["L'", B("attenzione"), " è il passaggio del calcolo in cui ogni parola raccoglie informazioni dalle parole che la precedono. A ognuna dà un peso, secondo quanto le serve, e prende di più da quelle che pesano di più. Serve perché il senso di una parola dipende dalla compagnia: «pesca» vuol dire una cosa al mercato e un'altra sul lago."],
+      "Le parole arrivano al modello una per una, ognuna con il suo punto di partenza. Il lavoro vero comincia quando si scambiano informazioni. È il meccanismo che ha reso possibili i modelli di oggi, ed è anche quello in cui nascono molti dei loro errori."),
     H("Una frase che non si può completare da vicino"),
     P("«Le chiavi che mio fratello ha lasciato sul tavolo…» sono, oppure è, in cucina? Per scegliere bisogna sapere chi regge il verbo. Non è «tavolo», che è la parola più vicina, e nemmeno «fratello». È «chiavi», sette parole prima, ed è plurale. Un sistema che guarda solo le ultime parole sceglierebbe «è»."),
     P("Il verbo non c'è ancora: lo deve scrivere il modello. A preparare la scelta è quindi l'ultimo token già letto, alla fine di «tavolo», perché è da quella posizione che nascerà la parola successiva. Con l'", B("attenzione"), " quella posizione fa una domanda a tutti i token che la precedono, e a se stessa, e raccoglie informazione da quelli che rispondono meglio. Ogni posizione fa lo stesso per conto suo. Noi seguiamo l'ultima."),
@@ -43,7 +44,8 @@
   ]; }];
 
   M1.lezioni[5] = ["Dove sta quello che sa", 40, () => [
-    h("p", { class: "apertura" }, "L'attenzione sposta informazioni che sono nel testo. Ma nessuna parola di «La capitale della Francia è…» contiene «Parigi». Da qualche parte il modello la deve prendere. Dove, è una domanda a cui si sa rispondere solo in parte, e la parte che si sa spiega perché correggere un fatto è così difficile."),
+    apre(["Un modello sa delle cose che nel tuo testo non sono scritte. Le ha imparate durante l'addestramento, e stanno nei parametri. Durante il calcolo l'attenzione si alterna con un secondo passaggio. Secondo l'interpretazione più diffusa è lì che il testo viene confrontato con ciò che il modello ha imparato, e che si aggiunge quello che c'entra. In queste pagine si chiama ", B("secondo blocco"), "."],
+      "L'attenzione sposta informazioni che sono nel testo. Ma nessuna parola di «La capitale della Francia è…» contiene «Parigi». Da qualche parte il modello la deve prendere. Dove, è una domanda a cui si sa rispondere solo in parte, e la parte che si sa spiega perché correggere un fatto è così difficile."),
     H("L'altra metà di ogni strato"),
     P("Dopo l'attenzione, in ogni strato c'è un secondo blocco. Lavora su una posizione alla volta, senza guardare le altre. Confronta il suo vettore con migliaia di schemi imparati, e ogni schema riconosciuto aggiunge al vettore ciò che porta con sé. È la parte più grande del modello: nel nostro modello piccolo occupa il 61% dei parametri, l'attenzione il 20%, il vocabolario il resto."),
     P("Nella frase in miniatura l'ultima posizione, «gatto», esce dall'attenzione con 1 in «nome», −1 in «numero», 0,2 in «inizio» e 0,89 in «soggetto». Sa due cose insieme: ha appena letto un nome, e la frase parla di qualcosa di plurale. Il secondo blocco ha due schemi, uno per ciascuna combinazione possibile."),

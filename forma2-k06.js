@@ -160,7 +160,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M2.lezioni[6] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x), tra = (a, b) => v.slice(a, b + 1);
-    return [v[0], F.rotta([["Guarda", "s31-f06-guarda"], ["Confronta", "s31-f06-confronta"], ["Quanti casi", "s31-f06-quanti"], ["Porta via", "s31-f06-sintesi"], ["Mettiti alla prova", "s31-f06-verifica"]]),
+    return [h("p", { class: "apertura" }, "Confrontare due versioni di uno strumento vuol dire farle lavorare sugli stessi casi e guardare dove danno esiti diversi. Serve ogni volta che cambi qualcosa: una frase delle istruzioni, il modello, il fornitore. Una parte della differenza fra i due voti può venire dalla fortuna, e questa lezione insegna a riconoscerla."), v[0], F.rotta([["Guarda", "s31-f06-guarda"], ["Confronta", "s31-f06-confronta"], ["Quanti casi", "s31-f06-quanti"], ["Porta via", "s31-f06-sintesi"], ["Mettiti alla prova", "s31-f06-verifica"]]),
       F.blocco("s31-f06-guarda", concettuale()),
       F.blocco("s31-f06-confronta",
         F.scheda(1, "Gli stessi casi, o casi diversi", "Due versioni provate su cinquanta casi a testa: prima su casi diversi, poi sugli stessi. Ripeti la prova e guarda quanto balla il distacco.", sorteggio(), tra(1, 3)),

@@ -227,16 +227,20 @@
   /* i pezzi comuni, per le altre lezioni: ogni file forma-kNN.js li prende da qui */
   window.FORMA = { s, C, scritta, tela, numero, versoDestra, testata, scatola, salva, tavola, scheda, blocco, rotta, casoAPassi, cursore, mila, dec, quota, NS };
 
-  const spinta = v => [v[0], rotta([["Guarda", "f-guarda"], ["Prova", "f-prova"], ["Il caso vero", "f-caso"], ["Porta via", "f-sintesi"], ["Mettiti alla prova", "f-verifica"]]),
+  const spinta = v => [v[0], rotta([["Guarda", "f-guarda"], ["Prova", "f-prova"], ["Dentro il pacco", "f-dentro"], ["Il caso vero", "f-caso"], ["Porta via", "f-sintesi"], ["Mettiti alla prova", "f-verifica"]]),
     blocco("f-guarda", concettuale()),
     blocco("f-prova",
       scheda(1, "Componi il pacco", "Quel che arriva al modello non è la tua domanda: è un pacco che l'applicazione compone a ogni messaggio. Componilo tu.", componi(), [v[2], v[3], v[4], v[5]]),
       scheda(2, "Segui la conversazione", "Fra un messaggio e l'altro il modello non impara niente: l'applicazione gli rimette davanti la conversazione. Sposta il cursore.", [trePacchi(), turni()], [v[7], v[8], v[9]])),
+    blocco("f-dentro", /* le tre schede aggiunte stanno in modello-f.js */
+      scheda(3, "Un testo solo, scritto da più persone", "Nel pacco ci sono frasi di chi produce l'applicazione, tue, e di chi ha scritto i documenti. Per il modello è tutto testo, uno di seguito all'altro.", M1.schede.unTesto()),
+      scheda(4, "Che cosa arriva di un allegato", "Lo stesso foglio può arrivare al modello in forme diverse, e ogni forma ha i suoi errori.", M1.schede.allegato()),
+      scheda(5, "Quando chiede uno strumento", "Il modello scrive soltanto testo. Eppure cerca sul web, fa conti e apre file: ecco come.", M1.schede.strumento())),
     blocco("f-caso",
-      scheda(3, "Un caso vero: tre date", "Primavera 2026: Claude Code sembra peggiorato. Il modello era quello di prima. Tocca le tre date.", linea(), [v[10]]),
-      scheda(4, "Chi c'è dietro i nomi", "Due gruppi, a dicembre 2026. Ciò che sappiamo sull'interno dei modelli viene quasi tutto dal secondo.", gruppi(), [v[12], v[13], v[14]])),
+      scheda(6, "Un caso vero: tre date", "Primavera 2026: Claude Code sembra peggiorato. Il modello era quello di prima. Tocca le tre date.", linea(), [v[10]]),
+      scheda(7, "Chi c'è dietro i nomi", "Due gruppi, a dicembre 2026. Ciò che sappiamo sull'interno dei modelli viene quasi tutto dal secondo.", gruppi(), [v[12], v[13], v[14]])),
     blocco("f-sintesi", window.FORMA.mappa ? window.FORMA.mappa() : operativa()), /* la mappa che si tocca, dove forma-mappa.js è caricato */
-    blocco("f-verifica", scheda(5, "Mettiti alla prova: i verbali troppo corti", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", casoAPassi(PASSI_1)), v[16][0], v[16][1][0])];
+    blocco("f-verifica", scheda(8, "Mettiti alla prova: i verbali troppo corti", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", casoAPassi(PASSI_1)), v[16][0], v[16][1][0])];
 
   const nuova = () => {
     const v = vecchia();

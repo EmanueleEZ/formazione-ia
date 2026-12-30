@@ -183,9 +183,9 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["Di domandare al modello perché prima la ignorava", false, "Avresti una spiegazione, e il dubbio resterebbe: per sapere se le modifiche contano serve un confronto con la versione di prima."],
       ["Di far girare di nuovo la versione vecchia", true, "Forse nessuna delle tre modifiche c'entra. La versione vecchia, rilanciata oggi, è la prova di confronto."]]]];
 
-  M3.lezioni[5] = [TITOLO, MINUTI, () => {
+  M3.lezioni[5] = [TITOLO, MINUTI + 15, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s32-f05-guarda"], ["Cambia un pezzo", "s32-f05-prova"], ["Dimezza", "s32-f05-dimezza"], ["Porta via", "s32-f05-sintesi"], ["Mettiti alla prova", "s32-f05-verifica"]]),
+    return [v[0], F.rotta([["Guarda", "s32-f05-guarda"], ["Cambia un pezzo", "s32-f05-prova"], ["Dimezza", "s32-f05-dimezza"], ["Il modello, e chi prova", "s32-f05-condizioni"], ["Porta via", "s32-f05-sintesi"], ["Mettiti alla prova", "s32-f05-verifica"]]),
       F.blocco("s32-f05-guarda", concettuale()),
       F.blocco("s32-f05-prova",
         F.scheda(1, "Un pezzo per volta", "Si cambia un pezzo solo, si lascia fermo il resto, si guarda se il risultato cambia. Scegli quanti pezzi cambiare, poi guarda com'è andata con i sei guasti del centro corsi.", [sospetti(), matrice()], v.slice(1, 11)),
@@ -194,7 +194,8 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
         F.scheda(3, "Quando i sospetti sono molti", "Provarli uno per volta costa troppo, e si taglia a metà. Prova le due metà, tieni quella in cui l'errore resta, e ricomincia da lì.", [dimezza(), ripeti()], v.slice(19, 27)),
         F.scheda(4, "Quando le cause sono due", "A volte un pezzo da solo fa poco o niente, e insieme a un altro fa molto. Cambia i due testi e guarda tutte e quattro le combinazioni.", [coppia(), ripara()], v.slice(27, 32)),
         F.scheda(5, "Un guasto a caso", "Adesso l'indagine è tua. Prima di provare un intervento, leggi i pezzi e scegli il tuo sospettato.", v.slice(32, 35))),
+      F.blocco("s32-f05-condizioni", M3.aggiunte?.condizioni(6), M3.aggiunte?.affidare(7)), /* aggiunte del 30 dicembre 2026, in causa-h.js */
       F.blocco("s32-f05-sintesi", operativa()),
-      F.blocco("s32-f05-verifica", F.scheda(6, "Mettiti alla prova: tre modifiche insieme", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Si torna indietro una modifica per volta, e si fa girare di nuovo la versione vecchia: fra un mese saprete quale mossa funziona.")), v[36][0], v[36][1][0])];
+      F.blocco("s32-f05-verifica", F.scheda(8, "Mettiti alla prova: tre modifiche insieme", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Si torna indietro una modifica per volta, e si fa girare di nuovo la versione vecchia: fra un mese saprete quale mossa funziona.")), v[36][0], v[36][1][0])];
   }];
 }

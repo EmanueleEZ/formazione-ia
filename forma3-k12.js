@@ -187,9 +187,9 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["La categoria non è la caratteristica giusta", true, "Magari è la data, e gli studenti hanno restituito tutti dopo un giorno di chiusura. Si torna a dividere i casi. Se invece fosse stato un altro errore, avresti aperto una seconda scheda."],
       ["Anche gli adulti hanno diritto alla riduzione", false, "Il regolamento la prevede per studenti, over 65 e ragazzi fino a 14 anni. Se l'errore è lo stesso, la categoria non basta a spiegarlo."]]]];
 
-  M3.lezioni[12] = [TITOLO, MINUTI, () => {
+  M3.lezioni[12] = [TITOLO, MINUTI + 25, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s32-f12-guarda"], ["Indaga", "s32-f12-indaga"], ["Dimostra", "s32-f12-dimostra"], ["Porta via", "s32-f12-sintesi"], ["Mettiti alla prova", "s32-f12-verifica"]]),
+    return [v[0], F.rotta([["Guarda", "s32-f12-guarda"], ["Indaga", "s32-f12-indaga"], ["Dimostra", "s32-f12-dimostra"], ["Porta via", "s32-f12-sintesi"], ["Mettiti alla prova", "s32-f12-verifica"], ["Un agente sui file", "s32-f12-fatture"]]),
       F.blocco("s32-f12-guarda", concettuale()),
       F.blocco("s32-f12-indaga",
         F.scheda(1, "Fissare il fenomeno", "L'assistente di una biblioteca dice quanto deve chi ha restituito un libro in ritardo, e un impiegato segnala: «a volte chiede troppo». Apri i materiali che riceve, scegli la prima mossa, poi fai passare le richieste.", [v[4], v[5], v[6], inizio(), esiti()], [...v.slice(1, 4), ...v.slice(7, 12)]),
@@ -199,6 +199,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
         F.scheda(4, "Previsioni, poi prove", "L'ipotesi: la regola 7 viene applicata anche ai tre giorni gratuiti, perché l'articolo 9 li mette fra le agevolazioni. Per ogni prova scegli prima che cosa ti aspetti, poi guarda che cosa è successo.", previsioni(v[30]), v.slice(28, 36)),
         F.scheda(5, "Il rimedio, i casi nuovi, la busta", "Le strade sono almeno tre: scegline una. Poi guarda se l'ipotesi prevede quali casi nuovi sbaglieranno, e apri la busta.", [rimedi(), nuovi(v[41]), busta()], v.slice(36, 52))),
       F.blocco("s32-f12-sintesi", operativa()),
-      F.blocco("s32-f12-verifica", F.scheda(6, "Mettiti alla prova: sei adulti di troppo", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(CASO, "I casi che la spiegazione non copre si guardano da soli, prima di andare avanti. Altrimenti rischi di vedere il totale migliorare e di non accorgerti dei sei.")), v[53][0], v[53][1][1])];
+      F.blocco("s32-f12-verifica", F.scheda(6, "Mettiti alla prova: sei adulti di troppo", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(CASO, "I casi che la spiegazione non copre si guardano da soli, prima di andare avanti. Altrimenti rischi di vedere il totale migliorare e di non accorgerti dei sei.")), v[53][0], v[53][1][1]),
+      F.blocco("s32-f12-fatture", M3.aggiunte?.fatture(7))]; /* seconda indagine, aggiunta il 30 dicembre 2026, in causa-h.js */
   }];
 }

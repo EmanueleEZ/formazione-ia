@@ -2,7 +2,7 @@
 /* Modulo 1, «Come funziona un modello»: il modello in miniatura che attraversa le lezioni, «Come impara» e «Imparare dagli esempi».
    Tutti i numeri della miniatura sono calcolati qui, non scritti a mano. Prove su Claude Haiku 5.5 del 26 dicembre 2026. */
 {
-  const { P, B, I, H, UL, OL, ax, it, tab, caso, pratica, fig, controllo } = M1;
+  const { P, B, I, H, UL, OL, ax, it, tab, caso, pratica, fig, controllo, apre } = M1;
   const n1 = (x, d = 2) => { const y = Math.abs(x) < 5e-9 ? 0 : x; return (y < 0 ? "−" : "") + it(Math.abs(y), Number.isInteger(Math.round(y * 1e6) / 1e6) ? 0 : d); };
 
   /* ---- il modello in miniatura: vettori di quattro numeri [nome, numero, inizio, soggetto] ---- */
@@ -49,11 +49,12 @@
     c.addEventListener("input", m); m(); return h("div", { class: "banco" }, h("div", { class: "manopole" }, h("div", null, h("label", { for: c.id }, "Volte che ha riletto le frasi", v), c)), par, h("p", { class: "piccolo", style: "margin-top:12px" }, "Frasi lette: probabilità data al verbo giusto"), viste, h("p", { class: "piccolo", style: "margin-top:12px" }, "Frasi mai lette"), nuove, detto, h("div", { class: "riga" }, b));
   }
 
-  M1.lezioni[10] = ["Come impara", 35, () => [
-    h("p", { class: "apertura" }, "Nella lezione precedente il modello era il componente che riceve un testo e lo continua. Dentro ci sono soltanto numeri. Qui si vede da dove vengono, perché ciò che hanno imparato vale anche per frasi mai lette, e perché parlando con lui non li cambi. Quasi tutto il resto del modulo poggia su questa lezione."),
+  M1.lezioni[10] = ["Come impara", 45, () => [
+    apre(["Questa lezione parla di come un modello impara durante la sua costruzione: i numeri che ha dentro cambiano, finché le sue previsioni sbagliano di meno. Quei numeri si chiamano ", B("parametri"), ", e il periodo in cui cambiano si chiama ", B("addestramento"), ". Finito quello, restano fermi. C'è anche un altro modo di imparare, seguire gli esempi che metti nella richiesta, e lì i parametri non cambiano: lo trovi nella lezione 8."],
+      "Nella lezione precedente il modello era il componente che riceve un testo e lo continua. Dentro ci sono soltanto numeri. Qui si vede da dove vengono, perché ciò che hanno imparato vale anche per frasi mai lette, e perché parlando con lui non li cambi. Quasi tutto il resto del modulo poggia su questa lezione."),
     H("Un esercizio solo, ripetuto senza fine"),
     P("L'esercizio è indovinare come prosegue un testo. Si prende una frase vera, si copre il seguito, e il modello assegna una probabilità a ogni seguito possibile. Poi si scopre quello vero. Se gli aveva dato poca probabilità, l'errore è grande; se gliene aveva data molta, è piccolo. Nessuno prepara le risposte: le contiene il testo."),
-    P("Il modello è un calcolo molto lungo, pieno di numeri che all'inizio sono casuali. Si chiamano ", B("parametri"), ", o pesi: decidono quanto ogni cosa conta nel risultato. Imparare vuol dire una cosa precisa: ", B("usare gli errori per spostare di poco i parametri che hanno contribuito a produrli, nella direzione che li rende più piccoli"), "."),
+    P("Il modello è un calcolo molto lungo, pieno di numeri che all'inizio sono casuali. Si chiamano ", B("parametri"), ", o pesi: decidono quanto ogni cosa conta nel risultato. Durante l'addestramento imparare vuol dire una cosa precisa: ", B("usare gli errori per spostare di poco i parametri che hanno contribuito a produrli, nella direzione che li rende più piccoli"), "."),
     H("Un apprendista con quattro parametri"),
     P("Un modello vero ne ha miliardi. Il principio si vede bene con quattro. Il nostro apprendista deve scegliere fra «è» e «sono» e guarda una cosa sola, la vocale finale della parola prima: un parametro per -i, uno per -e, uno per -a, uno per -o. Un parametro alto spinge verso «sono», uno basso verso «è», zero vuol dire metà e metà."),
     P("Seguiamo la prima frase, «i gatti sono». Il parametro della -i è partito, per caso, da −1,5, che dà a «sono» il 18% di probabilità. L'errore è grande. Mancava l'82% per arrivare alla certezza: il parametro si sposta di metà di quello scarto, 0,41, e sale a −1,09. Alla stessa domanda ora «sono» vale il 25%. Un passo piccolo, da ripetere."),
@@ -77,7 +78,8 @@
   ]];
 
   M1.lezioni[11] = ["Imparare dagli esempi che gli dai", 35, () => [
-    h("p", { class: "apertura" }, "I parametri stanno fermi, eppure bastano quattro esempi in una richiesta perché un modello applichi una convenzione che ieri non esisteva. È la capacità che più di ogni altra lo rende utile nel lavoro, e ha un difetto poco conosciuto: gli esempi dicono meno di quanto credi."),
+    apre("In una richiesta puoi mettere, prima del caso nuovo, alcuni casi già risolti. Il modello li legge e tratta il caso nuovo allo stesso modo. Anche questo si chiama imparare, ma succede tutto nel testo che ha davanti: i parametri non cambiano, e senza gli esempi l'effetto finisce.",
+      "I parametri stanno fermi, eppure bastano quattro esempi in una richiesta perché un modello applichi una convenzione che ieri non esisteva. È la capacità che più di ogni altra lo rende utile nel lavoro, e ha un difetto poco conosciuto: gli esempi dicono meno di quanto credi."),
     H("Il primo gradino: copiare"),
     P("Abbiamo inventato 30 cognomi e li abbiamo messi in frasi come questa: «Il mio vicino si chiama Scodugoli. Ieri al bar ho incontrato il signor Sc…». Il modello, Qwen3 da 1,7 miliardi di parametri, vede il primo pezzo del cognome e deve indovinare il secondo. Senza la prima frase la probabilità media del pezzo giusto è 0,1%. Con la prima frase è 97%."),
     P("Lo fanno alcune teste di attenzione: cercano più indietro un punto uguale a quello in cui si trovano, e rendono probabile ciò che lì veniva dopo. Spegnendone sei la probabilità scende all'83%; sei teste di confronto, negli stessi strati, la portano a 94%. Il meccanismo c'è, e non è il solo a fare quel lavoro.", fonte("Olsson e altri, 2022", ax("2209.11895"))),

@@ -1,7 +1,7 @@
 "use strict";
 /* Modulo 1, «Come funziona un modello»: testi l7 e l8. */
 {
-  const { P, B, I, H, UL, OL, ax, it, tab, caso, pratica, fig, controllo } = M1;
+  const { P, B, I, H, UL, OL, ax, it, tab, caso, pratica, fig, controllo, apre } = M1;
   const BIO = "https://transformer-circuits.pub/2025/attribution-graphs/biology.html";
 
   /* temperatura su una distribuzione vera: i dieci seguiti più probabili di una frase */
@@ -11,7 +11,7 @@
     const estrai = () => { const r = []; for (let i = 0; i < 20; i++) { let x = Math.random(), t = "un altro"; for (const s of ora.singole) if ((x -= s.p) < 0) { t = nomeToken(s.t); break; } r.push(t); } const k = new Map(); r.forEach(x => k.set(x, (k.get(x) || 0) + 1)); e.textContent = "Venti estrazioni: " + [...k].sort((a, z) => z[1] - a[1]).map(([x, n]) => x + " " + n).join(", ") + "."; };
     c.addEventListener("input", m); m(); return h("div", { class: "banco" }, P("«" + d.frase + "…»"), h("div", { class: "manopole" }, h("div", null, h("label", { for: c.id }, "Temperatura", v), c)), b, h("div", { class: "riga" }, h("button", { class: "primo", onclick: estrai }, "Estrai venti volte")), e);
   }
-  M1.lezioni[7] = ["Dalla probabilità alla parola", 40, () => [
+  M1.lezioni[7] = ["Dalla probabilità alla parola", 65, () => [
     h("p", { class: "apertura" }, "Alla fine di tutti i calcoli il modello non ha una risposta. Ha una classifica: per ogni token del vocabolario, quanto è probabile che venga dopo. Il modo in cui dalla classifica si passa a una parola spiega perché risponde ogni volta in modo diverso, perché sbaglia con tono sicuro, e perché a volte sa dire che non sa."),
     H("Dall'ultimo vettore ai voti"),
     P("Riprendiamo la frase in miniatura. Dopo l'attenzione e il secondo blocco, il vettore dell'ultima posizione vale 0,11 in «nome», −1 in «numero», 0,2 in «inizio» e 2,67 in «soggetto». Ogni parola possibile ha a sua volta un vettore, e il suo voto dice quanto i due vanno d'accordo. «Sono» guarda la casella soggetto: 2,67. «È» la guarda al contrario: −2,67. «Nero» cerca un nome singolare appena letto: 0,11 più 1, cioè 1,11. La funzione già vista per l'attenzione trasforma i voti in percentuali."),
@@ -48,8 +48,9 @@
       ["Per ridurre gli errori un tecnico propone di chiedere la risposta dieci volte e tenere quella più frequente. In quali casi funziona, e in quali peggiora la situazione?", "Funziona quando gli errori sono sparsi: se il modello sa la risposta e ogni tanto inciampa, la più frequente è quella giusta. Aiuta anche a misurare l'incertezza, perché dieci risposte diverse dicono che non bisogna fidarsi di nessuna. Non funziona quando l'errore è più frequente della risposta giusta. Con un errore al 60% e una sola alternativa, su dieci risposte l'errore ha la maggioranza circa 63 volte su cento, e altre 20 finisce in parità: il voto lo premia molto più spesso di quanto lo corregga, e lo rende più credibile. È il caso della trama inventata, raccontata cinque volte su cinque. Serve allora un controllo di natura diversa: una fonte, un calcolo, una persona."])
   ]];
 
-  M1.lezioni[8] = ["Come si costruisce un assistente", 40, () => [
-    h("p", { class: "apertura" }, "Nella lezione 2 abbiamo lasciato un modello che continua testi e non ha nessuna voglia di aiutare. Per farne un assistente che rifiuta una richiesta, ragiona per dieci minuti e usa un calendario servono altre fasi. Ognuna aggiunge una capacità e tende a lasciare un difetto."),
+  M1.lezioni[8] = ["Come si costruisce un assistente", 45, () => [
+    apre("Un assistente è un modello che, davanti a una richiesta, si comporta come chi vuole aiutarti: risponde, chiede un chiarimento, a volte rifiuta. Non nasce così. Dopo aver imparato a prevedere testi passa per altri addestramenti, in cui i suoi parametri cambiano ancora: prima con esempi di buone risposte, poi con problemi da risolvere. Conoscerli aiuta a capire da dove vengono certe abitudini.",
+      "Nella lezione 2 abbiamo lasciato un modello che continua testi e non ha nessuna voglia di aiutare. Per farne un assistente che rifiuta una richiesta, ragiona per dieci minuti e usa un calendario servono altre fasi. Ognuna aggiunge una capacità e tende a lasciare un difetto."),
     P("Le fasi che seguono sono procedimenti comuni. I produttori li combinano in modi diversi: c'è chi ne dichiara quattro, chi addestra modelli specializzati e poi li fonde in uno, chi insegna a un modello piccolo a imitare uno grande. La prima fase, prevedere testi, è la sola uguale per tutti.", fonte("Qwen, 2025", ax("2505.09388")), fonte("DeepSeek, 2026", ax("2606.19348"))),
     H("Seconda fase: comportarsi da assistente"),
     P("Si mostrano al modello conversazioni ben fatte, scritte o scelte da persone, e coppie di risposte con l'indicazione di quale sia la migliore. Sono poche rispetto a prima: per MinervaE 3,4 milioni di conversazioni e 181 mila coppie. L'effetto però è enorme. Nel 2022 le persone preferivano le risposte di un modello da 1,3 miliardi di parametri addestrato così a quelle di uno cento volte più grande fermo alla sola previsione dei testi.", fonte("Ouyang e altri, 2022", ax("2203.02155"))),

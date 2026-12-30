@@ -1,0 +1,34 @@
+/* Stili di causa-h.js: introduzione, parti aggiunte e scheda pratica del modulo 3. Usa i colori di stile.css; ogni classe comincia con m3h-. */
+.lezione h2.m3h-parte { font-size: 1.5rem; margin: 40px 0 12px; }
+.m3h-stacco { margin-top: 44px; padding-top: 4px; border-top: 1px solid var(--bordo); }
+.scheda > .m3h-testo { margin-top: 16px; } .m3h-testo > ul, .m3h-testo > ol { padding-left: 22px; margin: 12px 0; max-width: 66ch; line-height: 1.6; } .m3h-testo li { margin-top: 8px; }
+.m3h-testo > .scorre { margin-top: 14px; } .m3h-testo > ul + p, .m3h-testo > ol + p, .m3h-testo > .scorre + p { margin-top: 16px; }
+.m3h-nota { margin-top: 12px; } .m3h-scelte { gap: 8px; margin-top: 10px; } .m3h-scelte button { min-height: 42px; padding: 7px 14px; } .m3h-voce { margin-top: 14px; }
+.m3h-domanda { margin-top: 20px; } .m3h-testo-copia { margin-top: 8px; line-height: 1.55; }
+.m3h-intro > .tavola-f + .scorre { margin-top: 18px; }
+
+/* il registro diviso per gruppi */
+.m3h-gruppi { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 14px; }
+.m3h-gruppi > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; } .m3h-gruppi b { line-height: 1.3; } .m3h-gruppi small { color: var(--testo-2); font-size: .875rem; }
+.m3h-casi { display: flex; flex-wrap: wrap; gap: 4px; } .m3h-casi i { font-style: normal; font-size: .8125rem; font-weight: 650; min-width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: var(--petrolio-tinta); }
+
+/* registrazioni */
+.m3h-righe, .m3h-traccia { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 5px; }
+.m3h-righe li { display: grid; grid-template-columns: 5rem 1fr; gap: 10px; background: var(--carta); border: 1px solid var(--bordo); border-left: 4px solid var(--verde); border-radius: 8px; padding: 7px 12px; font-size: .9375rem; line-height: 1.45; } .m3h-righe time { color: var(--testo-2); font-variant-numeric: tabular-nums; }
+.m3h-righe .rumore { border-left-color: var(--spenta); color: var(--testo-2); } .m3h-righe .frase { border-left-color: var(--petrolio); } .m3h-righe + .piccolo { margin-top: 8px; }
+.m3h-traccia button, .m3h-traccia li > div { width: 100%; display: grid; justify-items: start; gap: 2px; text-align: left; background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 9px 14px; font-size: .9375rem; font-weight: 400; line-height: 1.45; }
+.m3h-traccia .prima > div { background: none; border-style: dashed; color: var(--testo-2); } .m3h-traccia button.no { background: var(--avviso-tinta); border-color: var(--avviso); } .m3h-traccia button.si { background: var(--verde-chiaro); border-color: var(--verde); } .m3h-ora { font-size: .8125rem; color: var(--testo-2); font-variant-numeric: tabular-nums; }
+
+/* materiali della fattura */
+.m3h-carta { background: var(--carta); border: 1px solid var(--campo); border-radius: 8px; padding: 16px 18px; margin-top: 14px; max-width: 420px; display: grid; gap: 6px; } .m3h-carta p { line-height: 1.5; } .m3h-carta mark { background: var(--avviso-tinta); color: var(--avviso); border-radius: 4px; padding: 1px 5px; font-weight: 650; }
+.m3h-timbro { display: inline-block; transform: rotate(-6deg); border: 2px solid var(--petrolio); color: var(--petrolio); border-radius: 5px; padding: 1px 8px; margin-left: 8px; font-weight: 700; letter-spacing: .05em; }
+
+/* confronto a condizioni controllate, e il netto */
+.lezione .m3h-diverso th, .lezione .m3h-diverso td { background: var(--avviso-tinta); font-weight: 650; }
+.m3h-netto { margin-top: 14px; font-size: 1.25rem; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; } .m3h-netto span { font-size: .9375rem; border-radius: 999px; padding: 3px 12px; font-weight: 650; } .m3h-ok { background: var(--verde-chiaro); } .m3h-ko { background: var(--avviso-tinta); color: var(--avviso); } .m3h-netto + .scorre { margin-top: 12px; }
+
+/* scheda pratica */
+.m3h-op { background: var(--carta); margin-bottom: 16px; } .m3h-op > .guida { margin-top: 10px; } .m3h-op > .piccolo { margin-top: 12px; } .m3h-op .scheda-capo h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; } .m3h-op .pannello { border: 0; padding: 0; margin-top: 16px; gap: 14px; }
+.m3h-comandi { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; } .m3h-comandi li { display: grid; gap: 2px; justify-items: start; } .m3h-comandi span { line-height: 1.45; }
+.m3h-pratica code { font-family: ui-monospace, Consolas, monospace; font-size: .9375rem; background: var(--petrolio-tinta); border-radius: 6px; padding: 2px 8px; overflow-wrap: anywhere; } .m3h-pratica .avviso p + p { margin-top: 10px; }
+@media (max-width: 720px) { .m3h-righe li { grid-template-columns: 1fr; gap: 0; } .m3h-op .pannello { gap: 2px; } .m3h-op .pannello dd { margin-bottom: 14px; } }

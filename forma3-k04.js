@@ -151,18 +151,19 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["Faccio rifare la somma a un programma, con il risultato scritto accanto al totale", true, "Così il controllo diventa qualcosa che si può vedere."],
       ["Gli chiedo di verificare con più attenzione", false, "Avresti un'altra frase al posto di questa. Serve qualcosa che si possa vedere, come una somma rifatta accanto al totale."]]]];
 
-  M3.lezioni[4] = [TITOLO, MINUTI, () => {
+  M3.lezioni[4] = [TITOLO, MINUTI + 10, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x), passi = [...v[23].querySelectorAll("li")].map(l => l.textContent);
     return [v[0], F.rotta([["Guarda il caso", "s32-f04-guarda"], ["Che cosa vale", "s32-f04-prova"], ["Leggi una traccia", "s32-f04-leggi"], ["Porta via", "s32-f04-sintesi"], ["Mettiti alla prova", "s32-f04-verifica"]]),
       F.blocco("s32-f04-guarda", concettuale()),
       F.blocco("s32-f04-prova",
         F.scheda(1, "Che cosa deve contenere", "Di solito si conserva quello che il sistema ha detto: serve anche quello che aveva davanti. Tocca i pulsanti, e guarda quanto cambia.", misure(), [...v.slice(1, 5), v[28], v[29]]),
-        F.scheda(2, "Il primo errore non è sempre la causa", "La regola «risali al primo passaggio debole» è buona, e da sola inganna. Scegli quale tappa è stata rotta, e guarda che cosa rispondeva la regola.", regola(), v.slice(5, 13)),
-        F.scheda(3, "Il racconto e i fatti", "Nella traccia convivono le azioni e le frasi con cui il modello le racconta, e valgono in modo diverso. Prova a dire chi ha usato lo strumento, poi apri le registrazioni.", racconto(), v.slice(13, 16))),
+        M3.aggiunte?.registrazione(2), /* aggiunta del 30 dicembre 2026, in causa-h.js */
+        F.scheda(3, "Il primo errore non è sempre la causa", "La regola «risali al primo passaggio debole» è buona, e da sola inganna. Scegli quale tappa è stata rotta, e guarda che cosa rispondeva la regola.", regola(), v.slice(5, 13)),
+        F.scheda(4, "Il racconto e i fatti", "Nella traccia convivono le azioni e le frasi con cui il modello le racconta, e valgono in modo diverso. Prova a dire chi ha usato lo strumento, poi apri le registrazioni.", racconto(), v.slice(13, 16))),
       F.blocco("s32-f04-leggi",
-        F.scheda(4, "Quando la traccia è lunga", "Puoi cercare il valore sbagliato, confrontare con una traccia riuscita, o farla leggere a un modello. In questo caso conviene sapere dove è cieco, e chiedere prove e non opinioni.", [tempi(), componi()], v.slice(16, 21)),
-        F.scheda(5, "Una traccia letta per intero", "Ventiquattro passaggi, e un resoconto che non torna. Trova il punto in cui il lavoro devia: puoi cercare un valore, o toccare il passaggio che sospetti.", traccia(passi, v[25]), v.slice(21, 28))),
+        F.scheda(5, "Quando la traccia è lunga", "Puoi cercare il valore sbagliato, confrontare con una traccia riuscita, o farla leggere a un modello. In questo caso conviene sapere dove è cieco, e chiedere prove e non opinioni.", [tempi(), componi()], v.slice(16, 21)),
+        F.scheda(6, "Una traccia letta per intero", "Ventiquattro passaggi, e un resoconto che non torna. Trova il punto in cui il lavoro devia: puoi cercare un valore, o toccare il passaggio che sospetti.", traccia(passi, v[25]), v.slice(21, 28))),
       F.blocco("s32-f04-sintesi", operativa()),
-      F.blocco("s32-f04-verifica", F.scheda(6, "Mettiti alla prova: il preventivo sbagliato", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Restano due lavori: capire perché al 5 la riga entra due volte, forse perché compare in due file, e trasformare il 6 in qualcosa che si possa vedere.")), v[31][0], v[31][1][1])];
+      F.blocco("s32-f04-verifica", F.scheda(7, "Mettiti alla prova: il preventivo sbagliato", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Restano due lavori: capire perché al 5 la riga entra due volte, forse perché compare in due file, e trasformare il 6 in qualcosa che si possa vedere.")), v[31][0], v[31][1][1])];
   }];
 }

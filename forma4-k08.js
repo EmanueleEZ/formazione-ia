@@ -85,7 +85,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   /* scheda 4: i quattro lavori della tabella, le tre domande, i tre numeri che circolano */
   const DOMANDE = ["I pezzi si possono fare in qualunque ordine?", "Che cosa deve sapere ognuno di quello che fanno gli altri?", "Il materiale sta comodo in una conversazione?"];
-  const DECIDE = [[0, "Sì, in qualunque ordine: i tre pezzi non si aspettano.", "Studio di Google e del MIT, con un coordinatore che divide."], [0, "No: ogni passo dipende dal precedente.", "Studio di Google e del MIT, con un coordinatore che divide."], [2, "No: è troppo materiale per una conversazione sola.", "Un modello solo e un compito costruito apposta. Undici registri giusti su cento sono pochi in ogni caso."], [2, "Con centinaia di file, divisi ne aprono e ne leggono una parte più grande.", "È lo studio dei resoconti, che torna nella lezione 11."]];
+  const DECIDE = [[0, "Sì, in qualunque ordine: i tre pezzi non si aspettano.", "Studio di Google e del MIT, con un coordinatore che divide."], [0, "No: ogni passo dipende dal precedente.", "Studio di Google e del MIT, con un coordinatore che divide."], [2, "No: è troppo materiale per una conversazione sola.", "Un modello solo e un compito costruito apposta. Undici registri giusti su cento sono pochi in ogni caso."], [2, "Con centinaia di file, divisi ne aprono e ne leggono una parte più grande.", "È lo studio dei resoconti, che torna nella lezione 13."]];
   const TUO = [["I pezzi si possono fare in qualunque ordine?", ["Sì", "No, si aspettano"], ["I pezzi non si aspettano: è un motivo per provare a dividere.", "Se il secondo aspetta il primo, dividere aggiunge un passaggio. Può convenire lo stesso quando il materiale è troppo per una conversazione sola."]], ["Quanto deve sapere ognuno di quello che fanno gli altri?", ["Poco", "Molto"], ["Fra una parte e l'altra passa poca informazione: qui si può tagliare.", "Il taglio è nel posto sbagliato."]], ["Il materiale sta comodo in una conversazione?", ["Sì", "No"], ["Allora non serve dividere per leggere tutto.", "Dividere serve anche solo a leggere tutto."]]];
   const BARRE = [[["la stima dalle registrazioni", 17, "17 volte"], ["gli esiti dei compiti", 1.3, "1,1-1,3 volte"]], [["i token di una chat", 1, "1"], ["quelli di un sistema così", 15, "circa 15 volte"]], null];
   function dividere(tabella, numeri) {
@@ -155,7 +155,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M4.lezioni[8] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s33-f08-guarda"], ["I due giri", "s33-f08-giri"], ["Se dividere", "s33-f08-dividere"], ["Porta via", "s33-f08-sintesi"], ["Mettiti alla prova", "s33-f08-verifica"]]),
+    return [M4.apertura(8), v[0], F.rotta([["Guarda", "s33-f08-guarda"], ["I due giri", "s33-f08-giri"], ["Se dividere", "s33-f08-dividere"], ["Porta via", "s33-f08-sintesi"], ["Mettiti alla prova", "s33-f08-verifica"]]),
       F.blocco("s33-f08-guarda", concettuale()),
       F.blocco("s33-f08-giri",
         F.scheda(1, "Sessanta mail, tre modi", "Otto mesi diversi, ognuno fatto in tre modi. Scegli il giro e il mese.", treModi(v[3]), v.slice(1, 6)),

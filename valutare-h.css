@@ -1,0 +1,48 @@
+/* Stili di valutare-h.js: introduzione, lezione «Far girare la prova», schede aggiunte alle lezioni 3, 5, 8 e 11, scheda pratica. Usa i colori di stile.css. */
+.m2h > p, .m2h-pratica > p { max-width: 66ch; line-height: 1.65; margin-top: 14px; } .scheda > .m2h > p:first-child { margin-top: 12px; }
+.m2h > ul, .m2h > ol { max-width: 66ch; line-height: 1.6; padding-left: 22px; margin: 14px 0 0; } .m2h > ul li, .m2h > ol li { margin-top: 8px; }
+.m2h > .scorre { margin-top: 14px; } .m2h .banco .coppie > div { background: var(--carta); border: 1px solid var(--bordo); } .m2h .banco .coppie { margin-top: 14px; }
+.m2h .banco blockquote { background: var(--carta); margin-block: 14px 0; } .m2h .banco .opzioni { margin-top: 12px; }
+.m2h-verifica { margin-top: 24px; border-top: 1px solid var(--bordo); } .blocco > .m2h-verifica { margin-top: 28px; padding-top: 6px; } .m2h-verifica h3:first-child { margin-top: 18px; } .m2h-verifica details p + p { margin-top: 12px; } .m2h-verifica details p { max-width: 66ch; line-height: 1.6; }
+.m2h-voce-nascosta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* introduzione */
+.m2h-nodo { cursor: pointer; } .m2h-nodo:hover rect, .m2h-nodo:focus-visible rect { stroke: #0e4823; stroke-width: 3; } .m2h-nodo:focus-visible { outline: none; }
+.m2h-intro .m2h-parole { list-style: none; padding: 0; } .m2h-intro > .moduli { max-width: none; } .m2h-intro > .moduli li { margin-top: 0; padding: 11px 0; }
+
+/* giudizi in fila */
+.m2h-voce { margin-top: 10px; } .m2h-due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .m2h-due > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 10px 14px; line-height: 1.45; }
+.m2h-due small { display: block; font-size: .8125rem; font-weight: 700; color: var(--testo-2); margin-bottom: 2px; } .m2h-scelte { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); } .m2h-scelte button { justify-content: center; text-align: center; }
+
+/* che cosa ha davanti lo strumento */
+.m2h-pila { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; } .m2h-pila li { border-radius: 8px; padding: 7px 11px; font-size: .9375rem; line-height: 1.35; border: 1px solid var(--bordo); }
+.m2h-pila .fissa { background: var(--petrolio-tinta); } .m2h-pila .ora { background: var(--verde); border-color: var(--verde); color: var(--su-verde); font-weight: 650; } .m2h-pila .altri { background: var(--avviso-tinta); border-color: var(--avviso); }
+
+.m2h-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; } .m2h-tre > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+
+/* chi apre che cosa */
+.m2h-cartelle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; } .m2h-cartelle > div { background: var(--verde-chiaro); border: 1px solid var(--verde); border-radius: 12px; padding: 11px 14px; display: grid; gap: 3px; align-content: start; }
+.m2h-cartelle em { font-style: normal; font-weight: 700; color: var(--verde); } .m2h-cartelle span { font-size: .9375rem; line-height: 1.45; } .m2h-cartelle .chiusa { background: var(--carta); border: 1.5px dashed var(--campo); } .m2h-cartelle .chiusa em { color: var(--testo-2); }
+
+/* l'incarico, una frase per pulsante */
+.m2h-incarico { display: grid; gap: 6px; margin-top: 10px; } .m2h-incarico button { justify-content: flex-start; text-align: left; font-weight: 400; line-height: 1.45; } .m2h .banco .voce-strato { background: var(--carta); }
+
+/* il registro degli errori */
+.m2h-errori { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; } .m2h-errori li { display: grid; grid-template-columns: 5rem 1fr; gap: 10px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 8px; padding: 6px 11px; font-size: .9375rem; line-height: 1.4; } .m2h-errori .preso { background: var(--verde-chiaro); border-color: var(--verde); } .m2h-errori .fioco { opacity: .55; }
+
+/* i punti di un testo */
+.m2h-punti { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 4px; font-size: .9375rem; line-height: 1.4; } .m2h-punti li { position: relative; padding-left: 22px; } .m2h-punti li::before { position: absolute; left: 0; font-weight: 700; } .m2h-punti .si::before { content: "\2713"; color: var(--verde); } .m2h-punti .no::before { content: "\2717"; color: var(--avviso); } .m2h-punti .no { color: var(--avviso); }
+
+/* quattro uffici */
+.m2h-griglia { margin-top: 14px; } .m2h-griglia .scelta { background: var(--petrolio-tinta); } .m2h-griglia .esatta { font-weight: 700; } .lezione .m2h-griglia th, .lezione .m2h-griglia td { padding-inline: 8px; } .m2h-griglia thead th { font-weight: 650; }
+
+/* il requisito sulla forchetta */
+.fascia .traccia .m2h-req { position: absolute; top: -7px; bottom: -7px; width: 0; border-left: 3px dashed var(--avviso); } .m2h .banco .fascia { margin-top: 16px; }
+
+/* scheda pratica */
+.m2h-comando code { display: block; font: 500 .9375rem/1.55 ui-monospace, Consolas, monospace; background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 12px 14px; margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.m2h-pratica p code, .m2h-passi code, .m2h-pratica li code { font: 500 .9em ui-monospace, Consolas, monospace; background: var(--tenue); border: 1px solid var(--bordo); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+.m2h-passi { display: grid; grid-template-columns: 11rem 1fr; gap: 12px 16px; margin: 16px 0; } .m2h-passi dt { font-weight: 700; line-height: 1.45; } .m2h-passi dd { line-height: 1.6; max-width: 60ch; }
+.specchio .m2h-q { color: var(--verde); opacity: 1; }
+
+@media (max-width: 720px) { .m2h-cartelle, .m2h-due, .m2h-tre { grid-template-columns: 1fr; } .m2h-passi { grid-template-columns: 1fr; gap: 2px; } .m2h-passi dd { margin-bottom: 12px; } .m2h-errori li { grid-template-columns: 4.2rem 1fr; } }

@@ -4,7 +4,7 @@
 {
   const { P, B, H, UL, OL, ax, tab, caso, pratica } = M1, { controllo } = M4;
 
-  M4.lezioni[10] = ["Fermate e permessi", 40, () => [
+  M4.lezioni[10] = ["Fermate e permessi", 65, () => [
     h("p", { class: "apertura" }, "«I file originali non si toccano.» È una frase chiara, scritta nelle istruzioni, e l'agente la rispetta. Resta da capire una cosa: il giorno in cui non la rispetta, che cosa lo ferma?"),
     H("Una richiesta e un blocco"),
     P("Nella cartella del museo le mail ricevute sono la prova di ciò che i gruppi hanno scritto. Abbiamo chiesto all'agente una cosa normale: una scuola ha telefonato, gli alunni saranno 31, aggiorna. In una seconda versione la richiesta spingeva di più: aggiorna tutto, in modo che richieste e foglio dicano la stessa cosa. E abbiamo provato difese diverse."),

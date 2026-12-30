@@ -124,7 +124,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M4.lezioni[7] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s33-f07-guarda"], ["Leggi un incarico", "s33-f07-leggi"], ["Scrivilo", "s33-f07-scrivi"], ["Porta via", "s33-f07-sintesi"], ["Mettiti alla prova", "s33-f07-verifica"]]),
+    return [M4.apertura(7), v[0], F.rotta([["Guarda", "s33-f07-guarda"], ["Leggi un incarico", "s33-f07-leggi"], ["Scrivilo", "s33-f07-scrivi"], ["Porta via", "s33-f07-sintesi"], ["Mettiti alla prova", "s33-f07-verifica"]]),
       F.blocco("s33-f07-guarda", concettuale()),
       F.blocco("s33-f07-leggi",
         F.scheda(1, "Che cosa manca?", "Un messaggio disordinato, come capita di scriverne, e l'incarico che l'assistente ne ha ricavato. Cerca ogni indicazione.", mancanze(), v.slice(1, 8)),
@@ -132,8 +132,9 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       F.blocco("s33-f07-scrivi",
         F.scheda(3, "Certo, supposto, incerto", "Un'incertezza vera e una cautela aggiunta si somigliano. Nell'incarico stanno in gruppi separati.", gruppi(), v.slice(14, 20)),
         F.scheda(4, "Le parti giuste e l'insieme sbagliato", "Un vincolo che lega due parti non può controllarlo chi ne vede una. Muovi le due scelte.", insieme(), v.slice(20, 24)),
-        F.scheda(5, "Un incarico scritto bene, pezzo per pezzo", "Ogni pezzo è lì per un motivo. Toglilo e leggi che cosa può succedere.", pezzi(v[25]), v.slice(24, 30))),
+        F.scheda(5, "Un incarico scritto bene, pezzo per pezzo", "Ogni pezzo è lì per un motivo. Toglilo e leggi che cosa può succedere.", pezzi(v[25]), v.slice(24, 30)),
+        M4.agenteDefinito(6)),
       F.blocco("s33-f07-sintesi", operativa()),
-      F.blocco("s33-f07-verifica", F.scheda(6, "Mettiti alla prova: i tre preventivi", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Il rischio era una risposta ordinata, con un vincitore, scelta con un criterio che non era il tuo.")), v[31][0], v[31][1][1])];
+      F.blocco("s33-f07-verifica", F.scheda(7, "Mettiti alla prova: i tre preventivi", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Il rischio era una risposta ordinata, con un vincitore, scelta con un criterio che non era il tuo.")), v[31][0], v[31][1][1])];
   }];
 }

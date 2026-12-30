@@ -153,7 +153,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M4.lezioni[2] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x), W = settimane(M4.dati.insolite);
-    return [v[0], F.rotta([["Guarda", "s33-f02-guarda"], ["Cerca l'errore", "s33-f02-errori"], ["Dividi il lavoro", "s33-f02-divisione"], ["Porta via", "s33-f02-sintesi"], ["Mettiti alla prova", "s33-f02-verifica"]]),
+    return [M4.apertura(2), v[0], F.rotta([["Guarda", "s33-f02-guarda"], ["Cerca l'errore", "s33-f02-errori"], ["Dividi il lavoro", "s33-f02-divisione"], ["Porta via", "s33-f02-sintesi"], ["Mettiti alla prova", "s33-f02-verifica"]]),
       F.blocco("s33-f02-guarda", concettuale()),
       F.blocco("s33-f02-errori",
         F.scheda(1, "Trova il gruppo sparito", "In una sequenza fissa i passi li ha scritti qualcuno prima. Questa ha letto diciotto mail e scritto un foglio con l'aspetto di sempre, ma un gruppo non c'è più.", cerca(), v.slice(1, 11)),

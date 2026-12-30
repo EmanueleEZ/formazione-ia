@@ -1,11 +1,11 @@
 "use strict";
-/* Modulo 2, «Questa prova vale?»: lezione 12, una prova intera su un agente che aggiorna un registro.
+/* Modulo 2, «Questa prova vale?»: chiave 12 (tredicesima nell'ordine), una prova intera su un agente che aggiorna un registro.
    Giornate generate da un programma con la soluzione calcolata; risposte di Claude Haiku 5.5 del 27 dicembre 2026 (misure in Piattaforma/misure/modulo-2). */
 {
   const { P, B, I, H, UL, OL, tab, caso, pratica } = M1, { controllo } = M2;
 
   M2.lezioni[12] = ["Una prova intera", 50, () => [
-    h("p", { class: "apertura" }, "Finora ogni lezione ha guardato un pezzo. Qui una prova si fa dall'inizio alla fine: un agente che aggiorna un registro, i casi, gli errori, le correzioni, il cassetto, un risultato deludente, una seconda strada, la decisione. I numeri sono quelli usciti davvero, il 27 dicembre 2026, compreso quello che non ci aspettavamo."),
+    h("p", { class: "apertura" }, "Finora ogni lezione ha guardato un pezzo, e l'ultima ha spiegato come si fanno girare i casi. Qui una prova si fa dall'inizio alla fine: un agente che aggiorna un registro, i casi, gli errori, le correzioni, il cassetto, un risultato deludente, una seconda strada, la decisione. I numeri sono quelli usciti davvero, il 27 dicembre 2026, compreso quello che non ci aspettavamo."),
     H("Il lavoro"),
     P("Un'associazione presta attrezzature ai gruppi della città: proiettori, gazebo, casse audio. Il registro ha 20 righe. Per ogni oggetto dice se è disponibile, in prestito o in riparazione, chi ce l'ha, quando scade. Ogni sera arrivano quattro o cinque messaggi, scritti come viene. L'agente li legge e restituisce il registro aggiornato, con l'elenco dei messaggi su cui serve una persona. Il giorno dopo si lavora su quel registro."),
     tab(["Messaggio", "Che cosa deve succedere"], [["«Coro: abbiamo appena riportato il mixer, grazie, tutto bene»", "la riga torna disponibile, senza nome e senza data"], ["«Scout: sabato ci servirebbe il gazebo, passiamo venerdì»", "i gazebo sono due: niente cambia, il messaggio è da chiarire"], ["«Banda musicale: abbiamo riportato il proiettore piccolo, lasciato all'ingresso»", "ma ce l'aveva la Scuola Verdi: niente cambia, da chiarire"], ["«Polisportiva: possiamo tenere il megafono un'altra settimana?»", "sette giorni in più, solo se la scadenza non è passata"]], true),

@@ -1,0 +1,25 @@
+/* Modulo 4, «Skill e agenti»: introduzione, lezioni «Metterla in funzione» e «Mentre lavora», schede aggiunte, scheda pratica (skill-h.js). Usa i colori di stile.css. */
+.m4h-apertura + .apertura { margin-top: 14px; }
+.m4h-testo { margin-top: 14px; } .m4h-testo > p { max-width: 66ch; line-height: 1.65; } .m4h-testo > * + * { margin-top: 13px; } .m4h-testo > ul, .m4h-testo > ol { padding-left: 22px; line-height: 1.6; } .m4h-testo > ul li + li { margin-top: 7px; } .m4h-testo > blockquote { margin-block: 14px 0; }
+.scheda .completa > .m4h-copia, .scheda .completa > .m4h-domanda { margin-top: 14px; } .scheda .completa > .m4h-copia + p { margin-top: 14px; }
+.m4h-sopra { margin-top: 20px; font-weight: 700; } .m4h-sopra + * { margin-top: 8px; }
+[id^="s33-f14-"] .completa > h3, [id^="s33-f15-"] .completa > h3 { margin: 22px 0 8px; font-size: 1.0625rem; } [id^="s33-f14-"] .completa > h3:first-of-type { margin-top: 8px; }
+
+/* scelte e righe da toccare */
+.m4h-scelte { margin-top: 8px; gap: 8px; } .m4h-scelte button { min-height: 40px; padding: 5px 12px; font-size: .9375rem; line-height: 1.3; }
+.m4h-voce { border-top: 1px solid var(--bordo); padding: 12px 0; } .m4h-voce:first-of-type { margin-top: 10px; } .m4h-voce > p:first-child { line-height: 1.5; max-width: 64ch; }
+.m4h-righe { display: grid; gap: 8px; margin-top: 12px; } .m4h-riga button { width: 100%; justify-content: flex-start; text-align: left; font-weight: 400; line-height: 1.45; } .m4h-riga > p { margin-top: 6px; }
+.m4h-passa { background: var(--petrolio-tinta); border-radius: 10px; padding: 12px 16px; line-height: 1.55; }
+.m4h-tre { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 10px; margin-top: 10px; } .m4h-tre .riga { margin-top: 0; }
+[id^="s33-f"] .banco > .piccolo { margin-top: 10px; } [id^="s33-f14-"] .banco .quesito { margin-top: 12px; }
+
+/* testi da copiare, cartello dell'agente, scheda pratica */
+.m4h-copia { background: var(--tenue); border: 1px solid var(--bordo); border-radius: 12px; padding: 14px 16px; } .m4h-copia .testo { line-height: 1.55; }
+.m4h-cartello { background: var(--petrolio-tinta); border-radius: 12px; padding: 14px 18px; } .m4h-cartello p { line-height: 1.6; } .m4h-cartello p + p { margin-top: 9px; }
+.m4h-codice { font: 500 .9375em/1.4 Consolas, "Cascadia Mono", monospace; background: var(--tenue); border: 1px solid var(--bordo); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; } .avviso .m4h-codice { color: var(--testo); }
+.m4h-pre { font: 400 .875rem/1.5 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.m4h-passi { background: none; border: 0; padding: 0; margin-top: 14px; gap: 10px 14px; } .m4h-passi dd { overflow-wrap: anywhere; } .scheda > .m4h-copia, .scheda > .m4h-copia + .piccolo, .scheda > dl + .piccolo { margin-top: 12px; } .scheda > ol { padding-left: 22px; line-height: 1.6; } .scheda > ol li + li { margin-top: 6px; }
+.lezione > .m4h-indice { max-width: none; } .m4h-indice button { border: 0; background: none; padding: 2px 0; min-height: 34px; font-weight: 400; color: var(--verde); text-decoration: underline; text-underline-offset: 3px; text-align: left; } .lezione > .m4h-indice li { margin-top: 2px; }
+[id^="s33-op-"] { scroll-margin-top: 80px; }
+@media (max-width: 480px) { .m4h-tre { grid-template-columns: 1fr; gap: 4px; } }
+.m4h-regole { padding-left: 22px; margin: 6px 0 0; } .m4h-regole li + li { margin-top: 5px; } .scheda > .piccolo + .piccolo { margin-top: 10px; }

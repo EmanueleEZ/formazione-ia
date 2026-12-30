@@ -189,8 +189,9 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
         F.scheda(3, "Correggi il voto", "Conosci i due errori del giudice: puoi togliere dal suo voto la parte dovuta a lui. Sposta i cursori, poi prova il giudice che distingue poco.", [v[16], indietro(v[16]), altrove()], [...v.slice(13, 16), ...v.slice(17, 22)])),
       F.blocco("s31-f08-limiti",
         F.scheda(4, "Le inclinazioni, e la giuria di tre", "I giudici hanno preferenze che non dichiarano, e metterne tre insieme non sempre aiuta. Tocca un controllo, poi componi la tua giuria.", [inclinazioni(), giuria()], v.slice(22, 29)),
-        F.scheda(5, "Dove conviene", "Otto controlli da affidare. Per ognuno decidi: conviene un giudice IA, basta una regola fissa, oppure un giudice IA conviene meno, o non conviene.", smista(), v.slice(29, 32))),
+        M2.aggiunte.preferito(5),
+        F.scheda(6, "Dove conviene", "Otto controlli da affidare. Per ognuno decidi: conviene un giudice IA, basta una regola fissa, oppure un giudice IA conviene meno, o non conviene.", smista(), v.slice(29, 32))),
       F.blocco("s31-f08-sintesi", operativa()),
-      F.blocco("s31-f08-verifica", F.scheda(6, "Mettiti alla prova: 188 traduzioni promosse", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Il voto del giudice non va riportato da solo: si corregge con i suoi due errori, e si dice quanto è incerta la stima.")), v[33][0], v[33][1][1])];
+      F.blocco("s31-f08-verifica", F.scheda(7, "Mettiti alla prova: 188 traduzioni promosse", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Il voto del giudice non va riportato da solo: si corregge con i suoi due errori, e si dice quanto è incerta la stima.")), v[33][0], v[33][1][1])];
   }];
 }

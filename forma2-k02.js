@@ -142,7 +142,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["La prova nuova è fatta male: il voto doveva scendere", false, "Se fosse sceso, lo stile lo aiutava. Anche il voto che resta uguale è un risultato: toglie forza a questa ipotesi."]]]];
 
   M2.lezioni[2] = [TITOLO, MINUTI, () => { const v = vecchia().map(x => typeof x === "function" ? x() : x); return [
-    v[0], F.rotta([["Guarda", "s31-f02-guarda"], ["Cambia la raccolta", "s31-f02-raccolta"], ["Gli indizi", "s31-f02-indizi"], ["Porta via", "s31-f02-sintesi"], ["Mettiti alla prova", "s31-f02-verifica"]]),
+    h("p", { class: "apertura" }, "I casi sono gli esempi su cui fai lavorare lo strumento per giudicarlo: una mail da smistare, un modulo da controllare. Il loro insieme si chiama raccolta. Questa lezione spiega dove si prendono e come si scelgono."), v[0], F.rotta([["Guarda", "s31-f02-guarda"], ["Cambia la raccolta", "s31-f02-raccolta"], ["Gli indizi", "s31-f02-indizi"], ["Porta via", "s31-f02-sintesi"], ["Mettiti alla prova", "s31-f02-verifica"]]),
     F.blocco("s31-f02-guarda", concettuale()),
     F.blocco("s31-f02-raccolta",
       F.scheda(1, "Due voti per lo stesso strumento", "Le risposte dell'assistente non cambiano. Sposta il cursore: aggiungi o togli casi difficili, e il voto complessivo si muove fra i due estremi.", v[3], [v[1], v[2], v[4]]),

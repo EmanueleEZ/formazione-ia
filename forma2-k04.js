@@ -135,7 +135,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["Trecento documenti scelti da lui fra quelli riusciti meglio", false, "La forchetta tiene conto solo della fortuna nel pescare. Se i casi sono scelti a mano si stringe attorno al numero sbagliato."]]]];
 
   M2.lezioni[4] = [TITOLO, MINUTI, () => { const v = vecchia().map(x => typeof x === "function" ? x() : x); return [
-    v[0], F.rotta([["Guarda", "s31-f04-guarda"], ["Calcola", "s31-f04-calcola"], ["Quanti casi", "s31-f04-quanti"], ["Porta via", "s31-f04-sintesi"], ["Mettiti alla prova", "s31-f04-verifica"]]),
+    h("p", { class: "apertura" }, "Un voto preso su pochi casi contiene una parte di fortuna: con altri casi, altrettanto adatti, sarebbe venuto diverso. La forchetta è l'insieme dei valori fra cui può stare la capacità vera dello strumento, dato il voto che hai in mano. Qui vedi come si ricava, come si legge e quanti casi servono per stringerla."), v[0], F.rotta([["Guarda", "s31-f04-guarda"], ["Calcola", "s31-f04-calcola"], ["Quanti casi", "s31-f04-quanti"], ["Porta via", "s31-f04-sintesi"], ["Mettiti alla prova", "s31-f04-verifica"]]),
     F.blocco("s31-f04-guarda", concettuale()),
     F.blocco("s31-f04-calcola",
       F.scheda(1, "Dal voto alla forchetta", "Hai un voto e non conosci la capacità. Scrivi quante risposte giuste su quanti casi, poi guarda quanto costa stringere la forchetta.", [v[6], quadruplica()], [...v.slice(1, 6), ...v.slice(7, 10)]),

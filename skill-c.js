@@ -4,7 +4,7 @@
 {
   const { P, B, H, UL, OL, ax, tab, caso, pratica } = M1, { controllo } = M4;
 
-  M4.lezioni[7] = ["L'incarico", 40, () => [
+  M4.lezioni[7] = ["L'incarico", 50, () => [
     h("p", { class: "apertura" }, "Hai parlato mezz'ora con il tuo assistente. Sa che quel fornitore è permaloso, che la prima versione non ti piaceva, che la data in fondo è provvisoria. Poi gli dici: «affida il resto a un agente». L'agente comincia una conversazione nuova, e di quella mezz'ora sa soltanto ciò che qualcuno gli ha scritto nell'incarico."),
     H("Che cosa sa chi riceve"),
     P("Un agente lanciato da un altro comincia una conversazione nuova. In Claude Code riceve le sue istruzioni, il messaggio di incarico, i file delle istruzioni permanenti e poco altro. Non vede la conversazione da cui nasce, né i file già letti, né le skill già aperte.", fonte("Claude Code, agenti", "https://code.claude.com/docs/en/sub-agents")),

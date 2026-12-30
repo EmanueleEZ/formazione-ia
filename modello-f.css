@@ -1,0 +1,32 @@
+/* Modulo 1: introduzione, aperture e schede aggiunte (modello-f.js). Usa i colori di stile.css e le classi di forma.css. */
+
+/* apertura di una lezione: il concetto, poi l'attacco */
+.f1-apre > p { max-width: 66ch; line-height: 1.68; } .lezione .f1-apre .apertura { margin-top: 15px; line-height: 1.55; }
+
+/* introduzione */
+.lezione > .moduli { max-width: none; } .f1-introduzione > .moduli { margin: 18px 0 0; } .f1-introduzione > .moduli li { margin: 0; }
+.f1-parole { list-style: none; } .lezione > .f1-parole { padding: 0; max-width: none; } .f1-parole li { display: grid; grid-template-columns: 13rem 1fr; gap: 2px 16px; padding: 9px 0; border-top: 1px solid var(--bordo); } .lezione > .f1-parole li { margin: 0; } .f1-parole span { line-height: 1.5; }
+.f1-vai { cursor: pointer; text-decoration: none; outline: none; } .f1-vai:hover > rect:first-child, .f1-vai:focus-visible > rect:first-child { stroke: #0e4823; stroke-width: 3; }
+.f1-elenco { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; } .f1-elenco li { display: grid; } .f1-elenco span { font-size: .9375rem; line-height: 1.4; color: var(--testo-2); }
+
+/* testo che si legge dentro una scheda, senza aprire niente */
+.f1-testo { margin-top: 14px; } .f1-testo > p, .f1-testo > ul { max-width: 66ch; line-height: 1.65; } .f1-testo > p + p, .f1-testo > ul + p, .f1-testo > p + ul, .f1-testo > .scorre + p { margin-top: 13px; } .f1-testo > ul { padding-left: 22px; } .f1-testo > ul li { margin-top: 7px; } .f1-testo > .scorre { margin-top: 12px; }
+.f1-capo { font-size: 1.0625rem; line-height: 1.3; font-weight: 700; margin: 22px 0 6px; } .f1-capo:first-child { margin-top: 0; }
+.f1-domanda { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--bordo); } .f1-domanda .campo { margin-top: 8px; } .f1-domanda details p { max-width: 66ch; line-height: 1.6; } .f1-domanda details p + p { margin-top: 10px; }
+.f1-scelte { margin-top: 0; } .banco > .piccolo + .f1-scelte { margin-top: 10px; }
+.f1-testo + .banco > * + .piccolo { margin-top: 10px; }
+.f1-frase { font-size: 1.125rem; font-weight: 650; line-height: 1.5; margin-top: 14px; } .f1-frase span { border-bottom: 3px solid var(--verde); padding: 0 .3em; }
+.f1-errore, .chiave i.f1-errore { background: var(--avviso); }
+
+/* lezione 1: gli stessi testi, visti da te e dal modello */
+.f1-pezzi { display: grid; gap: 6px; margin-top: 12px; } .f1-pezzi > div { background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 9px 14px; } .f1-pezzi .tuo { background: var(--verde-chiaro); border-color: var(--verde); } .f1-pezzi small { color: var(--testo-2); } .f1-pezzi p { line-height: 1.45; } .f1-pezzi .f1-nota { font-size: .8125rem; color: var(--testo-2); }
+.f1-fila, .f1-letto { background: var(--carta); border: 1px solid var(--bordo); border-radius: 10px; padding: 12px 14px; font-size: .9375rem; line-height: 1.7; } .f1-fila { margin-top: 12px; } .f1-fila b { color: var(--petrolio); }
+.f1-letto { white-space: pre-wrap; font-variant-numeric: tabular-nums; } .f1-sopra { font-size: .8125rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--testo-2); margin: 14px 0 6px; }
+.f1-flusso { margin-top: 14px; } .f1-flusso .fumetto { font-size: .9375rem; }
+
+/* lezione 7: i testi interi, i voti, le risposte contate */
+.f1-testi { display: grid; gap: 12px; margin-top: 12px; } .f1-testi small { color: var(--testo-2); font-size: .875rem; } .f1-testi .male { background: var(--avviso-tinta); border-radius: 10px; padding: 8px 10px; margin-inline: -10px; } .f1-testi .male small { color: var(--avviso); }
+.f1-voto { margin-top: 16px; } .f1-voto > div:first-child { display: flex; justify-content: space-between; gap: 12px; } .f1-voto .composta { height: 26px; margin-top: 6px; } .f1-voto .piccolo { margin-top: 5px; }
+.f1-dieci { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; max-width: 420px; margin-top: 6px; } .f1-dieci i { height: 24px; border-radius: 6px; } .f1-dieci .si { background: var(--verde); } .f1-dieci .no { background: var(--avviso); border-radius: 12px; }
+
+@media (max-width: 720px) { .f1-parole li { grid-template-columns: 1fr; } }

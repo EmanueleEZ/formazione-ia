@@ -172,7 +172,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["Niente: dieci volte ciascuno bastano", false, "È la prima prova. Dice che l'errore è sparito su quei messaggi, e non se il rimedio regge su quelli nuovi o se ha rotto altro."],
       ["Quindici messaggi nuovi di clienti che insistono, si lamentano, citano la concorrenza", false, "Servono, e sono la seconda prova. Da soli non dicono se l'assistente riconosce ancora chi ha diritto a uno sconto vero, né se la versione di prima sbaglia ancora."]]]];
 
-  M3.lezioni[11] = [TITOLO, MINUTI, () => {
+  M3.lezioni[11] = [TITOLO, MINUTI + 5, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
     return [v[0], F.rotta([["Guarda", "s32-f11-guarda"], ["Scegli", "s32-f11-prova"], ["Dimostra", "s32-f11-dimostra"], ["Porta via", "s32-f11-sintesi"], ["Mettiti alla prova", "s32-f11-verifica"]]),
       F.blocco("s32-f11-guarda", concettuale()),
@@ -181,9 +181,10 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
         F.scheda(2, "Il più piccolo che basta", "Davanti a un'istruzione che non va, viene voglia di riscriverla tutta. Confronta le due strade.", piccolo(), v.slice(9, 16))),
       F.blocco("s32-f11-dimostra",
         F.scheda(3, "Dimostrarlo: quattro prove", "«Ho corretto, ho riprovato, funziona» è una prova sola, e la più debole. Tocca le quattro carte e guarda che cosa aggiunge ognuna.", prove(v[18]), v.slice(16, 22)),
-        F.scheda(4, "Il rimedio che copre, e i rimedi insieme", "Una correzione può nascondere un difetto più profondo, e due modifiche insieme possono fare più danni che da sole. Guarda un caso per tipo.", [copre(), insieme()], v.slice(22, 29)),
-        F.scheda(5, "Se la causa non si trova", "Fermarsi è una decisione, e con i numeri è spesso facile. Confronta quanto costa l'errore in un anno e quanto un'altra giornata di ricerca.", fermarsi(), v.slice(29, 38))),
+        M3.aggiunte?.compensa(4), /* aggiunta del 30 dicembre 2026, in causa-h.js */
+        F.scheda(5, "Il rimedio che copre, e i rimedi insieme", "Una correzione può nascondere un difetto più profondo, e due modifiche insieme possono fare più danni che da sole. Guarda un caso per tipo.", [copre(), insieme()], v.slice(22, 29)),
+        F.scheda(6, "Se la causa non si trova", "Fermarsi è una decisione, e con i numeri è spesso facile. Confronta quanto costa l'errore in un anno e quanto un'altra giornata di ricerca.", fermarsi(), v.slice(29, 38))),
       F.blocco("s32-f11-sintesi", operativa()),
-      F.blocco("s32-f11-verifica", F.scheda(6, "Mettiti alla prova: lo sconto promesso", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "In fondo si conta quante risposte buone la barriera ha fermato, perché quello è il suo costo.")), v[39][0], v[39][1][1])];
+      F.blocco("s32-f11-verifica", F.scheda(7, "Mettiti alla prova: lo sconto promesso", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "In fondo si conta quante risposte buone la barriera ha fermato, perché quello è il suo costo.")), v[39][0], v[39][1][1])];
   }];
 }

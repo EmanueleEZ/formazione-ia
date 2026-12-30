@@ -140,7 +140,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["Da altre cinquanta bozze, per avere una percentuale più solida", false, "Se anche quelle fossero quasi tutte da promuovere, la percentuale resterebbe alta per lo stesso motivo. Per capire perché vi dividete vanno guardate le sei bozze che avete già."],
       ["Dalle sei bozze su cui non siete d'accordo", true, "Per esempio lei può bocciare il tono e tu le informazioni sbagliate. Finché non lo chiarite, provare un assistente non ha senso."]]]];
 
-  M2.lezioni[3] = [TITOLO, MINUTI, () => { const v = vecchia().map(x => typeof x === "function" ? x() : x); return [
+  M2.lezioni[3] = [TITOLO, MINUTI + 20, () => { const v = vecchia().map(x => typeof x === "function" ? x() : x); return [
     v[0], F.rotta([["Guarda", "s31-f03-guarda"], ["Decidi tu", "s31-f03-decidi"], ["Controlla il voto", "s31-f03-voto"], ["Porta via", "s31-f03-sintesi"], ["Mettiti alla prova", "s31-f03-verifica"]]),
     F.blocco("s31-f03-guarda", concettuale()),
     F.blocco("s31-f03-decidi",
@@ -149,8 +149,9 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
     F.blocco("s31-f03-voto",
       F.scheda(3, "Quanto accordo viene dal caso", "Due impiegati leggono le stesse 100 segnalazioni, ognuno per conto suo. Sposta le urgenti trovate da ciascuno e guarda quanto accordo ci sarebbe anche senza leggere. Poi sposta quelle in comune e guarda quanto accordo si aggiunge.", accordo(), v.slice(16, 23)),
       F.scheda(4, "Apri i casi dietro il numero", "A volte è sbagliata la soluzione, a volte la regola del voto boccia una risposta giusta. Tocca i tre esempi.", treNumeri(), v.slice(23, 30)),
-      F.scheda(5, "Scrivere il criterio in sei passi", "Il criterio cambia mentre lo usi, e quello perfetto scritto a tavolino non esiste. Tocca i sei passi dell'ordine che limita i danni.", ordine(), v.slice(30, 36))),
+      F.scheda(5, "Scrivere il criterio in sei passi", "Il criterio cambia mentre lo usi, e quello perfetto scritto a tavolino non esiste. Tocca i sei passi dell'ordine che limita i danni.", ordine(), v.slice(30, 36)),
+      M2.aggiunte.fermarsi(6), M2.aggiunte.testo(7)),
     F.blocco("s31-f03-sintesi", operativa()),
-    F.blocco("s31-f03-verifica", F.scheda(6, "Mettiti alla prova: l'88% di accordo", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Quando quasi tutto viene promosso, guarda l'accordo sui casi bocciati e leggi quelli su cui non siete d'accordo.")), v[37][0], v[37][1][1])];
+    F.blocco("s31-f03-verifica", F.scheda(8, "Mettiti alla prova: l'88% di accordo", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Quando quasi tutto viene promosso, guarda l'accordo sui casi bocciati e leggi quelli su cui non siete d'accordo.")), v[37][0], v[37][1][1])];
   }];
 }

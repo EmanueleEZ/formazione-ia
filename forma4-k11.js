@@ -124,7 +124,7 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
 
   M4.lezioni[11] = [TITOLO, MINUTI, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x);
-    return [v[0], F.rotta([["Guarda", "s33-f11-guarda"], ["Resoconto e registrazione", "s33-f11-confronta"], ["Chiedi meglio", "s33-f11-chiedi"], ["Porta via", "s33-f11-sintesi"], ["Mettiti alla prova", "s33-f11-verifica"]]),
+    return [M4.apertura(11), v[0], F.rotta([["Guarda", "s33-f11-guarda"], ["Resoconto e registrazione", "s33-f11-confronta"], ["Chiedi meglio", "s33-f11-chiedi"], ["Porta via", "s33-f11-sintesi"], ["Mettiti alla prova", "s33-f11-verifica"]]),
       F.blocco("s33-f11-guarda", concettuale()),
       F.blocco("s33-f11-confronta",
         F.scheda(1, "Due resoconti, la stessa sicurezza", "Uno dice di aver riletto i file dopo averli scritti, l'altro dice di no. Decidi a quale credere, poi apri la registrazione.", dueResoconti(), v.slice(1, 10)),

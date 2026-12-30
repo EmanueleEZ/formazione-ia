@@ -171,9 +171,9 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
       ["Che la frase è falsa e il programma non serve", false, "La frase è corretta, con il suo totale. E 97 note da rileggere sono molte meno di 2.000."],
       ["Che allora una nota segnalata è quasi di sicuro irregolare", false, "Circa 79 segnalazioni su 97 riguardano note in regola: chi le legge così tratta i colleghi da sospetti."]]]];
 
-  M2.lezioni[5] = [TITOLO, MINUTI, () => {
+  M2.lezioni[5] = [TITOLO, MINUTI + 20, () => {
     const v = vecchia().map(x => typeof x === "function" ? x() : x), tra = (a, b) => v.slice(a, b + 1);
-    return [v[0], F.rotta([["Guarda", "s31-f05-guarda"], ["Conta", "s31-f05-conta"], ["Decidi", "s31-f05-decidi"], ["Porta via", "s31-f05-sintesi"], ["Mettiti alla prova", "s31-f05-verifica"]]),
+    return [h("p", { class: "apertura" }, "Uno strumento che deve trovare qualcosa può sbagliare in due modi: non vede una cosa che c'è, oppure ne segnala una che non c'è. I due errori hanno conseguenze diverse, e un voto solo li mescola. In questa lezione impari a contarli separati, a dare un prezzo a ciascuno e a fare lo stesso conto quando lo strumento estrae dati o sceglie fra più categorie."), v[0], F.rotta([["Guarda", "s31-f05-guarda"], ["Conta", "s31-f05-conta"], ["Decidi", "s31-f05-decidi"], ["Oltre il sì o no", "s31-f05-altri"], ["Porta via", "s31-f05-sintesi"], ["Mettiti alla prova", "s31-f05-verifica"]]),
       F.blocco("s31-f05-guarda", concettuale()),
       F.blocco("s31-f05-conta",
         F.scheda(1, "Quattro caselle, due domande", "Ogni risposta finisce in una di quattro caselle. Scegli una domanda e guarda quali caselle conta.", caselle(), tra(1, 6)),
@@ -182,7 +182,8 @@ if (!new URLSearchParams(location.search).has("vecchia")) {
         F.scheda(3, "Un caso vero: l'allarme per la sepsi", "Centinaia di ospedali americani usavano un allarme automatico per prevedere la sepsi. Ecco che cosa avrebbe segnalato su 38.455 ricoveri: scegli una domanda.", sepsi(), tra(16, 21)),
         F.scheda(4, "Sposta la soglia", "Al posto della parola il modello dà un punteggio da 0 a 100, e tu decidi da che punto in su intervenire. Parti da 50 e scendi a 10.", conPunteggi(v[25]), [tra(22, 24), tra(26, 28)]),
         F.scheda(5, "Il prezzo lo metti tu", "Dove fissare la soglia dipende da quanto costa ciascun errore. Sposta i due prezzi e guarda quale conto è più basso.", prezzi(), tra(29, 33))),
+      F.blocco("s31-f05-altri", M2.aggiunte.estrazione(6), M2.aggiunte.categorie(7)),
       F.blocco("s31-f05-sintesi", operativa()),
-      F.blocco("s31-f05-verifica", F.scheda(6, "Mettiti alla prova: le note spese", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Davanti a una percentuale chiedi su quale totale è calcolata: le note regolari, le irregolari o le segnalazioni.")), v[35][0], v[35][1][1])];
+      F.blocco("s31-f05-verifica", F.scheda(8, "Mettiti alla prova: le note spese", "Un caso da risolvere in tre passi. Ogni scelta riceve il suo esito: se sbagli leggi perché, e scegli ancora.", F.casoAPassi(PASSI, "Davanti a una percentuale chiedi su quale totale è calcolata: le note regolari, le irregolari o le segnalazioni.")), v[35][0], v[35][1][1])];
   }];
 }
